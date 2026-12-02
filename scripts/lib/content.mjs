@@ -65,6 +65,9 @@ export function toLexical(blocks) {
     if (i > 0) children.push({ type: 'horizontalrule', version: 1 });
     children.push({ type: 'html', version: 1, html });
   });
+  // Ghost rejects a document whose root has no children (Lexical error #38), e.g. a course
+  // page with no intro and no goals. Use one empty paragraph instead.
+  if (!children.length) children.push({ type: 'paragraph', version: 1, children: [], direction: null, format: '', indent: 0 });
   return JSON.stringify({ root: { children, direction: null, format: '', indent: 0, type: 'root', version: 1 } });
 }
 
