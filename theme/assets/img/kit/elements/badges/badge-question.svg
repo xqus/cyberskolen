@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Merke: spørsmål">
+<defs><filter id="el-badge-question-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<circle cx="32" cy="32" r="24" fill="#A894FF" opacity=".35" filter="url(#el-badge-question-b)"/><circle cx="32" cy="32" r="24" fill="#A894FF"/><path d="M25 25 c0 -9 14 -9 14 0 c0 6 -7 5 -7 12 M32 45 v0.5" fill="none" stroke="#0E1014" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

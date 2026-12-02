@@ -1,0 +1,47 @@
+{
+  "name": "cyberskolen",
+  "description": "Ghost theme for Cyberskolen: free Norwegian courses in digital safety. Dark first, lesson slideshows, checklists.",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "UNLICENSED",
+  "author": {
+    "name": "Cyberskolen",
+    "email": "hello@example.com"
+  },
+  "keywords": [
+    "ghost-theme"
+  ],
+  "config": {
+    "posts_per_page": 12,
+    "image_sizes": {
+      "s": {
+        "width": 400
+      },
+      "m": {
+        "width": 800
+      },
+      "l": {
+        "width": 1200
+      },
+      "xl": {
+        "width": 2000
+      }
+    },
+    "card_assets": true,
+    "custom": {
+      "start_url": {
+        "type": "text",
+        "default": "/grunnleggende/",
+        "description": "Where the \"Start her\" buttons go, usually the first course page"
+      },
+      "show_workshops": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show the workshop section on the front page"
+      }
+    }
+  }
+}

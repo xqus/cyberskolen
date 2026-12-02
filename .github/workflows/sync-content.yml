@@ -1,0 +1,83 @@
+name: Sync lessons to Ghost
+
+# On push to main: only the lesson and course files changed in that push are considered,
+# and each one is skipped again if its content hash already matches what is in Ghost.
+# New items are created as drafts. Nothing is ever published by this workflow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'scripts/**'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'What to check'
+        type: choice
+        options: [all, changed-in-last-commit]
+        default: all
+      update_published:
+        description: 'Also update lessons and course pages that are already published in Ghost'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Dry run (show what would change, change nothing)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ghost-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Work out what changed
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$SCOPE" = "all" ]; then
+            echo "args=--all" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Compare with the commit before this push (or the previous commit when run by hand).
+          if [ "$EVENT" = "push" ] && git cat-file -e "${BEFORE:-0}^{commit}" 2>/dev/null; then
+            BASE="$BEFORE"
+          elif git rev-parse -q --verify HEAD~1 >/dev/null; then
+            BASE="HEAD~1"
+          else
+            BASE="$(git hash-object -t tree /dev/null)"  # first commit: compare with nothing
+          fi
+          if ! git diff --quiet "$BASE" HEAD -- scripts/; then
+            # The sync code changed: check everything. Unchanged items are still skipped by hash.
+            echo "Sync scripts changed, checking all content."
+            echo "args=--all" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git diff --name-only "$BASE" HEAD -- content/ > changed.txt
+          echo "Changed files:"; cat changed.txt
+          echo "args=--files-from changed.txt" >> "$GITHUB_OUTPUT"
+      - name: Sync
+        env:
+          GHOST_ADMIN_API_URL: ${{ secrets.GHOST_ADMIN_API_URL }}
+          GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          ARGS: ${{ steps.scope.outputs.args }}
+          UPDATE_PUBLISHED: ${{ inputs.update_published }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          EXTRA=""
+          [ "${UPDATE_PUBLISHED:-false}" = "true" ] && EXTRA="$EXTRA --update-published"
+          [ "${DRY_RUN:-false}" = "true" ] && EXTRA="$EXTRA --dry-run"
+          node scripts/sync.mjs $ARGS $EXTRA

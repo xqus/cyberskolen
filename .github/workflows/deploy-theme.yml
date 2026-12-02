@@ -1,0 +1,34 @@
+name: Deploy theme
+
+# Runs only when files in theme/ change on main (or by hand from the Actions tab).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'theme/**'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-theme
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check theme with gscan
+        run: npm run check:theme
+      - name: Zip theme
+        run: npm run zip
+      - name: Upload and activate theme in Ghost
+        uses: TryGhost/action-deploy-theme@v1
+        with:
+          api-url: ${{ secrets.GHOST_ADMIN_API_URL }}
+          api-key: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          file: dist/cyberskolen.zip

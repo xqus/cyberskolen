@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" width="240" height="130" role="img" aria-label="Snakkeboble">
+<path d="M20 16 H220 Q234 16 234 30 V86 Q234 100 220 100 H74 L46 124 L50 100 H20 Q6 100 6 86 V30 Q6 16 20 16 Z" fill="#242935" stroke="#3A4150" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="26" y="52" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="600" fill="#ECEEF3" text-anchor="start" >Sjekk avsenderen</text><text x="26" y="78" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="400" fill="#9BA3B4" text-anchor="start" >før du klikker.</text>
+</svg>

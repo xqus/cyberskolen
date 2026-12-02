@@ -1,0 +1,195 @@
+// Reads course and lesson files from content/ and renders them to what Ghost stores.
+// No network access here, so it is shared by the sync, the dry run and the local preview.
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { join, basename, relative, sep } from 'node:path';
+import { createHash } from 'node:crypto';
+import { Marked } from 'marked';
+import YAML from 'yaml';
+
+export const CONTENT_DIR = 'content';
+// Bump when the rendering below changes in a way that should re-sync everything.
+export const RENDER_VERSION = 1;
+// Editorial statuses (same as the kursplan tracker). Only these are sent to Ghost.
+export const STATUSES = ['idea', 'outlined', 'drafting', 'review', 'published'];
+export const SYNC_STATUSES = ['drafting', 'review', 'published'];
+const LEVELS = ['1', '2', '3', 'workshop'];
+
+const marked = new Marked({ gfm: true, breaks: false });
+
+export function parseFile(path) {
+  const raw = readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+  const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(raw);
+  if (!m) throw new Error(`${path}: missing YAML frontmatter (start the file with ---)`);
+  const data = YAML.parse(m[1]) || {};
+  return { data, body: m[2] };
+}
+
+// Split a lesson body into slides at lines that are exactly "---" (outside code fences).
+export function splitSlides(body) {
+  const slides = [[]];
+  let fence = false;
+  for (const line of body.split('\n')) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    if (!fence && /^---\s*$/.test(line)) { slides.push([]); continue; }
+    slides[slides.length - 1].push(line);
+  }
+  return slides.map((l) => l.join('\n').trim()).filter(Boolean);
+}
+
+// Markdown (with raw HTML allowed) to HTML, plus a few Cyberskolen shorthands:
+//   :::notes ... :::      -> <aside class="cs-notes"> ("Les mer" panel)
+//   ==word==              -> <span class="cs-mark">word</span> (highlighted word in a heading)
+//   ![alt](src) alone     -> <figure>, with class "piggen" when the image is a Piggen pose
+export function renderMarkdown(md) {
+  const pre = md
+    .replace(/^:::\s*notes\s*$/gm, '\n<aside class="cs-notes">\n')
+    .replace(/^:::\s*$/gm, '\n</aside>\n');
+  let html = marked.parse(pre);
+  html = html.replace(/==(\S|\S[^=\n<>]*?\S)==/g, '<span class="cs-mark">$1</span>');
+  html = html.replace(/<p>\s*(<img [^>]*>)\s*<\/p>/g, (_, img) => {
+    const cls = /\/piggen\//.test(img) ? ' class="piggen"' : '';
+    return `<figure${cls}>${img}</figure>`;
+  });
+  return html.trim();
+}
+
+function pad(n) { return String(n).padStart(2, '0'); }
+function hash(obj) { return createHash('sha256').update(JSON.stringify(obj)).digest('hex').slice(0, 16); }
+
+// Ghost Lexical document: one HTML card per slide, a divider card between slides.
+export function toLexical(blocks) {
+  const children = [];
+  blocks.forEach((html, i) => {
+    if (i > 0) children.push({ type: 'horizontalrule', version: 1 });
+    children.push({ type: 'html', version: 1, html });
+  });
+  return JSON.stringify({ root: { children, direction: null, format: '', indent: 0, type: 'root', version: 1 } });
+}
+
+export function loadCourses(root = CONTENT_DIR) {
+  const courses = new Map();
+  if (!existsSync(root)) return courses;
+  for (const dir of readdirSync(root).sort()) {
+    const full = join(root, dir);
+    if (dir.startsWith('_') || dir.startsWith('.') || !statSync(full).isDirectory()) continue;
+    const coursePath = join(full, 'course.md');
+    if (!existsSync(coursePath)) throw new Error(`${full}: missing course.md`);
+    const { data, body } = parseFile(coursePath);
+    const slug = data.slug || dir;
+    const level = String(data.level ?? '');
+    const errors = [];
+    if (!data.title) errors.push('title is required');
+    if (!LEVELS.includes(level)) errors.push(`level must be one of ${LEVELS.join(', ')}`);
+    if (slug !== dir) errors.push(`slug "${slug}" must match the folder name "${dir}"`);
+    if (errors.length) throw new Error(`${coursePath}: ${errors.join('; ')}`);
+    courses.set(slug, { slug, dir: full, path: coursePath, data, body, level, lessons: [] });
+  }
+  for (const course of courses.values()) {
+    for (const f of readdirSync(course.dir).sort()) {
+      if (!f.endsWith('.md') || f === 'course.md' || f.startsWith('_')) continue;
+      course.lessons.push(loadLesson(join(course.dir, f), course));
+    }
+    const seen = new Map();
+    for (const l of course.lessons) {
+      if (seen.has(l.order)) throw new Error(`${l.path}: order ${l.order} is also used by ${seen.get(l.order)}`);
+      seen.set(l.order, l.path);
+    }
+  }
+  return courses;
+}
+
+function loadLesson(path, course) {
+  const { data, body } = parseFile(path);
+  const m = /^(\d+)-(.+)\.md$/.exec(basename(path));
+  const order = Number(data.order ?? (m && m[1]));
+  const slug = data.slug || (m ? m[2] : basename(path, '.md'));
+  const status = data.status || 'idea';
+  const errors = [];
+  if (!data.title) errors.push('title is required');
+  if (!Number.isInteger(order) || order < 1) errors.push('order must be a whole number (or start the file name with it, like 03-name.md)');
+  if (!STATUSES.includes(status)) errors.push(`status must be one of ${STATUSES.join(', ')}`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`slug "${slug}" may only use a-z, 0-9 and dashes`);
+  if (errors.length) throw new Error(`${path}: ${errors.join('; ')}`);
+  return { kind: 'lesson', path, data, body, order, slug, status, course };
+}
+
+export function renderLesson(lesson) {
+  const { data, course } = lesson;
+  const slides = splitSlides(lesson.body).map(renderMarkdown);
+  const minutes = data.minutes ? ` · ca. ${data.minutes} min` : '';
+  const payload = {
+    title: data.title,
+    slug: lesson.slug,
+    custom_excerpt: (data.excerpt || `${slides.length} lysbilder${minutes}`).slice(0, 300),
+    custom_template: 'custom-lesson',
+    tags: [
+      { name: course.data.title, slug: course.slug },
+      { name: '#lesson' },
+      { name: `#order-${pad(lesson.order)}` },
+    ],
+    lexical: toLexical(slides),
+  };
+  if (data.image) payload.feature_image = data.image;
+  return withHash(payload, slides.length);
+}
+
+export function renderCourse(course) {
+  const { data } = course;
+  let html = renderMarkdown(course.body || '');
+  if (Array.isArray(data.goals) && data.goals.length) {
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    html += `\n<h2>Dette lærer du</h2>\n<ul class="learn">\n${data.goals.map((g) => `<li>${esc(g)}</li>`).join('\n')}\n</ul>`;
+  }
+  const payload = {
+    title: data.title,
+    slug: course.slug,
+    custom_excerpt: String(data.summary || '').slice(0, 300),
+    custom_template: 'custom-course',
+    tags: [
+      { name: data.title, slug: course.slug },
+      { name: '#course' },
+      { name: `#level-${course.level}` },
+      { name: `#order-${pad(Number(data.order) || 99)}` },
+    ],
+    lexical: toLexical(html.trim() ? [html.trim()] : []),
+  };
+  if (data.image) payload.feature_image = data.image;
+  return withHash(payload, 1);
+}
+
+function withHash(payload, slides) {
+  const h = hash({ v: RENDER_VERSION, payload });
+  return { payload: { ...payload, codeinjection_foot: `<!-- cyberskolen-sync ${h} -->` }, hash: h, slides };
+}
+
+export function readHash(codeinjection) {
+  const m = /cyberskolen-sync ([0-9a-f]{16})/.exec(codeinjection || '');
+  return m ? m[1] : null;
+}
+
+// Map file paths (e.g. from git diff) to sync targets. Unknown paths are ignored.
+export function targetsFor(courses, files) {
+  const byPath = new Map();
+  for (const c of courses.values()) {
+    byPath.set(norm(c.path), { kind: 'course', course: c });
+    for (const l of c.lessons) byPath.set(norm(l.path), { kind: 'lesson', lesson: l });
+  }
+  const targets = [], missing = [];
+  for (const f of files) {
+    const t = byPath.get(norm(f));
+    if (t) targets.push(t);
+    else if (norm(f).startsWith(CONTENT_DIR + '/') && f.endsWith('.md') && !existsSync(f)) missing.push(f);
+  }
+  return { targets, missing };
+}
+
+export function allTargets(courses) {
+  const out = [];
+  for (const c of courses.values()) {
+    out.push({ kind: 'course', course: c });
+    for (const l of c.lessons) out.push({ kind: 'lesson', lesson: l });
+  }
+  return out;
+}
+
+function norm(p) { return relative('.', p).split(sep).join('/'); }

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Oppdater">
+<defs><filter id="el-refresh-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<path d="M124 70 A46 46 0 0 0 40 62 M36 90 A46 46 0 0 0 120 98 M124 42 V70 H96 M36 118 V90 H64" fill="none" stroke="#3DDC97" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" opacity=".5" filter="url(#el-refresh-b)"/><path d="M124 70 A46 46 0 0 0 40 62 M36 90 A46 46 0 0 0 120 98 M124 42 V70 H96 M36 118 V90 H64" fill="none" stroke="#3DDC97" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

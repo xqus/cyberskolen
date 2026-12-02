@@ -1,0 +1,37 @@
+{{!-- Template name: Lesson. Full-screen slideshow. Each divider in the post starts a new slide;
+     each slide may end with <aside class="cs-notes"> (shown as "Les mer"). A slide whose heading
+     is "Sjekkliste" turns its list into a checklist saved on this device. --}}
+<!DOCTYPE html>
+<html lang="{{@site.locale}}" class="is-lesson">
+<head>
+{{> head}}
+</head>
+<body class="{{body_class}}">
+{{#post}}
+<div class="cs-root lesson-app" data-lesson="{{slug}}" data-course-url="{{#primary_tag}}{{@site.url}}/{{slug}}/{{/primary_tag}}" data-cheer="{{asset "img/piggen/piggen-cheer.svg"}}">
+  <header class="lbar">
+    <a class="x" href="{{#primary_tag}}{{@site.url}}/{{slug}}/{{else}}{{@site.url}}/{{/primary_tag}}" aria-label="Lukk leksjonen">×</a>
+    <div class="titles"><span class="t1">{{#primary_tag}}{{name}}{{/primary_tag}} · <span data-lesson-pos>Leksjon</span></span><span class="t2">{{title}}</span></div>
+    <button class="notes-toggle" id="notes-toggle" type="button" aria-pressed="false" title="Vis forklaringen på alle lysbilder"><span class="sw-ui" aria-hidden="true"></span><span class="lbl">Les mer</span></button>
+    <span class="count" id="count" aria-live="polite">1 / 1</span>
+    <div class="cs-progress" role="progressbar" aria-label="Fremdrift i leksjonen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="cs-progress__bar" id="bar" style="width:0%"></div></div>
+  </header>
+  <main class="stage" id="stage" tabindex="0" aria-roledescription="lysbildefremvisning" aria-label="Leksjon">
+    <article class="gh-content" id="src">{{content}}</article>
+  </main>
+  <footer class="lnav">
+    <button class="cs-btn cs-btn--secondary" id="prev" type="button" aria-label="Forrige lysbilde">←<span class="lbl">Forrige</span></button>
+    <div style="display:grid;gap:8px;justify-items:center;min-width:0"><nav class="cs-dots" id="dots" aria-label="Lysbilder"></nav><span class="kbd-hint"><span class="cs-kbd">←</span><span class="cs-kbd">→</span> for å bla</span></div>
+    <button class="cs-btn cs-btn--primary" id="next" type="button" aria-label="Neste lysbilde"><span class="lbl">Neste</span>→</button>
+  </footer>
+</div>
+{{#primary_tag}}{{#get "posts" filter="tag:{{slug}}+tag:hash-lesson" limit="100" include="tags"}}
+<script type="application/json" id="course-lessons">[{{#foreach posts}}{"slug":"{{slug}}","tags":"{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}"}{{#unless @last}},{{/unless}}{{/foreach}}]</script>
+{{/get}}{{/primary_tag}}
+{{/post}}
+<script src="{{asset "js/site.js"}}"></script>
+<script src="{{asset "js/slides.js"}}"></script>
+<script src="{{asset "js/lesson.js"}}"></script>
+{{ghost_foot}}
+</body>
+</html>

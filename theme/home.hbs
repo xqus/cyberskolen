@@ -1,0 +1,59 @@
+{{!< default}}
+{{!-- Landing page. Courses are Ghost pages tagged #course and #level-N (set by the repo sync). --}}
+<main class="site-main">
+<section class="hero"><div class="wrap">
+  <div class="hero-copy">
+    <p class="cs-eyebrow">Gratis kurs i digital trygghet</p>
+    <h1>Bli <span class="cs-mark">vanskelig</span> å lure på nett.</h1>
+    <p class="lead">Korte kurs som tar deg fra helt nybegynner til trygg ekspert. Ett lysbilde om gangen, og en sjekkliste du kan gjøre i dag.</p>
+    <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary" href="#kurs">Se alle kurs</a></div>
+    <div class="hero-proof">{{#get "pages" filter="tag:hash-course" limit="100" fields="id"}}<span><b>{{pagination.total}}</b> kurs</span>{{/get}}<span><b>15 min</b> per leksjon</span><span><b>0 kr</b>, alltid</span></div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Piggen pinnsvinet ved siden av en falsk e-post med en mistenkelig avsenderadresse">
+    <div class="msg"><span class="from">Fra: Fjordbanken &lt;<s>kundeservice@fjordbank-sikker.example</s>&gt;</span><span class="subj">Kontoen din er sperret!</span><span>Bekreft BankID innen 24 timer for å unngå stenging …</span></div>
+    <img class="piggen" src="{{asset "img/piggen/piggen-point.svg"}}" alt="">
+  </div>
+</div></section>
+
+<section class="section band" id="slik"><div class="wrap">
+  <div class="section-head"><p class="cs-eyebrow">Slik fungerer det</p><h2>Lær litt, gjør litt, bli tryggere.</h2></div>
+  <ol class="steps">
+    <li><span class="n" aria-hidden="true">1</span><h3>Velg et kurs</h3><p>Start på nivå 1 hvis du er usikker. Hvert kurs tar under en halvtime.</p></li>
+    <li><span class="n" aria-hidden="true">2</span><h3>Bla gjennom lysbildene</h3><p>Korte forklaringer, ekte eksempler og små spørsmål, på mobil eller PC.</p></li>
+    <li><span class="n" aria-hidden="true">3</span><h3>Kryss av sjekklisten</h3><p>Hver leksjon slutter med konkrete ting du gjør med en gang.</p></li>
+  </ol>
+</div></section>
+
+<section class="section" id="kurs"><div class="wrap">
+  <div class="section-head"><p class="cs-eyebrow">Kursstigen</p><h2>Fra første passord til hendelseshåndtering.</h2></div>
+  {{> level-group level="1" title="Grunnleggende" tagline="For alle. Ingen forkunnskaper."}}
+  {{> level-group level="2" title="Viderekommen" tagline="Når grunnmuren er på plass."}}
+  {{> level-group level="3" title="Avansert" tagline="For deg som vil forstå hvordan angrep faktisk skjer."}}
+</div></section>
+
+{{#if @custom.show_workshops}}
+{{#get "pages" filter="tag:hash-course+tag:hash-level-workshop" limit="100" include="tags"}}
+<section class="section band" id="workshops"><div class="wrap">
+  <div class="section-head"><p class="cs-eyebrow">Workshops</p><h2>Gjør det sammen med andre.</h2><p class="muted">Gratis og åpne for alle. Ta med mobil eller PC.</p></div>
+  <div class="grid" data-sort>{{#foreach pages}}{{> course-card}}{{/foreach}}</div>
+</div></section>
+{{/get}}
+{{/if}}
+
+{{#if posts}}
+<section class="section" id="nytt"><div class="wrap">
+  <div class="section-head"><p class="cs-eyebrow">Nytt fra Cyberskolen</p><h2>Siste nytt</h2></div>
+  <ul class="post-list">{{#foreach posts limit="3"}}{{> post-item}}{{/foreach}}</ul>
+</div></section>
+{{/if}}
+
+<section class="section" id="om"><div class="wrap free">
+  <img src="{{asset "img/piggen/piggen-cheer.svg"}}" alt="Piggen pinnsvinet jubler">
+  <div style="display:grid;gap:var(--space-4);max-width:620px">
+    <p class="cs-eyebrow">Gratis. For alle.</p>
+    <h2>Pinnsvinet ruller seg sammen når det trengs. Det kan du også lære.</h2>
+    <p>Cyberskolen er gratis, uten reklame og uten sporing. Vi tror alle fortjener å kunne bruke nettet uten å være redde, enten du er 14 eller 84.</p>
+    <div class="hero-ctas"><a class="cs-btn cs-btn--violet" href="{{@custom.start_url}}">Ta første leksjon nå</a></div>
+  </div>
+</div></section>
+</main>

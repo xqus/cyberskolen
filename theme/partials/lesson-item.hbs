@@ -1,0 +1,8 @@
+{{!-- One lesson row on a course page. Context: the lesson post. site.js numbers and marks progress. --}}
+<li data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}">
+  <a class="lesson" href="{{url}}" data-lesson="{{slug}}">
+    <span class="num">{{@number}}</span>
+    <span style="display:grid;gap:2px;min-width:0"><h3>{{title}}</h3>{{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}</span>
+    <span class="state">{{reading_time minute="1 min" minutes="% min"}}</span>
+  </a>
+</li>
