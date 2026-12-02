@@ -35,7 +35,7 @@
       "start_url": {
         "type": "text",
         "default": "/grunnleggende/",
-        "description": "Where the \"Start her\" buttons go, usually the first course page"
+        "description": "Where the \"Start her\" button on an empty blog list goes (the header button always goes to /kurs/)"
       },
       "show_workshops": {
         "type": "boolean",

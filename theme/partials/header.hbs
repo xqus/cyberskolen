@@ -3,6 +3,6 @@
   <nav class="nav" aria-label="Hovedmeny">
     {{#if @site.navigation}}{{navigation}}{{else}}<a href="{{@site.url}}/kurs/">Kurs</a><a href="{{@site.url}}/om/">Om</a>{{/if}}
     {{#if @site.members_enabled}}<span class="nav-sep" aria-hidden="true"></span>{{#if @member}}<a class="nav-member" href="{{@site.url}}/konto/">Konto</a>{{else}}<a class="nav-member" href="{{@site.url}}/logg-inn/">Logg inn</a>{{/if}}{{/if}}
-    <a class="cs-btn cs-btn--primary cs-btn--sm" href="{{@custom.start_url}}">Start her →</a>
+    <a class="cs-btn cs-btn--primary cs-btn--sm" href="{{@site.url}}/kurs/">Start her →</a>
   </nav>
 </div></header>
