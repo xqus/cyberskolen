@@ -7,6 +7,7 @@ This repo holds both the **Ghost theme** and the **course content**. GitHub Acti
 |---|---|
 | `theme/**` | The theme is checked with gscan, zipped, uploaded and activated in Ghost. |
 | `content/**` | Only the changed lesson and course files are sent to Ghost, as **drafts**. Unchanged ones are skipped. Nothing is ever published automatically. |
+| `ghost/routes.yaml` | The routes file is uploaded to Ghost, but only if it differs from the one Ghost has. |
 | anything else | Nothing. |
 
 Only GitHub holds the Ghost Admin API key (as an encrypted secret). Nobody else, including Claude, needs it.
@@ -30,10 +31,10 @@ Treat the Admin API key like a password: it can change anything on the site. Don
    - `GHOST_ADMIN_API_URL`: the API URL from step 1, e.g. `https://your-site.ghost.io`
    - `GHOST_ADMIN_API_KEY`: the Admin API key from step 1
 
-### 3. Upload the routes file (manual, once)
+### 3. Routes
 
-Ghost does not let integrations change routes, so upload [`ghost/routes.yaml`](ghost/routes.yaml) yourself:
-**Settings → Labs → Routes → Upload routes file**. Do it again only if that file changes.
+[`ghost/routes.yaml`](ghost/routes.yaml) is uploaded by the sync workflow whenever it changes (and on a run with scope `all`). Before uploading, the workflow downloads Ghost's current routes file and skips the upload if they match.
+If your Ghost site refuses the upload (some hosts don't let integrations change routes), the run says so; then upload the file by hand in **Settings → Labs → Routes → Upload routes file**.
 
 It gives these URLs:
 
@@ -44,7 +45,7 @@ It gives these URLs:
 ### 4. First deploy
 
 1. Merge to `main`, or open **Actions → Deploy theme → Run workflow**. This uploads and activates the theme.
-2. Open **Actions → Sync lessons to Ghost → Run workflow** with scope `all`. This creates the course pages and every lesson that is ready (see statuses below) as drafts.
+2. Open **Actions → Sync lessons and routes to Ghost → Run workflow** with scope `all`. This uploads the routes and creates the course pages and every lesson that is ready (see statuses below) as drafts.
 3. In Ghost Admin, look over the drafts and publish what you want live. Also set **Settings → Design → Navigation** (for example `Kurs` → `/#kurs`).
 
 The theme setting **"Start url"** (Settings → Design → Theme) decides where the "Start her" buttons go. It defaults to `/grunnleggende/`.
@@ -128,14 +129,14 @@ npm run preview -- content/grunnleggende/01-hvorfor-akkurat-deg.md
 # open preview/hvorfor-akkurat-deg.html in a browser
 ```
 
-`npm run check` runs the same checks as pull requests: gscan on the theme and a render of every lesson.
+`npm run check` runs the same checks as pull requests: gscan on the theme, a render of every lesson, and a YAML check of `routes.yaml`.
 
 ## How the sync decides what to send
 
 1. **Only changed files.** On a push to `main`, the workflow lists the files under `content/` that changed in that push and syncs only those. (If the sync scripts themselves changed, it checks everything.)
 2. **Only changed content.** Each item in Ghost carries a short content hash in its code injection footer (`<!-- cyberskolen-sync … -->`). If the hash matches the repo, the item is skipped. A run with scope `all` therefore only touches what actually differs.
 3. **Drafts only.** New posts and pages are created as drafts. Updates never change the status.
-4. **Published items are held.** If a lesson or course page is already published in Ghost, the sync leaves it alone and says so in the run summary. To push those changes, run **Sync lessons to Ghost** by hand with **update published** ticked.
+4. **Published items are held.** If a lesson or course page is already published in Ghost, the sync leaves it alone and says so in the run summary. To push those changes, run **Sync lessons and routes to Ghost** by hand with **update published** ticked.
 5. **No deletes.** Deleting or renaming a file never deletes anything in Ghost. The run summary lists it so you can tidy up by hand. (Renaming a lesson's slug creates a new draft.)
 
 The repo is the source of truth. Edits made to synced lessons inside Ghost are overwritten the next time that file changes. Edit the file instead.
@@ -149,6 +150,7 @@ export GHOST_ADMIN_API_URL=https://your-site.ghost.io
 export GHOST_ADMIN_API_KEY=…            # from the integration
 npm run sync -- --all --dry-run         # show what would change
 npm run sync -- --all
+npm run sync:routes -- --dry-run         # compare routes.yaml with Ghost
 ```
 
 ## Theme

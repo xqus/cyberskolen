@@ -1,5 +1,5 @@
-# Cyberskolen routes. Upload in Ghost Admin: Settings → Labs → Routes → Upload routes file.
-# (Ghost does not let integrations change routes, so this one step is manual. Re-upload when it changes.)
+# Cyberskolen routes. The "Sync lessons and routes to Ghost" workflow uploads this file whenever it
+# changes on main (and only then). Fallback: Ghost Admin → Settings → Labs → Routes → Upload routes file.
 #
 # - Lessons (posts with the internal tag #lesson) live under their course: /grunnleggende/hvorfor-akkurat-deg/
 #   The course is the post's primary tag, which the sync always puts first.

@@ -57,6 +57,30 @@ export class GhostAdmin {
     return found;
   }
 
+  // routes.yaml: Ghost keeps the active file and serves it back on GET.
+  async getRoutes() {
+    const res = await fetch(`${this.base}/settings/routes/yaml/`, {
+      headers: { Authorization: `Ghost ${makeToken(this.key)}`, 'Accept-Version': 'v5.0' },
+    });
+    if (!res.ok) throw new Error(`GET /settings/routes/yaml/ -> ${res.status}: ${await res.text()}`);
+    return res.text();
+  }
+
+  async uploadRoutes(yamlText) {
+    const form = new FormData();
+    form.append('routes', new Blob([yamlText], { type: 'text/yaml' }), 'routes.yaml');
+    const res = await fetch(`${this.base}/settings/routes/yaml/`, {
+      method: 'POST',
+      headers: { Authorization: `Ghost ${makeToken(this.key)}`, 'Accept-Version': 'v5.0' },
+      body: form,
+    });
+    if (!res.ok) {
+      const text = await res.text();
+      const hint = res.status === 403 ? ' (this Ghost site does not let integrations change routes; upload ghost/routes.yaml by hand in Settings → Labs)' : '';
+      throw new Error(`POST /settings/routes/yaml/ -> ${res.status}: ${text}${hint}`);
+    }
+  }
+
   create(resource, doc) {
     return this.request('POST', `/${resource}/`, { [resource]: [doc] });
   }
