@@ -44,7 +44,7 @@ Svindel-e-poster blir stadig bedre. Mange har ikke lenger skrivefeil, og noen er
 
 <p>En phishing-e-post utgir seg for å være fra banken, Posten, en nettbutikk, jobben eller en venn. Den vil at du skal handle raskt, før du rekker å tenke.</p>
 
-<figure><img src="/assets/img/lessons/grunnleggende/05-piggen-sjekker-innboksen.svg" alt="Piggen undersøker innboksen med forstørrelsesglass for å finne den falske e-posten." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/05-piggen-sjekker-innboksen.svg" alt="Piggen undersøker innboksen med forstørrelsesglass for å finne den falske e-posten." width="480" height="480"></figure>
 
 :::notes
 Avsenderen kan skrive hvilket navn som helst i «Fra»-feltet, akkurat som du kan skrive hva som helst som avsender på en konvolutt. Logoer og farger kan kopieres fra den ekte nettsiden på sekunder. Derfor kan du ikke stole på hvordan en e-post ser ut. Du må se på hva den vil at du skal gjøre, og hvor den vil sende deg.
@@ -56,7 +56,7 @@ Avsenderen kan skrive hvilket navn som helst i «Fra»-feltet, akkurat som du ka
 
 ## Slik ser en ==falsk== e-post ut
 
-<figure><img src="/assets/img/lessons/grunnleggende/05-fem-faretegn.svg" alt="En falsk e-post fra «Fjordbanken» med fem faretegn merket: feil avsender, generell hilsen, hastverk og trussel, en knapp til innlogging og et farlig vedlegg." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/05-fem-faretegn.svg" alt="En falsk e-post fra «Fjordbanken» med fem faretegn nummerert: feil avsender, generell hilsen, hastverk og trussel, en knapp til innlogging og et farlig vedlegg." width="480" height="480"></figure>
 
 :::notes
 Én: avsenderadressen hører ikke til banken. Se på det som står etter krøllalfa. To: «Kjære kunde» i stedet for navnet ditt. Tre: hastverk og trusler, som «innen 24 timer». Fire: en knapp som vil at du skal logge inn. Fem: et vedlegg som er et program forkledd som PDF, her med .exe til slutt. Ett tegn alene er ikke bevis, men to eller flere er en sterk advarsel.
@@ -78,7 +78,7 @@ Nesten all svindel prøver å stresse deg: kontoen stenges, pakken returneres, d
 
 <p>På PC: hold musepekeren over lenken og se nederst i vinduet. På mobil: trykk og hold på lenken til adressen vises.</p>
 
-<figure><img src="/assets/img/lessons/grunnleggende/05-hold-over-lenken.svg" alt="Musepekeren holdes over en lenke i en e-post. Nederst i vinduet vises den ekte adressen, pakke-sporing.example." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/05-hold-over-lenken.svg" alt="Musepekeren holdes over en lenke i en e-post. Nederst vises den ekte adressen, pakke-sporing.example." width="480" height="480"></figure>
 
 :::notes
 Teksten i en lenke kan være hva som helst. Den ekte adressen ser du først når du holder over eller trykker og holder. Les den bakfra: finn den første enkle skråstreken etter https://, og se på ordet rett foran, med endelsen. Det er nettstedet du havner på. Her er det pakke-sporing.example, ikke Posten eller noe annet du kjenner.

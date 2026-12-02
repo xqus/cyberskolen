@@ -14,7 +14,7 @@ goals:
 
 Mobilen har e-posten, bildene, BankID og meldingene dine. Den er lommeboka, fotoalbumet og nøkkelknippet på én gang.
 
-<figure><img src="/assets/img/lessons/cyberhygiene/02-finn-mobilen.svg" alt="Et kart med mobilens posisjon fra «Finn min enhet». Piggen leter med forstørrelsesglass." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/02-finn-mobilen.svg" alt="Et kart med mobilens posisjon fra «Finn min enhet». Piggen leter med forstørrelsesglass." width="480" height="480"></figure>
 
 :::notes
 Tenk på alt noen kunne gjort med mobilen din hvis den lå ulåst på en kafé: lest meldingene, tilbakestilt passord via e-posten, sett bildene. I denne leksjonen setter du opp de innstillingene som gjør en mistet mobil til et irritasjonsmoment i stedet for en katastrofe. Ha mobilen i hånda mens du går gjennom den.
@@ -42,7 +42,7 @@ Menyene ser litt forskjellige ut på iPhone og Android, og varierer mellom Andro
 
 ## Lag på ==lag==
 
-<figure><img src="/assets/img/lessons/cyberhygiene/02-lag-pa-lag.svg" alt="Diagram: fire lag som beskytter mobilen: skjermlås, kryptering, finn min enhet og sikkerhetskopi." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/02-lag-pa-lag.svg" alt="Fire lag som beskytter mobilen: skjermlås, kryptering, finn min enhet og sikkerhetskopi." width="480" height="480"></figure>
 
 :::notes
 Hvert lag tar seg av sitt. Skjermlåsen holder nysgjerrige unna. Krypteringen, som slås på automatisk når du har skjermlås på moderne mobiler, gjør at ingen kan lese innholdet ved å koble mobilen til en PC. «Finn min enhet» lar deg finne, låse eller slette den på avstand. Sikkerhetskopien sørger for at du får alt tilbake på en ny mobil.
@@ -71,7 +71,7 @@ Fingeravtrykk og ansikt gjør det lett å ha en lang kode, fordi du sjelden må 
 
 ## Hva får appene ==se==?
 
-<figure><img src="/assets/img/lessons/cyberhygiene/02-tillatelser.svg" alt="Mobilinnstilling for posisjon. En lommelykt-app og et gratis spill har tilgang hele tiden." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/02-tillatelser.svg" alt="Mobilinnstilling for posisjon. En lommelykt-app og et gratis spill har tilgang hele tiden." width="480" height="480"></figure>
 
 :::notes
 Mange apper ber om mer enn de trenger. Posisjonen din forteller hvor du bor, hvor du jobber og når du er borte. Kamera og mikrofon kan brukes uten at du ser det på skjermen i lengre perioder. Gå gjennom tillatelsene og velg «Ved bruk av appen» eller «Aldri» for alt som ikke trenger tilgang hele tiden. En kartapp trenger posisjon, en lommelykt gjør ikke det.

@@ -14,7 +14,7 @@ goals:
 
 Lite batteri på flyplassen, og en ledig USB-port rett ved siden av deg. Kan det være en felle?
 
-<figure><img src="/assets/img/lessons/cyberhygiene/08-gratis-lading.svg" alt="En ladestasjon med USB-uttak på en flyplass. En mobil er koblet til, og Piggen er mistenksom." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/08-gratis-lading.svg" alt="En ladestasjon med USB-uttak på en flyplass. En mobil er koblet til, og Piggen er mistenksom." width="480" height="480"></figure>
 
 :::notes
 Du har kanskje sett advarsler om at offentlige USB-ladere kan stjele data fra mobilen. Det kalles «juice jacking». Denne korte leksjonen forklarer hvordan det kan virke, hvor stor risikoen egentlig er, og noen enkle vaner som fjerner den nesten helt. Og så handler den om noe som er mye mer vanlig: USB-pinner du finner.
@@ -42,7 +42,7 @@ Denne leksjonen er kort, fordi vanene er enkle. Det viktigste er å vite at en U
 
 ## Strøm og ==data== i samme kabel
 
-<figure><img src="/assets/img/lessons/cyberhygiene/08-strom-og-data.svg" alt="Diagram: en vanlig USB-kabel har ledninger for både strøm og data. En ren ladekabel eller en datablokker har bare strøm, så ingen data kan gå gjennom." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/08-strom-og-data.svg" alt="En vanlig USB-kabel har ledninger for både strøm og data. En ren ladekabel eller en datablokker har bare strøm, så ingen data kan gå gjennom." width="480" height="480"></figure>
 
 :::notes
 En vanlig USB-kabel har egne ledninger for strøm og for data. Det er derfor du kan overføre bilder fra mobilen til PC-en med samme kabel som du lader med. Et manipulert USB-uttak kan i teorien prøve å bruke dataledningene til å hente ut informasjon eller sende noe til mobilen. En ladekabel uten data, eller en liten datablokker, har bare strømledningene.
@@ -87,7 +87,7 @@ En datablokker er en liten plugg du setter mellom kabelen og USB-uttaket. Den sl
 
 ## Svar «Ikke ==tillat==»
 
-<figure><img src="/assets/img/lessons/cyberhygiene/08-ikke-tillat.svg" alt="En mobil spør om den tilkoblede enheten skal få tilgang til data. «Ikke tillat» er markert." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/08-ikke-tillat.svg" alt="En mobil spør om den tilkoblede enheten skal få tilgang til data. «Ikke tillat» er markert." width="480" height="480"></figure>
 
 :::notes
 Både iPhone og Android spør når du kobler mobilen til noe som vil ha tilgang til data, for eksempel «Vil du stole på denne datamaskinen?» eller et valg om filoverføring. Kobler du deg til en lader, skal svaret alltid være nei. Mobilen lader fint uansett. Ser du et slikt spørsmål på en vanlig lader, er det et tegn på at noe er galt.

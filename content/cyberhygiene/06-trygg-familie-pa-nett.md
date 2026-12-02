@@ -14,7 +14,7 @@ goals:
 
 Barna er på nett fra de er små, og besteforeldre er et yndet mål for svindlere. Sikkerhet er noe familien gjør sammen.
 
-<figure><img src="/assets/img/lessons/cyberhygiene/06-familien.svg" alt="En familie med et skjold og et nettbrett. Piggen vinker." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/06-familien.svg" alt="En familie med et skjold og et nettbrett. Piggen vinker." width="480" height="480"></figure>
 
 :::notes
 Du har nå lært mye om å beskytte deg selv. Men de i familien som kan minst om digital sikkerhet, er ofte de som trenger det mest: barn som ikke kjenner igjen et triks, og eldre som ikke er vant til at «banken» kan være en svindler. Denne leksjonen gir deg verktøy til å hjelpe dem, uten å overta eller overvåke.
@@ -67,7 +67,7 @@ Korte prat i bilen eller ved middagen fungerer bedre enn én stor samtale. Spill
 
 ## Foreldrekontroll som ==passer== alderen
 
-<figure><img src="/assets/img/lessons/cyberhygiene/06-foreldrekontroll.svg" alt="Innstillinger for foreldrekontroll for et barn på ni år: skjermtid, kjøp må godkjennes, innhold for alderen og posisjonsdeling med familien." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/06-foreldrekontroll.svg" alt="Foreldrekontroll for et barn på ni år: skjermtid, kjøp må godkjennes, innhold for alderen, og chat med ukjente er av." width="480" height="480"></figure>
 
 :::notes
 Apple har Familiedeling med Skjermtid, og Google har Family Link. Begge lar deg lage en barnekonto, godkjenne kjøp og nedlastinger, tilpasse innhold etter alder og sette skjermtid. Det viktigste for små barn er at kjøp må godkjennes. Etter hvert som barna blir eldre, bør du gi mer frihet og forklare hvorfor reglene endres.
@@ -113,7 +113,7 @@ Mange eldre er flinke på nett, men har ikke vokst opp med at en hyggelig stemme
 
 ## En felles ==avtale==
 
-<figure><img src="/assets/img/lessons/cyberhygiene/06-familieavtale.svg" alt="Diagram: en sikkerhetsavtale for familien. Barn spør før de laster ned, foreldre setter opp kontoer, besteforeldre ringer før de godkjenner noe, og familien har et kodeord." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/06-familieavtale.svg" alt="En sikkerhetsavtale for familien: barn spør før de laster ned, foreldre setter opp kontoer, besteforeldre ringer før de godkjenner noe, og familien har et kodeord." width="480" height="480"></figure>
 
 :::notes
 Et kodeord er et ord bare familien kjenner. Ringer noen og sier at de er barnebarnet ditt som har havnet i trøbbel og trenger penger, spør du etter kodeordet. Stemmer kan i dag etterlignes med kunstig intelligens fra noen få sekunders opptak fra sosiale medier. Velg et ord som ikke står noe sted på nett, og ikke skriv det i en melding.

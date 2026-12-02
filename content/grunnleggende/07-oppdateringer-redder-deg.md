@@ -42,7 +42,7 @@ Oppdateringer gjelder mer enn mobilen og PC-en. Apper, nettleseren, ruteren, sma
 
 ## Hullet og ==lappen==
 
-<figure><img src="/assets/img/lessons/grunnleggende/07-hullet-og-lappen.svg" alt="Tidslinje: et sikkerhetshull blir funnet, oppdateringen kommer, og deretter starter angrep mot alle som ikke har oppdatert." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/07-hullet-og-lappen.svg" alt="Tidslinje: et sikkerhetshull blir funnet, oppdateringen kommer, og deretter starter angrep mot alle som ikke har oppdatert." width="480" height="480"></figure>
 
 :::notes
 Når en oppdatering kommer, kan kriminelle sammenligne den gamle og den nye versjonen og finne ut nøyaktig hvor hullet var. Da lager de raskt et angrep mot alle som ikke har oppdatert ennå. Derfor er de første dagene etter en oppdatering de farligste for den som venter. Den som oppdaterer med en gang, er beskyttet før angrepene starter.
@@ -62,7 +62,7 @@ Mange tenker på oppdateringer som nye funksjoner de ikke har bedt om. Men neste
 
 ## La maskinen gjøre det i ==natt==
 
-<figure><img src="/assets/img/lessons/grunnleggende/07-oppdaterer-i-natt.svg" alt="En datamaskin installerer oppdateringer om natten mens Piggen sover." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/07-oppdaterer-i-natt.svg" alt="En datamaskin installerer oppdateringer om natten mens Piggen sover." width="480" height="480"></figure>
 
 :::notes
 Automatiske oppdateringer er det enkleste grepet i hele kurset. Mobilen og PC-en laster ned oppdateringene selv og installerer dem om natten mens de lader. Du våkner til et oppdatert system. Det eneste du må gjøre, er å slå det på én gang og la enheten stå på lading av og til.
@@ -91,7 +91,7 @@ Navnene på menyene kan variere litt mellom versjoner og produsenter, særlig p�
 
 ## Ikke alle oppdateringer er ==ekte==
 
-<figure><img src="/assets/img/lessons/grunnleggende/07-falsk-oppdatering.svg" alt="En nettside viser et falskt varsel om at nettleseren er utdatert og vil at du skal laste ned en fil. Piggen advarer." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/07-falsk-oppdatering.svg" alt="En nettside viser et falskt varsel om at nettleseren er utdatert og vil at du skal laste ned en fil. Piggen advarer." width="480" height="480"></figure>
 
 :::notes
 Svindlere vet at vi har lært at oppdateringer er bra. Derfor lager de falske varsler på nettsider: «Nettleseren din er utdatert», «Du må oppdatere videospilleren» eller «Viruset må fjernes». Filen du laster ned, er skadevare. Ekte oppdateringer kommer fra innstillingene på enheten eller fra appbutikken, aldri fra en tilfeldig nettside.

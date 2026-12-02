@@ -44,7 +44,7 @@ Målene står også på kursoversikten, så du kan se hva du har lært. Denne le
 
 De fleste angrep er ikke rettet mot deg personlig. En maskin sender samme melding til tusenvis av mennesker og venter på at noen få biter på.
 
-<figure><img src="/assets/img/lessons/grunnleggende/01-garn-ikke-stang.svg" alt="En robot sender samme svindelmelding til tusenvis av mennesker. Én av dem er deg, og Piggen blir overrasket." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/01-garn-ikke-stang.svg" alt="En robot sender samme svindelmelding til tusenvis av mennesker. Én av dem er deg, og Piggen blir overrasket." width="480" height="480"></figure>
 
 :::notes
 Tenk deg en fisker som legger ut et stort garn i stedet for å sitte med stang. Han vet ikke hvilke fisker han får, og det spiller ingen rolle. Slik jobber de fleste svindlere på nett. De trenger ikke vite hvem du er. Hvis bare én av tusen trykker på lenken, har det lønt seg, fordi det koster nesten ingenting å sende meldingene. Du blir altså ikke valgt ut. Du er bare med i garnet.
@@ -81,7 +81,7 @@ Selv om du ikke har mye penger, har du noe som er verdt noe. E-postkontoen er de
 
 ## Tre vanlige veier ==inn==
 
-<figure><img src="/assets/img/lessons/grunnleggende/01-tre-veier-inn.svg" alt="Diagram: tre vanlige veier inn i kontoen din. 1: du blir lurt til å gi bort passord eller kode. 2: et gjenbrukt passord fra en datalekkasje. 3: skadevare og gamle sikkerhetshull." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/01-tre-veier-inn.svg" alt="Tre vanlige veier inn i kontoen din: du blir lurt til å gi bort passord eller kode, et gjenbrukt passord fra en datalekkasje, eller skadevare og gamle sikkerhetshull." width="480" height="480"></figure>
 
 :::notes
 Nesten alle overtatte kontoer skyldes en av disse tre. Én: du blir lurt til å skrive inn passordet eller en kode på en falsk side, eller lese den opp på telefon. To: du har brukt samme passord et annet sted, den tjenesten er hacket, og svindleren prøver passordet hos alle andre. Tre: skadevare kommer inn gjennom en app, et vedlegg eller et gammelt sikkerhetshull som aldri ble oppdatert.
@@ -95,7 +95,7 @@ Nesten alle overtatte kontoer skyldes en av disse tre. Én: du blir lurt til å 
 
 <p>Slik ser et angrep ut fra innsiden. Et program prøver lekkede e-postadresser og passord, én etter én, mot en e-posttjeneste. Ingen sitter og taster.</p>
 
-<figure><img src="/assets/img/lessons/grunnleggende/01-roboten-prover.svg" alt="Terminalvindu der et program automatisk prøver lekkede e-postadresser og passord. De fleste feiler, men ett gjenbrukt passord gir innlogging." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/01-roboten-prover.svg" alt="Terminalvindu der et program automatisk prøver lekkede e-postadresser og passord. De fleste feiler, men ett gjenbrukt passord gir innlogging." width="480" height="480"></figure>
 
 :::notes
 Dette er et oppdiktet, men realistisk eksempel. Når en nettbutikk eller app blir hacket, havner lister med e-postadresser og passord på nettet. Et enkelt program prøver dem automatisk på andre tjenester. De aller fleste forsøkene feiler. Men noen har brukt samme passord flere steder, og da kommer programmet inn. Ingen har sett på akkurat din konto. Den var bare med på lista.

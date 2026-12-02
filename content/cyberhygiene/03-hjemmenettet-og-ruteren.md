@@ -14,7 +14,7 @@ goals:
 
 Ruteren er døra mellom hjemmet ditt og internett. Mange har aldri endret noe siden den ble satt opp.
 
-<figure><img src="/assets/img/lessons/cyberhygiene/03-hjemmenettet.svg" alt="Et hus med en ruter inni og en hengelås. Piggen holder en hengelås." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/03-hjemmenettet.svg" alt="Et hus med en ruter inni og en hengelås. Piggen holder en hengelås." width="480" height="480"></figure>
 
 :::notes
 Ruteren er den lille boksen med blinkende lys som gir deg wifi. Alt hjemme som er på nett, går gjennom den: mobiler, PC-er, TV-en, kanskje også kameraet, lyspærene og støvsugeren. Er ruteren dårlig sikret, kan naboer bruke nettet ditt, og i verste fall kan noen se eller endre trafikken. Denne leksjonen tar deg gjennom de viktigste innstillingene.
@@ -74,7 +74,7 @@ Når du bytter wifi-passordet, må alle enheter kobles til på nytt. Gjør det e
 
 ## Slik ser en ==trygg== ruter ut
 
-<figure><img src="/assets/img/lessons/cyberhygiene/03-ruteroppsett.svg" alt="Ruterens oppsettside: admin-passord endret, WPA3, gjestenett på, fastvare oppdatert, WPS og fjernadministrasjon av." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/03-ruteroppsett.svg" alt="Ruterens oppsettside: admin-passord endret, WPA3, gjestenett på, fastvare oppdatert, WPS og fjernstyring av." width="480" height="480"></figure>
 
 :::notes
 WPA3 eller WPA2 er krypteringen av wifi-nettet. Velg WPA3 hvis alle enhetene dine støtter det, ellers den blandede modusen. WPS er en knapp for enkel tilkobling som har hatt kjente svakheter, så slå den av. Fjernadministrasjon lar noen styre ruteren fra internett, og bør være av med mindre leverandøren bruker det til å hjelpe deg. Fastvare er programvaren inne i ruteren.
@@ -86,7 +86,7 @@ WPA3 eller WPA2 er krypteringen av wifi-nettet. Velg WPA3 hvis alle enhetene din
 
 ## Del nettet i ==to==
 
-<figure><img src="/assets/img/lessons/cyberhygiene/03-gjestenett.svg" alt="Diagram: ruteren deler nettet i to. Hovednettet har dine egne enheter, gjestenettet har gjester og smarte ting som TV og kamera." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/03-gjestenett.svg" alt="Ruteren deler nettet i to. Hovednettet har dine egne enheter, gjestenettet har gjester og smarte ting som TV og kamera." width="480" height="480"></figure>
 
 :::notes
 Et gjestenett er et eget wifi-nett fra samme ruter. Enheter på gjestenettet kommer seg på internett, men kan ikke se PC-ene og mobilene på hovednettet. Gi gjestenettet til besøkende, og koble gjerne smart-TV, kameraer og andre smarte ting dit også. De får ofte dårligere oppdateringer enn PC-er og mobiler, så det er lurt å holde dem adskilt.
