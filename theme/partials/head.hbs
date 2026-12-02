@@ -1,9 +1,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{meta_title}}</title>
+{{!-- /kurs/ and /workshops/ are routes without a Ghost page, so Ghost only knows the site title for
+     them. Their description and sharing card come from the "seo" block in kurs.hbs / workshops.hbs,
+     placed before ghost_head so it is the first og:/twitter: tag crawlers read. --}}
+<title>{{#is "kurs"}}Alle kurs: fra første passord til hackerteknikker | {{@site.title}}{{else is "workshops"}}Workshops: gjør det i praksis | {{@site.title}}{{else}}{{meta_title}}{{/is}}</title>
+{{{block "seo"}}}
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@600&f[]=recia@400&display=swap">
 <link rel="stylesheet" href="{{asset "css/screen.css"}}">
 {{ghost_head}}
 <link rel="icon" type="image/svg+xml" href="{{asset "img/logo/favicon.svg"}}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{asset "img/logo/favicon-32.png"}}">
 <link rel="apple-touch-icon" href="{{asset "img/logo/apple-touch-icon.png"}}">

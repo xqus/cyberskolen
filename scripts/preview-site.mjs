@@ -106,6 +106,11 @@ hb.registerHelper('ghost_head', () => '');
 hb.registerHelper('ghost_foot', () => '');
 hb.registerHelper('meta_title', function () { return 'Cyberskolen'; });
 hb.registerHelper('navigation', () => '');
+// Ghost's layout blocks: a template fills {{#contentFor "x"}}, the layout prints {{{block "x"}}}.
+const blocks = {};
+hb.registerHelper('contentFor', function (name, options) { (blocks[name] ||= []).push(options.fn(this)); return ''; });
+hb.registerHelper('block', (name) => { const v = (blocks[name] || []).join('\n'); blocks[name] = []; return safe(v); });
+hb.registerHelper('is', function (ctx, options) { return options.inverse(this); });
 hb.registerHelper('page_url', (n) => `#side-${n}`);
 hb.registerHelper('pagination', function () { return this.pagination && this.pagination.pages > 1 ? safe(hb.partials.pagination(this.pagination)) : ''; });
 for (const f of readdirSync(join(THEME, 'partials'))) hb.registerPartial(basename(f, '.hbs'), hb.compile(read(`partials/${f}`)));

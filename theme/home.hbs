@@ -1,4 +1,8 @@
 {{!< default}}
+{{#contentFor "seo"}}
+<meta property="og:locale" content="nb_NO">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"{{@site.url}}/#org","name":"{{@site.title}}","url":"{{@site.url}}/","description":"{{@site.description}}","logo":{"@type":"ImageObject","url":"{{@site.url}}{{asset "img/logo/icon-512.png"}}","width":512,"height":512},"image":"{{@site.url}}{{asset "img/og/site.jpg"}}","inLanguage":"nb"}</script>
+{{/contentFor}}
 {{!-- Landing page. Courses are Ghost pages tagged #course and #level-N (set by the repo sync). --}}
 <main class="site-main home">
 <section class="hero"><div class="wrap">

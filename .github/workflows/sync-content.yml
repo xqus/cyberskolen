@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'content/**'
+      - 'theme/assets/img/courses/**'
       - 'ghost/routes.yaml'
       - 'scripts/**'
   workflow_dispatch:
@@ -71,7 +72,7 @@ jobs:
           else
             echo "routes=true" >> "$GITHUB_OUTPUT"
           fi
-          git diff --name-only "$BASE" HEAD -- content/ > changed.txt
+          git diff --name-only "$BASE" HEAD -- content/ theme/assets/img/courses/ > changed.txt
           echo "Changed files:"; cat changed.txt
           echo "args=--files-from changed.txt" >> "$GITHUB_OUTPUT"
       - name: Sync routes

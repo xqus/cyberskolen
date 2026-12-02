@@ -52,6 +52,29 @@ It gives these URLs:
 
 The theme setting **"Start url"** (Settings → Design → Theme) decides where the "Start her" buttons go. It defaults to `/grunnleggende/`.
 
+## SEO and sharing cards
+
+Every lesson, workshop step, course page, page and news post gets a sharing card: a 1200 × 630 JPEG with the title, the level and the course cover (`content/_og/<kind>-<slug>.jpg`). The sync uploads the pictures to Ghost and attaches them to the item, together with its texts:
+
+| Ghost field | Lesson / step | Course page | Page, news post |
+|---|---|---|---|
+| `feature_image` | the card | the course cover (`theme/assets/img/courses/<slug>.svg`) | `image:` from the front matter (a `/assets/img/…` path is uploaded), else the card |
+| `og_image`, `twitter_image` | the card | the card | the card |
+| `meta_title` | «Leksjon – Kurs \| Cyberskolen» | «Kurs – gratis kurs \| Cyberskolen» | «Tittel \| Cyberskolen» |
+| `meta_description`, `og_description`, `twitter_description` | from `goals`, position and time | `summary` + lessons and time | `excerpt` |
+
+Workshop steps are members-only, so their description and card only use the title and goals, never the step itself.
+Uploaded file names carry the picture's hash, so a picture Ghost already has is never uploaded twice.
+
+After adding or renaming a course, lesson, page or post, or changing a cover, make the cards again and push them with the content:
+
+```sh
+NODE_PATH=$(npm root -g) node scripts/og-images.mjs              # all cards (needs Playwright)
+NODE_PATH=$(npm root -g) node scripts/og-images.mjs grunnleggende # one course and its lessons
+```
+
+The front page, `/kurs/` and `/workshops/` have no Ghost item of their own; their cards are in `theme/assets/img/og/` and `/kurs/` and `/workshops/` set their tags in a `{{#contentFor "seo"}}` block. The front page uses the site settings in Ghost (Settings → General → Metadata, X card and Facebook card).
+
 ## How content works
 
 ```

@@ -2,7 +2,7 @@
      each slide may end with <aside class="cs-notes"> (shown as "Les mer"). A slide whose heading
      is "Sjekkliste" turns its list into a checklist saved on this device. --}}
 <!DOCTYPE html>
-<html lang="{{@site.locale}}" class="is-lesson">
+<html lang="nb" class="is-lesson">
 <head>
 {{> head}}
 </head>
@@ -45,6 +45,7 @@
 {{#primary_tag}}{{#get "posts" filter="tag:{{slug}}+tag:hash-lesson" limit="100" include="tags"}}
 <script type="application/json" id="course-lessons">[{{#foreach posts}}{"slug":"{{slug}}","tags":"{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}"}{{#unless @last}},{{/unless}}{{/foreach}}]</script>
 {{/get}}{{/primary_tag}}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"{{@site.title}}","item":"{{@site.url}}/"}{{#primary_tag}},{"@type":"ListItem","position":2,"name":"{{name}}","item":"{{@site.url}}/{{slug}}/"}{{/primary_tag}},{"@type":"ListItem","position":3,"name":"{{title}}","item":"{{url absolute="true"}}"}]}</script>
 {{/post}}
 <script src="{{asset "js/site.js"}}"></script>
 <script src="{{asset "js/slides.js"}}"></script>

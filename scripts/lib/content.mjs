@@ -12,7 +12,11 @@ export const PAGES_DIR = 'pages';
 // content/posts/*.md: news posts (shown under "Siste nytt" on the front page).
 export const POSTS_DIR = 'posts';
 // Bump when the rendering below changes in a way that should re-sync everything.
-export const RENDER_VERSION = 1;
+export const RENDER_VERSION = 2;
+// content/_og/<name>.jpg: the social sharing cards made by scripts/og-images.mjs. The sync uploads
+// them to Ghost and sets them as og_image and twitter_image (see seoFields and sync.mjs).
+export const OG_DIR = join(CONTENT_DIR, '_og');
+const SITE = 'Cyberskolen';
 // Editorial statuses (same as the kursplan tracker). Only these are sent to Ghost.
 export const STATUSES = ['idea', 'outlined', 'drafting', 'review', 'published'];
 export const SYNC_STATUSES = ['drafting', 'review', 'published'];
@@ -137,8 +141,28 @@ export function renderLesson(lesson) {
     ],
     lexical: toLexical(slides),
   };
+  const ws = course.level === 'workshop';
+  const ordered = [...course.lessons].sort((a, b) => a.order - b.order);
+  const pos = ordered.indexOf(lesson) + 1;
+  const where = `${ws ? 'Steg' : 'Leksjon'} ${pos} av ${ordered.length} i ${ws ? 'workshopen' : 'kurset'} ${course.data.title}`;
+  const goals = Array.isArray(data.goals) ? data.goals.map(String) : [];
+  const learn = goals.length ? `Du ${ws ? 'skal' : 'lærer å'} ${lowerFirst(goals[0])}${goals[1] ? ` og ${lowerFirst(goals[1])}` : ''}.` : '';
+  const learn1 = goals.length ? `Du ${ws ? 'skal' : 'lærer å'} ${lowerFirst(goals[0])}.` : '';
+  const tail = `${where}. Gratis${ws ? ' for medlemmer' : ''}${data.minutes ? `, ca. ${data.minutes} min` : ''}.`;
+  let desc = [learn, learn1, data.excerpt].filter(Boolean).map((l) => `${l} ${tail}`).find((d) => d.length <= 160);
+  if (!desc && learn1 && `${learn1} ${where}.`.length <= 160) desc = `${learn1} ${where}.`;
+  if (!desc && learn1) {
+    // A long goal: cut it at a word so the whole description still fits.
+    const room = 160 - tail.length - 2;
+    desc = `${learn1.slice(0, room).replace(/[\s,;:]+\S*$/, '')} … ${tail}`;
+  }
+  desc = desc || tail;
+  Object.assign(payload, seoFields(`${data.title} – ${course.data.title}`, desc));
+  const ogCard = ogFile(`lesson-${course.slug}-${lesson.slug}`);
+  const images = { og_image: ogCard, feature_image: data.image ? null : ogCard };
   if (data.image) payload.feature_image = data.image;
-  const out = withHash(payload, slides.length);
+  else payload.feature_image_alt = `Delingsbilde for «${data.title}», ${ws ? 'steg' : 'leksjon'} ${pos} i ${course.data.title}`.slice(0, 191);
+  const out = withHash(payload, slides.length, images);
   // Workshop steps are for (free) members. Only set when the post is created, so a step
   // made public by hand in Ghost stays public. Not part of the hash.
   if (course.level === 'workshop') out.createOnly = { visibility: 'members' };
@@ -168,9 +192,13 @@ export function renderPage(page) {
     custom_template: data.template ? `custom-${String(data.template).replace(/^custom-/, '')}` : null,
     tags: [{ name: '#page' }],
     lexical: toLexical(html ? [html] : []),
+    ...seoFields(data.title, String(data.excerpt || '')),
   };
-  if (data.image) payload.feature_image = data.image;
-  return withHash(payload, 1);
+  const ogCard = ogFile(`page-${page.slug}`);
+  const images = { og_image: ogCard, feature_image: localImage(data.image) || (data.image ? null : ogCard) };
+  if (data.image && !images.feature_image) payload.feature_image = data.image;
+  payload.feature_image_alt = String(data.image_alt || `Delingsbilde for «${data.title}»`).slice(0, 191);
+  return withHash(payload, 1, images);
 }
 
 // News posts. Front matter: title, excerpt, tags (public tag names, first one is shown above the
@@ -201,12 +229,15 @@ export function renderPost(post) {
     custom_excerpt: String(data.excerpt || '').slice(0, 300),
     tags: (data.tags || ['Nytt']).map((name) => ({ name: String(name) })),
     lexical: toLexical(html ? [html] : []),
+    ...seoFields(data.title, String(data.excerpt || '')),
   };
-  if (data.image) payload.feature_image = data.image;
+  const ogCard = ogFile(`post-${post.slug}`);
+  const images = { og_image: ogCard, feature_image: localImage(data.image) || (data.image ? null : ogCard) };
+  if (data.image && !images.feature_image) payload.feature_image = data.image;
   if (data.image_alt) payload.feature_image_alt = String(data.image_alt).slice(0, 191);
   // `publish` is not part of the payload or the hash: it only decides the status on create, or
   // moves a draft to published. The sync never unpublishes.
-  return { ...withHash(payload, 1), publish: post.publish };
+  return { ...withHash(payload, 1, images), publish: post.publish };
 }
 
 export function renderCourse(course) {
@@ -232,8 +263,75 @@ export function renderCourse(course) {
     ],
     lexical: toLexical(html.trim() ? [html.trim()] : []),
   };
-  if (data.image) payload.feature_image = data.image;
-  return withHash(payload, 1);
+  const ws = course.level === 'workshop';
+  const n = course.lessons.length;
+  const minutes = course.lessons.reduce((sum, l) => sum + (Number(l.data.minutes) || 0), 0);
+  const summary = String(data.summary || '').replace(/^Nivå \d\.\s*/, '');
+  const facts = `${ws ? 'Gratis workshop' : `Gratis kurs på nivå ${course.level}`}: ${n} ${ws ? 'steg' : n === 1 ? 'leksjon' : 'leksjoner'}${minutes ? `, ${hoursText(minutes)}` : ''}.`;
+  const desc = `${summary} ${facts}`.length <= 160 ? `${summary} ${facts}` : summary;
+  Object.assign(payload, seoFields(`${data.title} – gratis ${ws ? 'workshop' : 'kurs'}`, desc));
+  // The cover drawn for the course is its feature image (the course cards show it); the card
+  // with the title on it is for sharing.
+  const cover = join('theme/assets/img/courses', `${course.slug}.svg`);
+  const images = {
+    og_image: ogFile(`course-${course.slug}`),
+    feature_image: localImage(data.image) || (data.image ? null : existsSync(cover) ? cover : null),
+  };
+  if (data.image && !images.feature_image) payload.feature_image = data.image;
+  if (images.feature_image) payload.feature_image_alt = String(data.image_alt || coverAlt(images.feature_image) || data.title).slice(0, 191);
+  return withHash(payload, 1, images);
+}
+
+// ---- SEO and sharing ----
+
+function lowerFirst(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+function hoursText(min) {
+  if (min < 60) return `ca. ${min} min`;
+  return `ca. ${String(Math.round(min / 30) / 2).replace('.', ',')} timer`;
+}
+
+// meta_title is the <title> (with " | Cyberskolen" when it still fits in 60 characters, which is
+// what search results show); og/twitter titles leave the site name out, since the card shows it.
+export function seoFields(title, description) {
+  const t = String(title);
+  const d = String(description || '').slice(0, 300);
+  const full = `${t} | ${SITE}`;
+  return {
+    meta_title: (full.length <= 60 && !t.includes(SITE) ? full : t).slice(0, 300),
+    meta_description: d || null,
+    og_title: t.slice(0, 300),
+    og_description: d || null,
+    twitter_title: t.slice(0, 300),
+    twitter_description: d || null,
+  };
+}
+
+// The sharing card for an item, if scripts/og-images.mjs has made it.
+export function ogFile(name) {
+  const f = join(OG_DIR, `${name}.jpg`);
+  return existsSync(f) ? f : null;
+}
+
+// `image: /assets/img/…` in front matter points at a picture in the theme: upload that file.
+function localImage(src) {
+  if (!src || !String(src).startsWith('/assets/')) return null;
+  const f = join('theme', String(src));
+  return existsSync(f) ? f : null;
+}
+
+function coverAlt(file) {
+  if (!file.endsWith('.svg')) return '';
+  const m = /aria-label="([^"]+)"/.exec(readFileSync(file, 'utf8').slice(0, 2000));
+  return m ? m[1] : '';
+}
+
+// Ghost file name for an uploaded picture: <name>-<content hash>.<ext>. The hash in the name lets
+// the sync see that Ghost already has this exact picture, so it is uploaded only once.
+export function uploadName(file) {
+  const h = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
+  const base = basename(file).replace(/\.[^.]+$/, '');
+  const ext = file.slice(file.lastIndexOf('.') + 1).toLowerCase();
+  return `${base}-${h}.${ext}`;
 }
 
 // The course plan: every lesson file in order, planned ones too, with time and first goal.
@@ -262,9 +360,12 @@ export function courseStatsTags(course) {
   return tags;
 }
 
-function withHash(payload, slides) {
-  const h = hash({ v: RENDER_VERSION, payload });
-  return { payload: { ...payload, codeinjection_foot: `<!-- cyberskolen-sync ${h} -->` }, hash: h, slides };
+// images: { field: local file } to upload and attach (og_image is also used as twitter_image).
+// Their content goes into the hash, so a new picture is sent even when the text is the same.
+function withHash(payload, slides, images = {}) {
+  const imgs = Object.fromEntries(Object.entries(images).filter(([, f]) => f));
+  const h = hash({ v: RENDER_VERSION, payload, images: Object.fromEntries(Object.entries(imgs).map(([k, f]) => [k, uploadName(f)])) });
+  return { payload: { ...payload, codeinjection_foot: `<!-- cyberskolen-sync ${h} -->` }, hash: h, slides, images: imgs };
 }
 
 export function readHash(codeinjection) {
@@ -281,14 +382,27 @@ export function targetsFor(courses, files, pages = [], posts = []) {
     byPath.set(norm(c.path), { kind: 'course', course: c });
     for (const l of c.lessons) byPath.set(norm(l.path), { kind: 'lesson', lesson: l });
   }
-  const targets = [], missing = [], courseTargets = new Map();
+  // A changed sharing card or course cover re-sends its item (the hash check skips it otherwise).
+  const og = (name) => `${CONTENT_DIR}/_og/${name}.jpg`;
+  for (const p of pages) byPath.set(og(`page-${p.slug}`), { kind: 'page', page: p });
+  for (const p of posts) byPath.set(og(`post-${p.slug}`), { kind: 'post', post: p });
+  for (const c of courses.values()) {
+    byPath.set(og(`course-${c.slug}`), { kind: 'course', course: c });
+    byPath.set(`theme/assets/img/courses/${c.slug}.svg`, { kind: 'course', course: c });
+    for (const l of c.lessons) byPath.set(og(`lesson-${c.slug}-${l.slug}`), { kind: 'lesson', lesson: l });
+  }
+  const targets = [], missing = [], courseTargets = new Map(), seenKeys = new Set();
   // A lesson added, changed or deleted also changes its course's lesson count and time,
   // so the course page is checked too (the hash check skips it if nothing differs).
   const addCourse = (c) => { if (c && !courseTargets.has(c.slug)) courseTargets.set(c.slug, { kind: 'course', course: c }); };
   for (const f of files) {
     const t = byPath.get(norm(f));
     if (t?.kind === 'course') addCourse(t.course);
-    else if (t) { targets.push(t); if (t.kind === 'lesson') addCourse(t.lesson.course); }
+    else if (t) {
+      const key = t.kind === 'lesson' ? t.lesson.path : (t.page || t.post).path;
+      if (!seenKeys.has(key)) { seenKeys.add(key); targets.push(t); }
+      if (t.kind === 'lesson') addCourse(t.lesson.course);
+    }
     else if (norm(f).startsWith(CONTENT_DIR + '/') && f.endsWith('.md') && !existsSync(f)) {
       missing.push(f);
       addCourse(courses.get(norm(f).split('/')[1]));

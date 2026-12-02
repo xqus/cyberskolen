@@ -47,7 +47,7 @@ export class GhostAdmin {
   // resource: 'posts' | 'pages'. Returns Map slug -> {id, slug, status, updated_at, codeinjection_foot}
   async findBySlugs(resource, slugs) {
     const found = new Map();
-    const fields = 'id,slug,status,updated_at,codeinjection_foot';
+    const fields = 'id,slug,status,updated_at,codeinjection_foot,feature_image,og_image,twitter_image';
     for (let i = 0; i < slugs.length; i += 40) {
       const chunk = slugs.slice(i, i + 40);
       const filter = encodeURIComponent(`slug:[${chunk.join(',')}]`);
@@ -78,6 +78,25 @@ export class GhostAdmin {
       const text = await res.text();
       const hint = res.status === 403 ? ' (this Ghost site does not let integrations change routes; upload ghost/routes.yaml by hand in Settings → Labs)' : '';
       throw new Error(`POST /settings/routes/yaml/ -> ${res.status}: ${text}${hint}`);
+    }
+  }
+
+  // Upload a picture (JPEG, PNG, SVG …) to Ghost's image store. Returns its public URL.
+  async uploadImage(buffer, filename, type) {
+    for (let attempt = 1; ; attempt++) {
+      const form = new FormData();
+      form.append('file', new Blob([buffer], { type }), filename);
+      form.append('purpose', 'image');
+      form.append('ref', filename);
+      const res = await fetch(`${this.base}/images/upload/`, {
+        method: 'POST',
+        headers: { Authorization: `Ghost ${makeToken(this.key)}`, 'Accept-Version': 'v5.0' },
+        body: form,
+      });
+      if (res.ok) return (await res.json()).images[0].url;
+      const text = await res.text();
+      if ((res.status === 429 || res.status >= 500) && attempt < 4) { await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt)); continue; }
+      throw new Error(`POST /images/upload/ (${filename}) -> ${res.status}: ${text.slice(0, 300)}`);
     }
   }
 

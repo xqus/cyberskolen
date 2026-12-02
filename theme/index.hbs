@@ -1,4 +1,6 @@
 {{!< default}}
+{{!-- Only used by the /leksjoner/ collection (the front page uses home.hbs): keep it out of search. --}}
+{{#contentFor "seo"}}<meta name="robots" content="noindex, follow">{{/contentFor}}
 {{!-- News list (posts that are not lessons). --}}
 <main class="site-main backdrop"><div class="wrap">
   <header class="list-head list-head--art"><div class="list-head__copy"><p class="cs-eyebrow">Nytt</p><h1 class="h1">Nytt fra {{@site.title}}</h1><p class="lead muted">Nye kurs, workshops og ting som er verdt å vite om.</p></div><img class="list-head__art" src="{{asset "img/scenes/news.svg"}}" width="640" height="360" alt=""></header>

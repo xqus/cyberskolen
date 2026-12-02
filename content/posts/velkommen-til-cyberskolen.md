@@ -2,12 +2,13 @@
 title: "Velkommen til Cyberskolen"
 excerpt: "Gratis kurs i digital trygghet for alle, fra første passord til hvordan angrep faktisk skjer. Her er hva du finner, og hvordan du kommer i gang."
 tags: ["Nytt"]
+# image: a picture in the theme (/assets/img/…) is uploaded to Ghost and becomes the feature image.
+image: /assets/img/posts/velkommen-til-cyberskolen/piggen-vinker.svg
+image_alt: "Piggen vinker velkommen. Rundt ham svever en nøkkel, en svindel-e-post med fiskekrok, en mobil og en hengelås."
 # publish: true lets the sync publish this post (created as published, or moved from draft to
 # published). Ghost does not e-mail it to members. Leave it out to get a draft.
 publish: true
 ---
-
-<figure class="cs-post-art cs-post-art--wide"><img src="/assets/img/posts/velkommen-til-cyberskolen/piggen-vinker.svg" alt="Piggen vinker velkommen. Rundt ham svever en nøkkel, en svindel-e-post med fiskekrok, en mobil og en hengelås." width="800" height="400"></figure>
 
 Hei, og velkommen! Cyberskolen er en gratis nettskole i digital trygghet. Her lærer du å kjenne igjen svindel, sikre kontoene dine og forstå hvordan angrep faktisk skjer. Du trenger ikke kunne noe fra før.
 

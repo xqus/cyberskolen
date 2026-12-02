@@ -1,4 +1,6 @@
 {{!< default}}
+{{!-- Tag archives repeat the course pages, so search engines should list the course page instead. --}}
+{{#contentFor "seo"}}<meta name="robots" content="noindex, follow">{{/contentFor}}
 {{!-- Tag archive. For a course tag, point to the course page (same slug). --}}
 <main class="site-main backdrop"><div class="wrap">
 {{#tag}}

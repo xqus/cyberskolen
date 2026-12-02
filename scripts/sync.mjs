@@ -16,9 +16,12 @@
 //   * Items already published in Ghost are left alone unless --update-published is given.
 //   * Lessons are only synced once their status is drafting, review or published.
 //   * Deleted files are reported, never deleted in Ghost.
+//   * Pictures (the sharing card from content/_og/, the course cover, a local `image:`) are uploaded
+//     to Ghost and attached as feature_image / og_image / twitter_image. The upload's file name holds
+//     the picture's hash, so a picture Ghost already has is reused, not uploaded again.
 import { readFileSync, appendFileSync } from 'node:fs';
 import {
-  loadCourses, loadPages, loadPosts, renderLesson, renderCourse, renderPage, renderPost, readHash, targetsFor, allTargets, SYNC_STATUSES,
+  loadCourses, loadPages, loadPosts, renderLesson, renderCourse, renderPage, renderPost, readHash, targetsFor, allTargets, uploadName, SYNC_STATUSES,
 } from './lib/content.mjs';
 import { GhostAdmin } from './lib/ghost.mjs';
 
@@ -80,6 +83,25 @@ async function main() {
   }
 
   const ghost = new GhostAdmin(process.env.GHOST_ADMIN_API_URL, process.env.GHOST_ADMIN_API_KEY);
+  const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp' };
+  const uploaded = new Map();
+  // Turn j.images (field -> local file) into Ghost URLs on the payload, uploading only new pictures.
+  async function withImages(j, cur) {
+    const out = { ...j.payload };
+    for (const [field, file] of Object.entries(j.images || {})) {
+      const name = uploadName(file);
+      const stem = name.replace(/\.[^.]+$/, '');
+      const have = [cur?.[field], cur?.twitter_image, cur?.og_image, cur?.feature_image].find((u) => u && u.includes(stem));
+      let url = have || uploaded.get(name);
+      if (!url) {
+        if (dryRun) url = `(upload ${name})`;
+        else { url = await ghost.uploadImage(readFileSync(file), name, TYPES[name.split('.').pop()] || 'application/octet-stream'); uploaded.set(name, url); }
+      }
+      out[field] = url;
+      if (field === 'og_image') out.twitter_image = url;
+    }
+    return out;
+  }
   for (const [resource, list] of Object.entries(jobs)) {
     if (!list.length) continue;
     const existing = await ghost.findBySlugs(resource, list.map((j) => j.payload.slug));
@@ -88,11 +110,13 @@ async function main() {
       const kind = resource === 'pages' ? 'page' : j.news ? 'post' : 'lesson';
       if (!cur) {
         const status = j.publish ? 'published' : 'draft';
-        if (!dryRun) await ghost.create(resource, { ...j.payload, ...(j.createOnly || {}), status });
+        const doc = await withImages(j, null);
+        if (!dryRun) await ghost.create(resource, { ...doc, ...(j.createOnly || {}), status });
         log(dryRun ? 'would add' : 'added', j.label, `new ${kind} ${status === 'published' ? 'published' : 'draft'} /${j.payload.slug}/${j.createOnly?.visibility ? ` (${j.createOnly.visibility} only)` : ''}`);
       } else if (j.publish && cur.status === 'draft') {
         // A news post marked `publish: true` that is still a draft in Ghost: send it and publish it.
-        if (!dryRun) await ghost.update(resource, cur.id, { ...j.payload, status: 'published', updated_at: cur.updated_at });
+        const doc = await withImages(j, cur);
+        if (!dryRun) await ghost.update(resource, cur.id, { ...doc, status: 'published', updated_at: cur.updated_at });
         log(dryRun ? 'would publish' : 'published', j.label, `post /${j.payload.slug}/`);
       } else if (readHash(cur.codeinjection_foot) === j.hash) {
         log('unchanged', j.label);
@@ -100,7 +124,8 @@ async function main() {
         log('held', j.label, `${kind} is ${cur.status} in Ghost; run the workflow with "update published" to push the change`);
       } else {
         // Never send status, so a published item stays published and a draft stays a draft.
-        if (!dryRun) await ghost.update(resource, cur.id, { ...j.payload, updated_at: cur.updated_at });
+        const doc = await withImages(j, cur);
+        if (!dryRun) await ghost.update(resource, cur.id, { ...doc, updated_at: cur.updated_at });
         log(dryRun ? 'would edit' : 'updated', j.label, `${cur.status} /${j.payload.slug}/`);
       }
     }
