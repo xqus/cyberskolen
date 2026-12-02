@@ -4,7 +4,7 @@
     <span>{{#if @site.description}}{{@site.description}}{{else}}Gratis kurs i digital trygghet. Ingen reklame, ingen sporing.{{/if}}</span>
   </div>
   <nav class="foot-nav" aria-label="Bunnmeny">
-    {{#if @site.secondary_navigation}}{{navigation type="secondary"}}{{else}}<a href="{{@site.url}}/#kurs">Kurs</a><a href="{{@site.url}}/om/">Om Cyberskolen</a>{{#if @site.members_enabled}}<a href="{{@site.url}}/meld-deg-pa/">Nyhetsbrev</a>{{/if}}{{/if}}
+    {{#if @site.secondary_navigation}}{{navigation type="secondary"}}{{else}}<a href="{{@site.url}}/kurs/">Kurs</a><a href="{{@site.url}}/om/">Om Cyberskolen</a>{{#if @site.members_enabled}}<a href="{{@site.url}}/meld-deg-pa/">Nyhetsbrev</a>{{/if}}{{/if}}
   </nav>
   <span class="foot-meta mono">© {{date format="YYYY"}} {{@site.title}}</span>
 </div></footer>

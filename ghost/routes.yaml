@@ -7,6 +7,7 @@
 # - Everything else (news) uses the normal /{slug}/ and is shown on the front page.
 
 routes:
+  /kurs/: kurs                    # all courses, as a ladder of levels
   /meld-deg-pa/: members-signup   # newsletter sign-up
   /logg-inn/: members-signin       # magic-link sign-in
   /konto/: members-account         # member account

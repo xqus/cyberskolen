@@ -38,7 +38,8 @@ If your Ghost site refuses the upload (some hosts don't let integrations change 
 
 It gives these URLs:
 
-- `/` – front page with all courses
+- `/` – front page with the level 1 courses
+- `/kurs/` – all courses, as a ladder of levels (template `kurs.hbs`)
 - `/grunnleggende/` – course overview (a Ghost page)
 - `/grunnleggende/hvorfor-akkurat-deg/` – a lesson (a Ghost post), kept out of the front page feed
 
@@ -46,7 +47,7 @@ It gives these URLs:
 
 1. Merge to `main`, or open **Actions → Deploy theme → Run workflow**. This uploads and activates the theme.
 2. Open **Actions → Sync lessons and routes to Ghost → Run workflow** with scope `all`. This uploads the routes and creates the course pages and every lesson that is ready (see statuses below) as drafts.
-3. In Ghost Admin, look over the drafts and publish what you want live. Also set **Settings → Design → Navigation** (for example `Kurs` → `/#kurs`).
+3. In Ghost Admin, look over the drafts and publish what you want live. Also set **Settings → Design → Navigation** (for example `Kurs` → `/kurs/`, `Om` → `/om/`).
 
 The theme setting **"Start url"** (Settings → Design → Theme) decides where the "Start her" buttons go. It defaults to `/grunnleggende/`.
 
@@ -177,7 +178,8 @@ npm run sync:routes -- --dry-run         # compare routes.yaml with Ghost
 
 | Template | Used for |
 |---|---|
-| `home.hbs` | Front page: hero, how it works, courses by level, workshops, news |
+| `home.hbs` | Front page: hero, how it works, level 1 courses, news |
+| `kurs.hbs` | `/kurs/`: every course by level, with workshops last |
 | `custom-course.hbs` (*Course*) | Course overview: lessons in order, progress, "Fortsett" button |
 | `custom-lesson.hbs` (*Lesson*) | Full-screen slideshow: arrows, swipe, keyboard, dots, "Les mer", checklist |
 | `custom-about.hbs` (*About*) | About page with avatar, name, promises and newsletter box |

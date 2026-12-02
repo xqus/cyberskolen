@@ -6,7 +6,7 @@
     <p class="cs-eyebrow">Gratis kurs i digital trygghet</p>
     <h1>Bli <span class="cs-mark">vanskelig</span> å lure på nett.</h1>
     <p class="lead">Korte kurs som tar deg fra helt nybegynner til trygg ekspert. Ett lysbilde om gangen, og en sjekkliste du kan gjøre i dag.</p>
-    <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary" href="#kurs">Se alle kurs</a></div>
+    <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div>
     <div class="hero-proof">{{#get "pages" filter="tag:hash-course" limit="100" fields="id"}}<span><b>{{pagination.total}}</b> kurs</span>{{/get}}<span><b>15 min</b> per leksjon</span><span><b>0 kr</b>, alltid</span></div>
   </div>
   <div class="hero-art" role="img" aria-label="Piggen pinnsvinet ved siden av en falsk e-post med en mistenkelig avsenderadresse">
@@ -26,14 +26,11 @@
 
 <section class="section" id="kurs"><div class="wrap ladder">
   <div class="ladder__head">
-    <div class="section-head"><p class="cs-eyebrow">Kursene</p><h2>Fra første passord til <span class="cs-mark">hackerteknikker</span></h2><p class="lead muted">Tre nivåer som bygger på hverandre. Start på nivå 1, eller hopp inn der du kjenner deg igjen.</p></div>
-    <ul class="ladder__facts">{{#get "pages" filter="tag:hash-course+tag:-hash-level-workshop" limit="100" fields="id"}}<li>{{plural pagination.total empty="Kurs kommer" singular="% kurs" plural="% kurs"}}</li>{{/get}}<li data-total-lessons hidden></li><li>Gratis · uten konto</li></ul>
+    <div class="section-head"><p class="cs-eyebrow">Start her</p><h2>Kursene for <span class="cs-mark">alle</span></h2><p class="lead muted">Ingen forkunnskaper. Når du er ferdig, venter nivå 2 og 3.</p></div>
+    <a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs og nivåer →</a>
   </div>
   <div class="ladder__rungs">
     {{> level-group level="1" marker="01" title="For alle" tagline="Ingen forkunnskaper. Start her."}}
-    {{> level-group level="2" marker="02" title="Viderekommen" tagline="Du kan det grunnleggende og vil skjønne hvordan svindlerne jobber."}}
-    {{> level-group level="3" marker="03" title="Avansert" tagline="For deg som vil forstå teknikken bak."}}
-    {{#if @custom.show_workshops}}{{> level-group level="workshop" marker="+" title="Workshops" tagline="For grupper, på stedet eller digitalt."}}{{/if}}
   </div>
 </div></section>
 

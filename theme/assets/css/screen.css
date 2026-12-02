@@ -780,3 +780,5 @@ a.course-card.is-active:hover .course-card__cta { background: var(--brand); box-
   .scene { height: 180px; }
 }
 @media (prefers-reduced-motion: reduce) { .course-card__cta { transition: none; } }
+.kurs-page .section-head h1 { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+@media (min-width: 900px) { .kurs-page .section-head h1 { font-size: 48px; line-height: 1.05; } }
