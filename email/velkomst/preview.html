@@ -1,0 +1,140 @@
+<title>Cyberskolen velkomst-e-post</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: dark Cyberskolen stage; a light email "sheet" as Ghost sends it, setup steps beside it */
+:root {
+  --stage: #0E1014; --stage-raised: #151820; --line: #262B35; --ink: #E8EAF0; --ink-muted: #9AA1B2;
+  --mint: #3DDC97; --on-mint: #0B2A1D; --violet: #A894FF; --pink: #FF7AC6;
+  --sheet: #FFFFFF; --sheet-ink: #15171C; --sheet-muted: #5B6170; --sheet-line: #E4E6EB; --callout: #F1EEFF;
+  --display: "Fraunces", Georgia, serif; --body: "Source Serif 4", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --stage: #F3F4F7; --stage-raised: #FFFFFF; --line: #DADDE4; --ink: #15171C; --ink-muted: #5B6170; --mint: #1E9E68; --on-mint: #FFFFFF; color-scheme: light } }
+:root[data-theme="light"] { --stage: #F3F4F7; --stage-raised: #FFFFFF; --line: #DADDE4; --ink: #15171C; --ink-muted: #5B6170; --mint: #1E9E68; --on-mint: #FFFFFF; color-scheme: light }
+body { background: var(--stage); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 960px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+h1.page { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 6px 0 4px; text-wrap: balance; }
+.page-head { grid-column: 1 / -1; }
+.page-head p { margin: 0; color: var(--ink-muted); max-width: 70ch; }
+
+/* inbox chrome */
+.client { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--stage-raised); }
+.meta { padding: 14px 18px; border-bottom: 1px solid var(--line); display: grid; gap: 2px; font-size: 14px; }
+.meta b { font-family: var(--display); font-weight: 600; font-size: 18px; }
+.meta span { color: var(--ink-muted); font-family: var(--mono); font-size: 12px; }
+.sheet-bg { background: #F6F7F9; padding: 24px 12px; }
+.sheet { background: var(--sheet); color: var(--sheet-ink); max-width: 600px; margin: 0 auto; padding: 28px 28px 32px; border-radius: 6px; }
+.sheet img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.sheet h1 { font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1.15; margin: 26px 0 14px; text-wrap: balance; }
+.sheet h2 { font-family: var(--display); font-weight: 600; font-size: 23px; line-height: 1.2; margin: 34px 0 14px; }
+.sheet p, .sheet li { font-size: 17px; }
+.sheet p { margin: 0 0 14px; }
+.sheet ul { padding-left: 22px; margin: 14px 0; }
+.sheet .facts { font-family: var(--mono); font-size: 13px; color: var(--sheet-muted); }
+.btn { display: inline-block; background: #3DDC97; color: #0B2A1D; font-family: var(--body); font-weight: 600; padding: 12px 22px; border-radius: 8px; text-decoration: none; margin: 4px 0 8px; }
+.callout { background: var(--callout); border-radius: 8px; padding: 14px 16px; margin: 24px 0; font-size: 16px; }
+.sign { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.sign img { width: 120px; border-radius: 0; flex: none; }
+.ps { color: var(--sheet-muted); font-style: italic; font-size: 15px !important; border-top: 1px solid var(--sheet-line); padding-top: 14px; margin-top: 18px !important; }
+mark.ph { background: #FFF1B8; color: inherit; padding: 0 3px; border-radius: 3px; font-family: var(--mono); font-size: .82em; }
+
+/* side panel */
+aside { display: grid; gap: 22px; min-width: 0; }
+.panel { border: 1px solid var(--line); border-radius: 14px; background: var(--stage-raised); padding: 20px 22px; }
+.panel h2 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 4px 0 12px; }
+.panel ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.panel p { margin: 0 0 10px; color: var(--ink-muted); font-size: 15px; }
+code { font-family: var(--mono); font-size: 13px; background: color-mix(in srgb, var(--violet) 16%, transparent); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.files { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.files li { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 13px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.files li span:last-child { color: var(--ink-muted); white-space: nowrap; }
+.copy { font-family: var(--mono); font-size: 12px; background: transparent; color: var(--mint); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.copy:focus-visible, .btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+</style>
+
+<div class="wrap">
+  <header class="page-head">
+    <div class="label">Ghost · velkomst-e-post · gratis medlemmer</div>
+    <h1 class="page">Velkommen til Cyberskolen</h1>
+    <p>Slik ser e-posten ut for nye medlemmer og nyhetsbrev-abonnenter. Teksten lages i Ghosts egen editor; bildene er PNG fordi e-postprogrammer ikke viser SVG.</p>
+  </header>
+
+  <section class="client" aria-label="Forhåndsvisning av e-posten">
+    <div class="meta">
+      <b>Velkommen til Cyberskolen</b>
+      <span>Fra: Cyberskolen · Til: deg</span>
+    </div>
+    <div class="sheet-bg">
+      <article class="sheet">
+        <img src="png/velkommen.png" width="600" height="300" alt="Piggen vinker ved siden av et åpent brev: velkommen til Cyberskolen">
+        <h1>Velkommen til Cyberskolen!</h1>
+        <p>Hei <mark class="ph">{first_name, "du"}</mark>!</p>
+        <p>Så fint at du er med. Cyberskolen er et gratis kurs i digital sikkerhet for helt vanlige folk. Du trenger ingen forkunnskaper, bare litt nysgjerrighet.</p>
+        <p>Svindlerne er flinke, men du kan bli flinkere. Vi starter med det alle bør kunne, i korte leksjoner du tar i ditt eget tempo.</p>
+
+        <h2>Start med første leksjon</h2>
+        <img src="png/forste-leksjon.png" width="600" height="338" alt="En robot sender samme svindelmelding til tusenvis av mennesker. Én av dem er deg, og Piggen blir overrasket.">
+        <p style="margin-top:16px"><b>Hvorfor akkurat deg?</b> «Jeg har ingenting å hente.» Det tror mange, og det er nettopp derfor svindlere lykkes. På ti minutter får du vite hva de egentlig er ute etter, og de tre vanligste måtene kontoer blir overtatt på.</p>
+        <a class="btn" href="#">Start første leksjon →</a>
+
+        <h2>Dette lærer du i Grunnleggende</h2>
+        <img src="png/dette-laerer-du.png" width="600" height="165" alt="Fire ting du lærer: passord, totrinnsbekreftelse, svindel-e-post og oppdateringer">
+        <ul>
+          <li>Lage passord som holder, og la en passordbehandler huske dem</li>
+          <li>Slå på totrinnsbekreftelse der det betyr mest</li>
+          <li>Kjenne igjen svindel på e-post, SMS og telefon</li>
+          <li>Holde mobil og PC oppdatert, og ta sikkerhetskopi før det smeller</li>
+        </ul>
+        <p class="facts">8 leksjoner · ca. 2,5 timer til sammen · gratis</p>
+
+        <div class="callout"><b>Et tips allerede nå:</b> Vi ber deg aldri om passord, engangskoder eller BankID på e-post. Får du en e-post fra «Cyberskolen» som gjør det, er det svindel. Slett den.</div>
+
+        <div class="sign">
+          <img src="png/piggen-hilsen.png" width="120" height="120" alt="Piggen jubler">
+          <p style="margin:0">Vi ses i første leksjon!<br><b>Hilsen Piggen og Cyberskolen</b></p>
+        </div>
+        <p class="ps">P.S. Jeg er Piggen, pinnsvinet som følger deg gjennom kurset. Når noe virker farlig, ruller jeg meg sammen og tenker meg om. Det skal du også lære.</p>
+      </article>
+    </div>
+  </section>
+
+  <aside>
+    <div class="panel">
+      <div class="label">Oppsett</div>
+      <h2>Legg den inn i Ghost</h2>
+      <ol>
+        <li>Ghost Admin → <b>Settings → Membership → Welcome emails</b>. Slå på e-posten for <b>gratis medlemmer</b> og klikk <b>Edit</b>.</li>
+        <li><div class="row">Emne: <code id="subj">Velkommen til Cyberskolen</code><button class="copy" type="button" data-copy="subj">Kopier</button></div></li>
+        <li>Bygg e-posten ovenfra og ned som til venstre. Bilder: skriv <code>/image</code> og last opp PNG-en, og legg inn alt-teksten. Knapp: <code>/button</code>. Tipsboks: <code>/callout</code>. Piggen nederst settes til liten bredde.</li>
+        <li><div class="row">Knappelenke: <code id="link">https://DITT-NETTSTED/grunnleggende/hvorfor-akkurat-deg/</code><button class="copy" type="button" data-copy="link">Kopier</button></div> Bytt ut <code>DITT-NETTSTED</code> med adressen til siden.</li>
+        <li>Klikk <b>Send test email</b>, sjekk på mobil og i Gmail eller Outlook, og lagre.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <div class="label">Filer</div>
+      <h2>Bildene</h2>
+      <p>Ligger i repoet under <code>email/velkomst/png/</code> og i prosjektmappen <code>cyberskolen/email/velkomst/</code>. Alle er i dobbel størrelse, så de blir skarpe på mobil.</p>
+      <ul class="files">
+        <li><span>velkommen.png</span><span>1200 × 600</span></li>
+        <li><span>forste-leksjon.png</span><span>1200 × 676</span></li>
+        <li><span>dette-laerer-du.png</span><span>1200 × 330</span></li>
+        <li><span>piggen-hilsen.png</span><span>240 × 240</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="label">Merk</div>
+      <p>Finner du ikke personaliseringen <code>{first_name, "du"}</code> i editoren, skriv bare «Hei!». Kopien og stegene ligger også i <code>email/velkomst/README.md</code>.</p>
+    </div>
+  </aside>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+  const el = document.getElementById(b.dataset.copy);
+  const done = () => { b.textContent = 'Kopiert'; setTimeout(() => b.textContent = 'Kopier', 1500); };
+  navigator.clipboard.writeText(el.textContent).then(done).catch(() => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+}));
+</script>
