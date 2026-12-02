@@ -188,3 +188,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Ta gjerne vare på arket sammen med nødarket fra passordbehandleren. Det blir din personlige sikkerhetsplan.
 :::
+

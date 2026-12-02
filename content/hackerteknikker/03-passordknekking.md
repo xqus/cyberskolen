@@ -151,3 +151,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Sjekk lekkasjesjekken i passordbehandleren din. Den viser ofte hvilke passord som er svake eller gjenbrukt.
 :::
+

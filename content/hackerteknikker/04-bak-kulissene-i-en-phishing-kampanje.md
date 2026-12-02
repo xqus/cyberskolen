@@ -165,3 +165,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Å vite hvor «Logg ut alle» er før du trenger det, sparer deg for verdifulle minutter.
 :::
+

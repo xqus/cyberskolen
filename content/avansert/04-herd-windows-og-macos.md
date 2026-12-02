@@ -188,3 +188,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Avkrysningene lagres bare på denne enheten. Herder du flere maskiner i familien, gjør sjekklisten på hver av dem.
 :::
+

@@ -170,3 +170,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Sett gjerne en påminnelse i kalenderen om å se på innloggingshistorikken én gang i måneden. Det tar to minutter.
 :::
+

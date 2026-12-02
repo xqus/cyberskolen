@@ -167,3 +167,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Diskkryptering tar litt tid første gang, men du kan bruke PC-en mens den jobber. Etterpå merker du ingenting til den.
 :::
+

@@ -152,3 +152,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Avkrysningene lagres bare på denne enheten. Har du lyst på en grundigere gjennomgang, ta workshopen «Har du lekket?».
 :::
+

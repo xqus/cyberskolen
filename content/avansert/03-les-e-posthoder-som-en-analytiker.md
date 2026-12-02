@@ -170,3 +170,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Det er lettere å oppdage det unormale når du har sett hvordan det normale ser ut. Bruk fem minutter på en ekte e-post fra banken før du ser på en svindel.
 :::
+

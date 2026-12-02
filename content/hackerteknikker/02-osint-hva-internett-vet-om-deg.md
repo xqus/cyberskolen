@@ -171,3 +171,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Gjenta søket på deg selv en gang i året. Det tar et kvarter, og du oppdager ofte noe nytt.
 :::
+

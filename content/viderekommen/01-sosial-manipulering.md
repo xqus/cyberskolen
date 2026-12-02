@@ -179,3 +179,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Den siste er viktig hvis du har foreldre eller besteforeldre som bruker SMS og WhatsApp. En samtale på fem minutter kan spare dem for mye penger.
 :::
+

@@ -167,3 +167,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Gjeldsregisteret viser usikret gjeld som forbrukslån og kredittkort. Det tar to minutter med BankID, og gir deg ro i magen.
 :::
+

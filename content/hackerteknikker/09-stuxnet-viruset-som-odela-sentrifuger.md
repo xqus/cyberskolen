@@ -164,3 +164,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Vil du lese mer, er boka «Countdown to Zero Day» av Kim Zetter den grundigste fortellingen om Stuxnet.
 :::
+

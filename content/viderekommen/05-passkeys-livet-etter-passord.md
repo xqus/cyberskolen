@@ -169,3 +169,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Når du har én passnøkkel som virker, går de neste raskt. Se etter tilbudet neste gang du logger inn på en tjeneste.
 :::
+

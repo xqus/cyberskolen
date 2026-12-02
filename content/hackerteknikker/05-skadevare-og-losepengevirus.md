@@ -153,3 +153,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Test gjerne at du faktisk får tilbake en fil fra sikkerhetskopien. Workshopen «Sikkerhetskopi som faktisk virker» viser hvordan.
 :::
+

@@ -163,3 +163,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Er du utvikler selv, les gjennom hele OWASP topp 10 på owasp.org. Den er gratis og har eksempler for hver feil.
 :::
+

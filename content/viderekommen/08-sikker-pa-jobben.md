@@ -168,3 +168,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Er du sjef eller styremedlem i en forening, er rutinen for kontonummer og godkjenning av betalinger noe av det mest lønnsomme du kan innføre.
 :::
+

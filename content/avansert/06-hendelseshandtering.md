@@ -168,3 +168,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Planen trenger ikke være pen. Det viktigste er at den finnes, og at den ligger et sted du finner den selv om PC-en og mobilen ikke virker.
 :::
+

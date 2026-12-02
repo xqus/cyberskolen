@@ -153,3 +153,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Slå også av «koble til åpne nett automatisk» hvis mobilen din har den innstillingen.
 :::
+

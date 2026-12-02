@@ -184,3 +184,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Bokmerkene er det enkleste tiltaket i hele leksjonen. Når du alltid går til banken via bokmerket, kan ingen lenke lure deg til feil side.
 :::
+

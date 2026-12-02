@@ -168,3 +168,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Du trenger ikke være flink for å starte. Alle som driver med dette, begynte med den første oppgaven.
 :::
+

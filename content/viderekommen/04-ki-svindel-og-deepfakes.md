@@ -184,3 +184,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Det tar fem minutter, og det er en av de få tingene i hele Cyberskolen som beskytter mot en svindel du nesten ikke kan oppdage på andre måter.
 :::
+

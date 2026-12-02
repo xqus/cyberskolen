@@ -169,3 +169,4 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 :::notes
 Fortell gjerne familien om kjendisannonsene. De er så vanlige at de fleste har sett dem, men ikke alle vet at de er falske.
 :::
+
