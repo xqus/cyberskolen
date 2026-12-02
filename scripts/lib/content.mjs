@@ -5,6 +5,7 @@ import { join, basename, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { Marked } from 'marked';
 import YAML from 'yaml';
+import { SHARE_VERSION } from './share.mjs';
 
 export const CONTENT_DIR = 'content';
 // content/pages/*.md: standalone Ghost pages (about, privacy …), not courses.
@@ -13,9 +14,11 @@ export const PAGES_DIR = 'pages';
 export const POSTS_DIR = 'posts';
 // Bump when the rendering below changes in a way that should re-sync everything.
 export const RENDER_VERSION = 2;
-// content/_og/<name>.jpg: the social sharing cards made by scripts/og-images.mjs. The sync uploads
-// them to Ghost and sets them as og_image and twitter_image (see seoFields and sync.mjs).
-export const OG_DIR = join(CONTENT_DIR, '_og');
+// Sharing pictures (og_image / twitter_image) are made from each item's own picture by the sync
+// itself (sharePicture below, rendered by lib/share.mjs), so new lessons, pages and posts get one
+// with no extra step.
+const LEVEL_COLOR = { 1: '#3DDC97', 2: '#A894FF', 3: '#FFC857', workshop: '#FF7AC6' };
+const SHARE_DEFAULT = { page: 'theme/assets/img/posts/velkommen-til-cyberskolen/piggen-vinker.svg', post: 'theme/assets/img/scenes/news.svg' };
 const SITE = 'Cyberskolen';
 // Editorial statuses (same as the kursplan tracker). Only these are sent to Ghost.
 export const STATUSES = ['idea', 'outlined', 'drafting', 'review', 'published'];
@@ -158,7 +161,7 @@ export function renderLesson(lesson) {
   }
   desc = desc || tail;
   Object.assign(payload, seoFields(`${data.title} – ${course.data.title}`, desc));
-  const ogCard = ogFile(`lesson-${course.slug}-${lesson.slug}`);
+  const ogCard = sharePicture(`lesson-${course.slug}-${lesson.slug}`, [localImage(data.image), firstPicture(lesson.body, true), courseCover(course)], LEVEL_COLOR[course.level]);
   const images = { og_image: ogCard, feature_image: data.image ? null : ogCard };
   if (data.image) payload.feature_image = data.image;
   else payload.feature_image_alt = `Delingsbilde for «${data.title}», ${ws ? 'steg' : 'leksjon'} ${pos} i ${course.data.title}`.slice(0, 191);
@@ -194,7 +197,7 @@ export function renderPage(page) {
     lexical: toLexical(html ? [html] : []),
     ...seoFields(data.title, String(data.excerpt || '')),
   };
-  const ogCard = ogFile(`page-${page.slug}`);
+  const ogCard = sharePicture(`page-${page.slug}`, [localImage(data.image), firstPicture(page.body), SHARE_DEFAULT.page], LEVEL_COLOR[1]);
   const images = { og_image: ogCard, feature_image: localImage(data.image) || (data.image ? null : ogCard) };
   if (data.image && !images.feature_image) payload.feature_image = data.image;
   payload.feature_image_alt = String(data.image_alt || `Delingsbilde for «${data.title}»`).slice(0, 191);
@@ -231,7 +234,7 @@ export function renderPost(post) {
     lexical: toLexical(html ? [html] : []),
     ...seoFields(data.title, String(data.excerpt || '')),
   };
-  const ogCard = ogFile(`post-${post.slug}`);
+  const ogCard = sharePicture(`post-${post.slug}`, [localImage(data.image), firstPicture(post.body), SHARE_DEFAULT.post], LEVEL_COLOR[1]);
   const images = { og_image: ogCard, feature_image: localImage(data.image) || (data.image ? null : ogCard) };
   if (data.image && !images.feature_image) payload.feature_image = data.image;
   if (data.image_alt) payload.feature_image_alt = String(data.image_alt).slice(0, 191);
@@ -274,7 +277,7 @@ export function renderCourse(course) {
   // with the title on it is for sharing.
   const cover = join('theme/assets/img/courses', `${course.slug}.svg`);
   const images = {
-    og_image: ogFile(`course-${course.slug}`),
+    og_image: sharePicture(`course-${course.slug}`, [localImage(data.image), courseCover(course), SHARE_DEFAULT.page], LEVEL_COLOR[course.level]),
     feature_image: localImage(data.image) || (data.image ? null : existsSync(cover) ? cover : null),
   };
   if (data.image && !images.feature_image) payload.feature_image = data.image;
@@ -306,10 +309,24 @@ export function seoFields(title, description) {
   };
 }
 
-// The sharing card for an item, if scripts/og-images.mjs has made it.
-export function ogFile(name) {
-  const f = join(OG_DIR, `${name}.jpg`);
-  return existsSync(f) ? f : null;
+// The sharing picture for an item: the first of `candidates` (repo paths) that exists.
+// Returns { name, src, color }; the sync renders it to a 1200 × 630 JPEG (lib/share.mjs).
+export function sharePicture(name, candidates, color) {
+  const src = candidates.find((f) => f && existsSync(f));
+  return src ? { name, src, color } : null;
+}
+
+// The first picture from the theme in a body (`/assets/img/….svg|png|webp`). For lessons only
+// the lesson illustrations count, not Piggen poses.
+function firstPicture(body, lessonsOnly = false) {
+  const re = lessonsOnly ? /\/assets\/img\/(lessons\/[^"')\s]+\.(?:svg|png|webp|jpe?g))/ : /\/assets\/img\/([^"')\s]+\.(?:svg|png|webp|jpe?g))/;
+  const m = re.exec(body || '');
+  return m ? join('theme/assets/img', m[1]) : null;
+}
+
+function courseCover(course) {
+  const f = join('theme/assets/img/courses', `${course.slug}.svg`);
+  return existsSync(f) ? f : join('theme/assets/img/courses', course.level === 'workshop' ? 'workshop.svg' : 'grunnleggende.svg');
 }
 
 // `image: /assets/img/…` in front matter points at a picture in the theme: upload that file.
@@ -327,7 +344,13 @@ function coverAlt(file) {
 
 // Ghost file name for an uploaded picture: <name>-<content hash>.<ext>. The hash in the name lets
 // the sync see that Ghost already has this exact picture, so it is uploaded only once.
+// A sharing picture ({ name, src, color }) is named after its source picture and SHARE_VERSION,
+// so it is only drawn and uploaded again when the picture behind it changes.
 export function uploadName(file) {
+  if (typeof file === 'object') {
+    const h = createHash('sha256').update(`${SHARE_VERSION}|${file.color}|`).update(readFileSync(file.src)).digest('hex').slice(0, 10);
+    return `${file.name}-${h}.jpg`;
+  }
   const h = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
   const base = basename(file).replace(/\.[^.]+$/, '');
   const ext = file.slice(file.lastIndexOf('.') + 1).toLowerCase();
@@ -382,15 +405,8 @@ export function targetsFor(courses, files, pages = [], posts = []) {
     byPath.set(norm(c.path), { kind: 'course', course: c });
     for (const l of c.lessons) byPath.set(norm(l.path), { kind: 'lesson', lesson: l });
   }
-  // A changed sharing card or course cover re-sends its item (the hash check skips it otherwise).
-  const og = (name) => `${CONTENT_DIR}/_og/${name}.jpg`;
-  for (const p of pages) byPath.set(og(`page-${p.slug}`), { kind: 'page', page: p });
-  for (const p of posts) byPath.set(og(`post-${p.slug}`), { kind: 'post', post: p });
-  for (const c of courses.values()) {
-    byPath.set(og(`course-${c.slug}`), { kind: 'course', course: c });
-    byPath.set(`theme/assets/img/courses/${c.slug}.svg`, { kind: 'course', course: c });
-    for (const l of c.lessons) byPath.set(og(`lesson-${c.slug}-${l.slug}`), { kind: 'lesson', lesson: l });
-  }
+  // A changed course cover re-sends its course page (the hash check skips it otherwise).
+  for (const c of courses.values()) byPath.set(`theme/assets/img/courses/${c.slug}.svg`, { kind: 'course', course: c });
   const targets = [], missing = [], courseTargets = new Map(), seenKeys = new Set();
   // A lesson added, changed or deleted also changes its course's lesson count and time,
   // so the course page is checked too (the hash check skips it if nothing differs).

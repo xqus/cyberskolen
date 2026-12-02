@@ -16,14 +16,18 @@
 //   * Items already published in Ghost are left alone unless --update-published is given.
 //   * Lessons are only synced once their status is drafting, review or published.
 //   * Deleted files are reported, never deleted in Ghost.
-//   * Pictures (the sharing card from content/_og/, the course cover, a local `image:`) are uploaded
-//     to Ghost and attached as feature_image / og_image / twitter_image. The upload's file name holds
+//   * Pictures are uploaded to Ghost and attached as feature_image / og_image / twitter_image:
+//     the sharing picture (made here from the item's own picture, see lib/share.mjs), the course
+//     cover, a local `image:`. The upload's file name holds
 //     the picture's hash, so a picture Ghost already has is reused, not uploaded again.
 import { readFileSync, appendFileSync } from 'node:fs';
 import {
   loadCourses, loadPages, loadPosts, renderLesson, renderCourse, renderPage, renderPost, readHash, targetsFor, allTargets, uploadName, SYNC_STATUSES,
 } from './lib/content.mjs';
 import { GhostAdmin } from './lib/ghost.mjs';
+import { openRenderer } from './lib/share.mjs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -85,6 +89,8 @@ async function main() {
   const ghost = new GhostAdmin(process.env.GHOST_ADMIN_API_URL, process.env.GHOST_ADMIN_API_KEY);
   const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp' };
   const uploaded = new Map();
+  const shareDir = join(tmpdir(), 'cyberskolen-share');
+  let renderer = null; // opened on the first sharing picture that Ghost doesn't have yet
   // Turn j.images (field -> local file) into Ghost URLs on the payload, uploading only new pictures.
   async function withImages(j, cur) {
     const out = { ...j.payload };
@@ -95,7 +101,15 @@ async function main() {
       let url = have || uploaded.get(name);
       if (!url) {
         if (dryRun) url = `(upload ${name})`;
-        else { url = await ghost.uploadImage(readFileSync(file), name, TYPES[name.split('.').pop()] || 'application/octet-stream'); uploaded.set(name, url); }
+        else {
+          let path = file;
+          if (typeof file === 'object') {
+            renderer ||= await openRenderer();
+            path = await renderer.render({ ...file, name: name.replace(/\.jpg$/, '') }, shareDir);
+          }
+          url = await ghost.uploadImage(readFileSync(path), name, TYPES[name.split('.').pop()] || 'application/octet-stream');
+          uploaded.set(name, url);
+        }
       }
       out[field] = url;
       if (field === 'og_image') out.twitter_image = url;
@@ -130,6 +144,7 @@ async function main() {
       }
     }
   }
+  if (renderer) await renderer.close();
   return finish();
 }
 

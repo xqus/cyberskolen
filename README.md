@@ -52,28 +52,32 @@ It gives these URLs:
 
 The theme setting **"Start url"** (Settings → Design → Theme) decides where the "Start her" buttons go. It defaults to `/grunnleggende/`.
 
-## SEO and sharing cards
+## SEO and sharing pictures
 
-Every lesson, workshop step, course page, page and news post gets a sharing picture, a 1200 × 630 JPEG without text (`content/_og/<kind>-<slug>.jpg`): a lesson or step shares its own first illustration (the course cover if it has none), a course or workshop its cover, a page or post its picture. The sync uploads the pictures to Ghost and attaches them to the item, together with its texts:
+This is automatic for every lesson, workshop step, course page, page and news post, including new ones: the sync attaches the pictures and texts below in Ghost, and nothing has to be made by hand.
+
+The **sharing picture** (og:image / twitter:image) is the item's own picture, drawn by the sync as a 1200 × 630 JPEG without text (`scripts/lib/share.mjs`, Playwright, also in GitHub Actions). A wide picture fills it; a square lesson picture sits in the middle on the dark dot grid. Which picture (`sharePicture` in `scripts/lib/content.mjs`), first match wins:
+
+| Item | Sharing picture |
+|---|---|
+| Lesson / workshop step | `image:` (a `/assets/img/…` path) → the first lesson illustration in it (`/assets/img/lessons/…`, not Piggen poses) → the course cover |
+| Course / workshop page | `image:` → its cover `theme/assets/img/courses/<slug>.svg` |
+| Page | `image:` → the first `/assets/img/…` picture in it → Piggen waving |
+| News post | `image:` → the first `/assets/img/…` picture in it → the news scene |
+
+So the first picture in a lesson is the one people see when it is shared: put the lesson's main illustration first.
 
 | Ghost field | Lesson / step | Course page | Page, news post |
 |---|---|---|---|
-| `feature_image` | the card | the course cover (`theme/assets/img/courses/<slug>.svg`) | `image:` from the front matter (a `/assets/img/…` path is uploaded), else the card |
-| `og_image`, `twitter_image` | the card | the card | the card |
+| `feature_image` | the sharing picture | the course cover | `image:` (a `/assets/img/…` path is uploaded), else the sharing picture |
+| `og_image`, `twitter_image` | the sharing picture | the sharing picture | the sharing picture |
 | `meta_title` | «Leksjon – Kurs \| Cyberskolen» | «Kurs – gratis kurs \| Cyberskolen» | «Tittel \| Cyberskolen» |
 | `meta_description`, `og_description`, `twitter_description` | from `goals`, position and time | `summary` + lessons and time | `excerpt` |
 
-Workshop steps are members-only, so their description and card only use the title and goals, never the step itself.
-Uploaded file names carry the picture's hash, so a picture Ghost already has is never uploaded twice.
+Workshop steps are members-only, so their description uses only the title and goals, never the step text.
+Uploaded file names carry a hash of the source picture, so a picture is only drawn and uploaded again when it changes (bump `SHARE_VERSION` in `scripts/lib/share.mjs` to redraw all). Items already published in Ghost get new pictures and texts only when the sync workflow is run with "update published".
 
-After adding or renaming a course, lesson, page or post, or changing a cover, make the cards again and push them with the content:
-
-```sh
-NODE_PATH=$(npm root -g) node scripts/og-images.mjs              # all cards (needs Playwright)
-NODE_PATH=$(npm root -g) node scripts/og-images.mjs grunnleggende # one course and its lessons
-```
-
-The front page, `/kurs/` and `/workshops/` have no Ghost item of their own; their cards are in `theme/assets/img/og/` and `/kurs/` and `/workshops/` set their tags in a `{{#contentFor "seo"}}` block. The front page uses the site settings in Ghost (Settings → General → Metadata, X card and Facebook card).
+The front page, `/kurs/` and `/workshops/` have no Ghost item of their own. Their pictures are in `theme/assets/img/og/` (`node scripts/og-images.mjs` redraws them), `/kurs/` and `/workshops/` set their tags in a `{{#contentFor "seo"}}` block, and the front page uses the site settings in Ghost (Settings → General → Metadata, X card and Facebook card). `node scripts/og-images.mjs --preview <dir>` draws every item's sharing picture into a folder for a look.
 
 ## How content works
 

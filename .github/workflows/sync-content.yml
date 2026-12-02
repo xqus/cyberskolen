@@ -43,6 +43,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The sync draws the sharing pictures (og:image) itself, with Playwright's Chromium.
+      - run: npx playwright install --with-deps chromium
       - name: Work out what changed
         id: scope
         env:

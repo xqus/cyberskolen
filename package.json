@@ -23,6 +23,7 @@
     "yaml": "^2.6.0"
   },
   "devDependencies": {
-    "gscan": "^6.7.0"
+    "gscan": "^6.7.0",
+    "playwright": "^1.63.0"
   }
 }
