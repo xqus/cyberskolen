@@ -82,8 +82,8 @@ async function main() {
       const cur = existing.get(j.payload.slug);
       const kind = resource === 'pages' ? 'page' : 'lesson';
       if (!cur) {
-        if (!dryRun) await ghost.create(resource, { ...j.payload, status: 'draft' });
-        log(dryRun ? 'would add' : 'added', j.label, `new ${kind} draft /${j.payload.slug}/`);
+        if (!dryRun) await ghost.create(resource, { ...j.payload, ...(j.createOnly || {}), status: 'draft' });
+        log(dryRun ? 'would add' : 'added', j.label, `new ${kind} draft /${j.payload.slug}/${j.createOnly?.visibility ? ` (${j.createOnly.visibility} only)` : ''}`);
       } else if (readHash(cur.codeinjection_foot) === j.hash) {
         log('unchanged', j.label);
       } else if (cur.status !== 'draft' && !updatePublished) {

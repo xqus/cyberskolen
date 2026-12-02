@@ -136,7 +136,11 @@ export function renderLesson(lesson) {
     lexical: toLexical(slides),
   };
   if (data.image) payload.feature_image = data.image;
-  return withHash(payload, slides.length);
+  const out = withHash(payload, slides.length);
+  // Workshop steps are for (free) members. Only set when the post is created, so a step
+  // made public by hand in Ghost stays public. Not part of the hash.
+  if (course.level === 'workshop') out.createOnly = { visibility: 'members' };
+  return out;
 }
 
 export function loadPages(root = CONTENT_DIR) {

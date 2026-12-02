@@ -84,7 +84,7 @@ In Ghost this becomes a **page** with the template *Course*, the course tag (e.g
 
 The sync also adds the **course plan** to the end of the course page: every lesson file in order, with its title, `minutes` and first goal ("Du lærer å …"), ready or not. The course page turns it into the lesson list, so lessons that aren't synced yet show as "Kommer". The lesson player remembers the slide you're on, so the list can show "Lysbilde 5 av 12" and the "Fortsett" button picks up there.
 
-**Workshops** are courses with `level: "workshop"` and a `difficulty`. They are hands-on and done alone, on the learner's own devices, so each "lesson" is a step (the course page says *Stegene* and *Start workshopen*). They are listed on `/workshops/`, not on the `/kurs/` ladder.
+**Workshops** are courses with `level: "workshop"` and a `difficulty`. They are hands-on and done alone, on the learner's own devices, so each "lesson" is a step (the course page says *Stegene* and *Start workshopen*). They are listed on `/workshops/`, not on the `/kurs/` ladder. Workshops are for (free) members: the sync creates new workshop steps with visibility **Members only**. It only sets this when it creates the post, so you can still change it by hand in Ghost. Course pages and `/workshops/` stay public so visitors can sign up there.
 
 Each course card on the front page has its own scene (`theme/partials/course-art.hbs`, matched on the course slug). A course with a feature image uses that instead; a new course without either gets Piggen pointing.
 
