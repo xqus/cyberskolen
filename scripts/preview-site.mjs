@@ -126,6 +126,9 @@ function render(template, context, { member = null, storage = null, theme = '' }
 const course = (slug) => ({ post: pages.find((p) => p.slug === slug) });
 const g = posts.filter((p) => p.primary_tag.slug === 'grunnleggende');
 const progress = g.length > 2 ? { 'cs-done': { [g[0].slug]: 1, [g[1].slug]: 1 }, 'cs-pos': { [g[2].slug]: { i: 4, n: 11 } } } : null;
+// Every lesson of the first course done, one lesson of cyberhygiene done: a completed card next to one in progress.
+const h = posts.filter((p) => p.primary_tag.slug === 'cyberhygiene');
+const complete = g.length ? { 'cs-done': Object.fromEntries([...g, ...h.slice(0, 1)].map((p) => [p.slug, 1])) } : null;
 const member = { name: 'Kari', email: 'kari@example.com', created_at: '2026-11-20' };
 const out = {
   'index': render('home', { posts: news }),
@@ -133,6 +136,9 @@ const out = {
   'home-light': render('home', { posts: news }, { theme: 'light' }),
   'kurs': render('kurs', {}),
   'kurs-progress': render('kurs', {}, { storage: progress }),
+  'kurs-complete': render('kurs', {}, { storage: complete }),
+  'home-complete': render('home', { posts: news }, { storage: complete }),
+  'course-complete': render('custom-course', course('grunnleggende'), { storage: complete }),
   'workshops': render('workshops', {}),
   'workshop': render('custom-course', course('passordbehandler-pa-en-kveld')),
   'workshop-ctf': render('custom-course', course('din-forste-ctf')),
