@@ -54,7 +54,7 @@ The theme setting **"Start url"** (Settings → Design → Theme) decides where 
 
 ## SEO and sharing cards
 
-Every lesson, workshop step, course page, page and news post gets a sharing card: a 1200 × 630 JPEG with the title, the level and the course cover (`content/_og/<kind>-<slug>.jpg`). The sync uploads the pictures to Ghost and attaches them to the item, together with its texts:
+Every lesson, workshop step, course page, page and news post gets a sharing picture, a 1200 × 630 JPEG without text (`content/_og/<kind>-<slug>.jpg`): a lesson or step shares its own first illustration (the course cover if it has none), a course or workshop its cover, a page or post its picture. The sync uploads the pictures to Ghost and attaches them to the item, together with its texts:
 
 | Ghost field | Lesson / step | Course page | Page, news post |
 |---|---|---|---|
