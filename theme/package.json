@@ -44,7 +44,7 @@
       },
       "about_avatar": {
         "type": "image",
-        "description": "Avatar on the about page. Empty: the drawing from kilappen.no is used",
+        "description": "Avatar on the about page. Empty: Piggen is shown",
         "group": "post"
       },
       "about_name": {
@@ -55,13 +55,13 @@
       },
       "about_role": {
         "type": "text",
-        "default": "Lager Cyberskolen og KI-lappen",
+        "default": "Lager Cyberskolen",
         "description": "One line under the name on the about page",
         "group": "post"
       },
       "about_link": {
         "type": "text",
-        "default": "https://kilappen.no/om/",
+        "default": "",
         "description": "Link from the name on the about page (leave empty for none)",
         "group": "post"
       },

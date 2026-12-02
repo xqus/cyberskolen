@@ -11,8 +11,8 @@
     <figure class="about-maker" aria-label="Hvem som lager Cyberskolen">
       <div class="about-maker__avatar">
         {{#if @custom.about_avatar}}<img src="{{img_url @custom.about_avatar size="s"}}" alt="Tegning av {{@custom.about_name}}" width="160" height="160">
-        {{else}}<img src="https://kilappen.no/content/images/size/w400/2026/11/audun.svg" alt="Tegning av {{@custom.about_name}}" width="160" height="160">{{/if}}
         <img class="about-maker__piggen" src="{{asset "img/piggen/piggen-head-wink.svg"}}" alt="" width="64" height="64">
+        {{else}}<img src="{{asset "img/piggen/piggen-head-hello.svg"}}" alt="Piggen pinnsvinet" width="160" height="160">{{/if}}
       </div>
       <figcaption>
         <span class="about-maker__hi">Hei, jeg er</span>

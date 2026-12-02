@@ -130,7 +130,7 @@ In Ghost a lesson is a **post** with the template *Lesson*, its course tag first
 
 Pages like the about page live in `content/pages/`. The file name is the slug (`om.md` → `/om/`). Front matter: `title`, optional `excerpt`, `image` and `template` (for example `about` uses `custom-about.hbs`). They sync as drafts like everything else.
 
-The about page shows an avatar and name from the theme settings (Settings → Design → Theme): **About avatar** (upload an image; without one the drawing from kilappen.no is used), **About name**, **About role** and **About link**.
+The about page shows an avatar and name from the theme settings (Settings → Design → Theme): **About avatar** (upload an image; without one Piggen is shown), **About name**, **About role** and **About link**.
 
 ### Members and newsletter
 
