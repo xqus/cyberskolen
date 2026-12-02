@@ -5,7 +5,7 @@ status: review
 goals:
   - "Forstå risikoen ved «juice jacking»"
   - "Bruke egen lader eller ladekabel uten data"
-  - "Si nei til ukjente USB-pinner"
+  - "Si nei til ukjente minnepinner"
 ---
 
 <p class="cs-eyebrow">Cyberhygiene · leksjon 8 · ca. 10 min</p>
@@ -17,7 +17,7 @@ Lite batteri på flyplassen, og en ledig USB-port rett ved siden av deg. Kan det
 <figure><img src="/assets/img/lessons/cyberhygiene/08-gratis-lading.svg" alt="En ladestasjon med USB-uttak på en flyplass. En mobil er koblet til, og Piggen er mistenksom." width="480" height="480"></figure>
 
 :::notes
-Du har kanskje sett advarsler om at offentlige USB-ladere kan stjele data fra mobilen. Det kalles «juice jacking». Denne korte leksjonen forklarer hvordan det kan virke, hvor stor risikoen egentlig er, og noen enkle vaner som fjerner den nesten helt. Og så handler den om noe som er mye mer vanlig: USB-pinner du finner.
+Du har kanskje sett advarsler om at offentlige USB-ladere kan stjele data fra mobilen. Det kalles «juice jacking». Denne korte leksjonen forklarer hvordan det kan virke, hvor stor risikoen egentlig er, og noen enkle vaner som fjerner den nesten helt. Og så handler den om noe som er mye mer vanlig: minnepinner du finner.
 :::
 
 ---
@@ -29,11 +29,11 @@ Du har kanskje sett advarsler om at offentlige USB-ladere kan stjele data fra mo
 <ol class="cs-goals">
 <li><span><b>Forklare hva «juice jacking» er</b>, og hvor stor risikoen er.</span></li>
 <li><span><b>Lade trygt</b> med egen lader eller en ladekabel uten data.</span></li>
-<li><span><b>Si nei til ukjente USB-pinner</b>, uansett hvor fristende de er.</span></li>
+<li><span><b>Si nei til ukjente minnepinner</b>, uansett hvor fristende de er.</span></li>
 </ol>
 
 :::notes
-Denne leksjonen er kort, fordi vanene er enkle. Det viktigste er å vite at en USB-kontakt kan gjøre mer enn å gi strøm, og at det finnes en lett måte å unngå det på. Til slutt ser vi på USB-pinner, som er en mye mer kjent vei inn for angripere.
+Denne leksjonen er kort, fordi vanene er enkle. Det viktigste er å vite at en USB-kontakt kan gjøre mer enn å gi strøm, og at det finnes en lett måte å unngå det på. Til slutt ser vi på minnepinner, som er en mye mer kjent vei inn for angripere.
 :::
 
 ---
@@ -95,10 +95,10 @@ Både iPhone og Android spør når du kobler mobilen til noe som vil ha tilgang 
 
 ---
 
-<blockquote class="cs-statement"><p>Ukjente USB-pinner hører hjemme i <span class="cs-mark">søpla</span>, ikke i PC-en.</p><cite>Piggens regel nr. 14</cite></blockquote>
+<blockquote class="cs-statement"><p>Ukjente minnepinner hører hjemme i <span class="cs-mark">søpla</span>, ikke i PC-en.</p><cite>Piggens regel nr. 14</cite></blockquote>
 
 :::notes
-Dette er den virkelige faren. Angripere har i mange år lagt igjen USB-pinner på parkeringsplasser og i kantiner, i håp om at noen er nysgjerrige. En pinne kan inneholde skadevare, eller utgi seg for å være et tastatur som skriver kommandoer på PC-en på et sekund. Finner du en, lever den til hittegods eller IT-avdelingen, uten å sette den inn.
+Dette er den virkelige faren. Angripere har i mange år lagt igjen minnepinner på parkeringsplasser og i kantiner, i håp om at noen er nysgjerrige. En minnepinne kan inneholde skadevare, eller utgi seg for å være et tastatur som skriver kommandoer på PC-en på et sekund. Finner du en, lever den til hittegods eller IT-avdelingen, uten å sette den inn.
 :::
 
 ---
@@ -107,7 +107,7 @@ Dette er den virkelige faren. Angripere har i mange år lagt igjen USB-pinner p�
 
 ## Pinne på parkeringsplassen
 
-<p>Du finner en USB-pinne utenfor jobben. Den har en lapp med teksten «Lønninger 2027».</p>
+<p>Du finner en minnepinne utenfor jobben. Den har en lapp med teksten «Lønninger 2027».</p>
 
 <div class="cs-quiz" data-why="Riktig svar: C. Lappen er laget for å gjøre deg nysgjerrig. Gi pinnen til IT-avdelingen uten å sette den inn noe sted.">
 
@@ -118,7 +118,7 @@ Dette er den virkelige faren. Angripere har i mange år lagt igjen USB-pinner p�
 </ul></div>
 
 :::notes
-I forsøk der forskere har lagt ut USB-pinner, har mange av dem blitt satt inn i en PC. Nysgjerrighet og hjelpsomhet er akkurat det angriperen spiller på. B er heller ikke trygt: en gammel PC hjemme er ofte koblet til det samme nettet som resten av familien. Det var en USB-pinne som tok med seg Stuxnet inn i et anlegg uten internett.
+I forsøk der forskere har lagt ut minnepinner, har mange av dem blitt satt inn i en PC. Nysgjerrighet og hjelpsomhet er akkurat det angriperen spiller på. B er heller ikke trygt: en gammel PC hjemme er ofte koblet til det samme nettet som resten av familien. Det var en minnepinne som tok med seg Stuxnet inn i et anlegg uten internett.
 :::
 
 ---
@@ -130,7 +130,7 @@ I forsøk der forskere har lagt ut USB-pinner, har mange av dem blitt satt inn i
 <ul class="cs-takeaways">
 <li>Egen lader i stikkontakten eller powerbank. Da er risikoen borte.</li>
 <li>Må du bruke USB-uttak: ladekabel uten data og «Ikke tillat».</li>
-<li>Ukjente USB-pinner settes aldri inn noe sted.</li>
+<li>Ukjente minnepinner settes aldri inn noe sted.</li>
 </ul>
 
 <div class="cs-speech"><img class="cs-speech__piggen" src="/assets/img/piggen/piggen-wink.svg" alt=""><p class="cs-speech__bubble">Din egen lader er den tryggeste laderen på flyplassen.</p></div>
@@ -148,7 +148,7 @@ Gjør disse i dag. Vi husker hva du har krysset av på denne enheten.
 - Legg laderen i veska eller reisebagen<small>Med stikkontakt-plugg, ikke bare kabelen.</small>
 - Skaff en powerbank eller en datablokker<small>Begge koster lite og er nyttige på reise.</small>
 - Lær å kjenne igjen spørsmålet om datatilgang på mobilen<small>Svaret ved lading er alltid «Ikke tillat».</small>
-- Bestem deg nå: ukjente USB-pinner settes aldri inn<small>Lever dem til hittegods eller IT-avdelingen.</small>
+- Bestem deg nå: ukjente minnepinner settes aldri inn<small>Lever dem til hittegods eller IT-avdelingen.</small>
 
 :::notes
 Sjekklisten er det viktigste i leksjonen: kunnskap hjelper først når du bruker den. Legg laderen i veska allerede nå, så er den med på neste tur. Disse vanene tar nesten ingen tid, og du har dem med deg på hver reise. Avkrysningene lagres bare på denne enheten, så du kan fortsette senere.
