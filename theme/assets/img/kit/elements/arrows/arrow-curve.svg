@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120" role="img" aria-label="Pil, bue">
+<defs><filter id="el-arrow-curve-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<path d="M20 100 C40 30 130 20 170 60 M150 58 L172 62 L170 40" fill="none" stroke="#A894FF" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" opacity=".5" filter="url(#el-arrow-curve-b)"/><path d="M20 100 C40 30 130 20 170 60 M150 58 L172 62 L170 40" fill="none" stroke="#A894FF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

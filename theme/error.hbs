@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{statusCode}} · {{@site.title}}</title>
+<link rel="stylesheet" href="{{asset "css/screen.css"}}">
+</head>
+<body>
+<div class="cs-root"><main class="wrap error-page">
+  <img src="{{asset "img/piggen/piggen-confused.svg"}}" alt="Piggen pinnsvinet ser forvirret ut">
+  <p class="cs-eyebrow">Feil {{statusCode}}</p>
+  <h1>{{#match statusCode 404}}Denne siden finnes ikke.{{else}}Noe gikk galt.{{/match}}</h1>
+  <p class="muted">{{message}}</p>
+  <a class="cs-btn cs-btn--primary" href="{{@site.url}}/">Til forsiden</a>
+</main></div>
+</body>
+</html>

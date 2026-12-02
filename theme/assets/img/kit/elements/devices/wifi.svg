@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Wifi">
+<defs><filter id="el-wifi-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<path d="M30 70 A70 70 0 0 1 130 70 M46 88 A46 46 0 0 1 114 88 M62 106 A22 22 0 0 1 98 106" fill="none" stroke="#A894FF" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" opacity=".5" filter="url(#el-wifi-b)"/><path d="M30 70 A70 70 0 0 1 130 70 M46 88 A46 46 0 0 1 114 88 M62 106 A22 22 0 0 1 98 106" fill="none" stroke="#A894FF" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="80" cy="124" r="14.4" fill="#A894FF" opacity=".45" filter="url(#el-wifi-b)"/><circle cx="80" cy="124" r="8" fill="#A894FF"/>
+</svg>

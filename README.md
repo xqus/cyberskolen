@@ -1,0 +1,169 @@
+# Cyberskolen
+
+Free Norwegian courses in digital safety, published on [Ghost](https://ghost.org).
+This repo holds both the **Ghost theme** and the **course content**. GitHub Actions push them to Ghost:
+
+| What changed on `main` | What happens |
+|---|---|
+| `theme/**` | The theme is checked with gscan, zipped, uploaded and activated in Ghost. |
+| `content/**` | Only the changed lesson and course files are sent to Ghost, as **drafts**. Unchanged ones are skipped. Nothing is ever published automatically. |
+| anything else | Nothing. |
+
+Only GitHub holds the Ghost Admin API key (as an encrypted secret). Nobody else, including Claude, needs it.
+
+## One-time setup
+
+### 1. Create a custom integration in Ghost
+
+1. In Ghost Admin, go to **Settings → Advanced → Integrations**.
+2. Click **Add custom integration**, name it `GitHub sync`, and click **Create**.
+3. Keep the page open. You need two values from it:
+   - **Admin API key** (looks like `6489…:a1b2c3…`, an id, a colon and a long hex secret)
+   - **API URL** (looks like `https://your-site.ghost.io`)
+
+Treat the Admin API key like a password: it can change anything on the site. Don't paste it in chats, issues or commits.
+
+### 2. Add the two secrets to GitHub
+
+1. In this repo on GitHub, go to **Settings → Secrets and variables → Actions**.
+2. Click **New repository secret** twice:
+   - `GHOST_ADMIN_API_URL`: the API URL from step 1, e.g. `https://your-site.ghost.io`
+   - `GHOST_ADMIN_API_KEY`: the Admin API key from step 1
+
+### 3. Upload the routes file (manual, once)
+
+Ghost does not let integrations change routes, so upload [`ghost/routes.yaml`](ghost/routes.yaml) yourself:
+**Settings → Labs → Routes → Upload routes file**. Do it again only if that file changes.
+
+It gives these URLs:
+
+- `/` – front page with all courses
+- `/grunnleggende/` – course overview (a Ghost page)
+- `/grunnleggende/hvorfor-akkurat-deg/` – a lesson (a Ghost post), kept out of the front page feed
+
+### 4. First deploy
+
+1. Merge to `main`, or open **Actions → Deploy theme → Run workflow**. This uploads and activates the theme.
+2. Open **Actions → Sync lessons to Ghost → Run workflow** with scope `all`. This creates the course pages and every lesson that is ready (see statuses below) as drafts.
+3. In Ghost Admin, look over the drafts and publish what you want live. Also set **Settings → Design → Navigation** (for example `Kurs` → `/#kurs`).
+
+The theme setting **"Start url"** (Settings → Design → Theme) decides where the "Start her" buttons go. It defaults to `/grunnleggende/`.
+
+## How content works
+
+```
+content/
+  grunnleggende/            one folder per course (folder name = URL slug = Ghost tag slug)
+    course.md               the course overview page
+    01-hvorfor-akkurat-deg.md
+    02-passord-som-holder.md
+  _examples/
+    sjekk-lenken.md         every slide type, never synced; copy from it
+```
+
+### Course (`course.md`)
+
+```yaml
+---
+title: "Grunnleggende"
+level: 1               # 1, 2, 3 or "workshop"
+order: 1               # order within its level on the front page
+summary: "Det alle bør kunne …"    # shown on the card and under the title
+image: /content/images/…           # optional; a Piggen illustration is used otherwise
+goals:                 # optional, shown as "Dette lærer du"
+  - "Lage passord som holder"
+---
+Optional intro text in Markdown.
+```
+
+In Ghost this becomes a **page** with the template *Course*, the course tag (e.g. `Grunnleggende`) and the internal tags `#course`, `#level-1` and `#order-01`.
+
+### Lesson (`NN-slug.md`)
+
+```markdown
+---
+title: "Hvorfor akkurat deg?"
+minutes: 10
+status: drafting       # idea → outlined → drafting → review → published
+goals:
+  - "Forklare hvorfor vanlige folk er mål for svindlere"
+---
+
+<p class="cs-eyebrow">Grunnleggende · ca. 10 min</p>
+
+## Hvorfor ==akkurat== deg?
+
+Én eller to setninger om hvorfor dette er viktig.
+
+![Piggen vinker](/assets/img/piggen/piggen-hello.svg)
+
+:::notes
+Les mer-teksten: forklaringen en lærer ville sagt høyt.
+:::
+
+---
+
+## Sjekkliste
+
+- Første ting du gjør i dag<small>Kort forklaring.</small>
+```
+
+- The number in the file name is the lesson order; the rest is the URL slug. Both can be overridden with `order:` and `slug:`.
+- A line with only `---` starts a new slide. In Ghost each slide is an HTML card with a divider between them.
+- `:::notes` … `:::` is the "Les mer" panel. Every slide should have one (the lessons are self-study, with no audio).
+- `==word==` highlights one word in a heading (pink italic).
+- An image on its own line becomes a figure. Piggen images (`/assets/img/piggen/…`) get the mascot layout.
+- A slide whose heading is **Sjekkliste** turns its list into a checklist saved on the learner's device.
+- Quizzes, true/false, "find the red flags", compare and steps are plain HTML. Copy them from [`content/_examples/sjekk-lenken.md`](content/_examples/sjekk-lenken.md).
+- **Only lessons with status `drafting`, `review` or `published` are synced.** `idea` and `outlined` stay in the repo.
+- Images shipped with the theme are under `/assets/img/`: `piggen/` (40 poses), `illustrations/`, and `kit/` (elements, windows, scenes, backgrounds from the illustration kit).
+
+In Ghost a lesson is a **post** with the template *Lesson*, its course tag first (that makes the URL), and the internal tags `#lesson` and `#order-NN`.
+
+### Preview a lesson locally
+
+```sh
+npm install
+npm run preview -- content/grunnleggende/01-hvorfor-akkurat-deg.md
+# open preview/hvorfor-akkurat-deg.html in a browser
+```
+
+`npm run check` runs the same checks as pull requests: gscan on the theme and a render of every lesson.
+
+## How the sync decides what to send
+
+1. **Only changed files.** On a push to `main`, the workflow lists the files under `content/` that changed in that push and syncs only those. (If the sync scripts themselves changed, it checks everything.)
+2. **Only changed content.** Each item in Ghost carries a short content hash in its code injection footer (`<!-- cyberskolen-sync … -->`). If the hash matches the repo, the item is skipped. A run with scope `all` therefore only touches what actually differs.
+3. **Drafts only.** New posts and pages are created as drafts. Updates never change the status.
+4. **Published items are held.** If a lesson or course page is already published in Ghost, the sync leaves it alone and says so in the run summary. To push those changes, run **Sync lessons to Ghost** by hand with **update published** ticked.
+5. **No deletes.** Deleting or renaming a file never deletes anything in Ghost. The run summary lists it so you can tidy up by hand. (Renaming a lesson's slug creates a new draft.)
+
+The repo is the source of truth. Edits made to synced lessons inside Ghost are overwritten the next time that file changes. Edit the file instead.
+
+Every run writes a table of what it did to the run's summary page in the Actions tab.
+
+You can also run the sync from your own machine:
+
+```sh
+export GHOST_ADMIN_API_URL=https://your-site.ghost.io
+export GHOST_ADMIN_API_KEY=…            # from the integration
+npm run sync -- --all --dry-run         # show what would change
+npm run sync -- --all
+```
+
+## Theme
+
+`theme/` is a standard Ghost theme (Ghost 5 and 6), ported from the Cyberskolen mockups and design kit.
+
+| Template | Used for |
+|---|---|
+| `home.hbs` | Front page: hero, how it works, courses by level, workshops, news |
+| `custom-course.hbs` (*Course*) | Course overview: lessons in order, progress, "Fortsett" button |
+| `custom-lesson.hbs` (*Lesson*) | Full-screen slideshow: arrows, swipe, keyboard, dots, "Les mer", checklist |
+| `post.hbs`, `page.hbs`, `index.hbs`, `tag.hbs`, `error.hbs` | News, plain pages, lists, errors |
+
+- Dark first, with light mode when the visitor's device asks for it.
+- Fonts: Erode Semibold and Recia Regular load from Fontshare; JetBrains Mono is bundled. Ghost's own font settings override them if set.
+- Learner progress (finished lessons, ticked checklist items, the "Les mer" switch) is stored only in the browser's localStorage. No accounts, no tracking.
+
+Lesson order on course pages is read from the `#order-NN` tags by `assets/js/site.js`, because Ghost cannot sort by tag.

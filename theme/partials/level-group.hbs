@@ -1,0 +1,9 @@
+{{!-- Course cards for one level. Params: level (tag slug suffix), title, tagline. --}}
+{{#get "pages" filter="tag:hash-course+tag:hash-level-{{level}}" limit="100" include="tags" order="published_at asc"}}
+<div class="level">
+  <div class="level-head"><h3>{{../title}}</h3>{{#foreach pages limit="1"}}{{> level-tag}}{{/foreach}}<span class="muted">{{../tagline}}</span></div>
+  <div class="grid" data-sort>
+    {{#foreach pages}}{{> course-card}}{{/foreach}}
+  </div>
+</div>
+{{/get}}

@@ -1,0 +1,21 @@
+name: Check
+
+# Pull requests: validate the theme and render every lesson. Needs no secrets and changes nothing.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Theme (gscan)
+        run: npm run check:theme
+      - name: Lessons and course pages render
+        run: npm run check:content

@@ -1,0 +1,25 @@
+{
+  "name": "cyberskolen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cyberskolen: Ghost theme and course content, synced to Ghost by GitHub Actions",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "npm run check:theme && npm run check:content",
+    "check:theme": "gscan --fatal --verbose theme",
+    "check:content": "node scripts/sync.mjs --all --dry-run --offline",
+    "preview": "node scripts/preview.mjs",
+    "sync": "node scripts/sync.mjs",
+    "zip": "node scripts/zip-theme.mjs"
+  },
+  "dependencies": {
+    "marked": "^15.0.0",
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "gscan": "^6.7.0"
+  }
+}

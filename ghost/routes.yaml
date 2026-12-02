@@ -1,0 +1,23 @@
+# Cyberskolen routes. Upload in Ghost Admin: Settings → Labs → Routes → Upload routes file.
+# (Ghost does not let integrations change routes, so this one step is manual. Re-upload when it changes.)
+#
+# - Lessons (posts with the internal tag #lesson) live under their course: /grunnleggende/hvorfor-akkurat-deg/
+#   The course is the post's primary tag, which the sync always puts first.
+# - Course overviews are pages with the same slug as the course tag: /grunnleggende/
+# - Everything else (news) uses the normal /{slug}/ and is shown on the front page.
+
+routes:
+
+collections:
+  /leksjoner/:
+    permalink: /{primary_tag}/{slug}/
+    filter: tag:hash-lesson
+    template: index
+  /:
+    permalink: /{slug}/
+    filter: tag:-hash-lesson
+    template: home
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /forfatter/{slug}/
