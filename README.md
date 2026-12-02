@@ -77,7 +77,9 @@ goals:                 # optional, shown as "Dette lærer du"
 Optional intro text in Markdown.
 ```
 
-In Ghost this becomes a **page** with the template *Course*, the course tag (e.g. `Grunnleggende`) and the internal tags `#course`, `#level-1` and `#order-01`.
+In Ghost this becomes a **page** with the template *Course*, the course tag (e.g. `Grunnleggende`) and the internal tags `#course`, `#level-1` and `#order-01`. The sync also adds `#lessons-NN` (number of lesson files, planned ones too), `#minutes-NNNN` (their total time) and `#coming` (no lesson ready yet). The front page uses them for "8 leksjoner · ca. 2,5 t" and the "Kommer" cards, since the theme can't count draft lessons. A lesson change also re-checks its course page, so the numbers stay current.
+
+Each course card on the front page has its own scene (`theme/partials/course-art.hbs`, matched on the course slug). A course with a feature image uses that instead; a new course without either gets Piggen pointing.
 
 ### Lesson (`NN-slug.md`)
 

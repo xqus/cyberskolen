@@ -52,13 +52,41 @@ window.CSU = (function () {
     }
   }
 
-  // Course cards: show "Fullført" progress on the landing page
-  var dd = done();
-  Array.prototype.forEach.call(document.querySelectorAll('[data-card-lessons]'), function (el) {
-    var slugs = (el.dataset.cardLessons || '').split(' ').filter(Boolean);
+  // Course cards: lesson count and time from the sync's tags, progress from this browser.
+  // The first course in progress gets the one glowing "Fortsett" button on the page.
+  function tagNum(tags, name) { var m = new RegExp('hash-' + name + '-(\\d+)').exec(tags || ''); return m ? parseInt(m[1], 10) : 0; }
+  function hours(min) {
+    if (min < 60) return 'ca. ' + min + ' min';
+    var h = Math.round(min / 30) / 2;
+    return 'ca. ' + String(h).replace('.', ',') + ' t';
+  }
+  var dd = done(), totalLessons = 0, active = null;
+  Array.prototype.forEach.call(document.querySelectorAll('.course-card'), function (card) {
+    var tags = card.dataset.tags || '', coming = /\bhash-coming\b/.test(tags);
+    var lessons = tagNum(tags, 'lessons'), minutes = tagNum(tags, 'minutes');
+    var workshop = card.classList.contains('lvl-workshop');
+    if (!workshop && card.closest('.ladder')) totalLessons += lessons;
+    var meta = card.querySelector('[data-card-meta]');
+    if (meta && lessons) {
+      var noun = workshop ? (lessons === 1 ? ' workshop' : ' workshops') : (lessons === 1 ? ' leksjon' : ' leksjoner');
+      meta.textContent = lessons + noun + (coming && !workshop ? ' planlagt' : '') + (minutes && !workshop ? ' · ' + hours(minutes) : '');
+    }
+    var prog = card.querySelector('[data-card-lessons]');
+    if (!prog || coming) return;
+    var slugs = (prog.dataset.cardLessons || '').split(' ').filter(Boolean);
     var f = slugs.filter(function (s) { return dd[s]; }).length;
-    if (f) el.textContent = f + ' av ' + slugs.length + ' fullført';
+    if (!f) return;
+    var total = Math.max(lessons, slugs.length), complete = f >= slugs.length && f >= lessons;
+    prog.hidden = false;
+    prog.querySelector('.cs-progress__bar').style.width = Math.round(f / total * 100) + '%';
+    prog.querySelector('.course-card__done').textContent = f + ' av ' + total + ' leksjoner fullført';
+    var status = card.querySelector('[data-card-status]'), cta = card.querySelector('[data-card-cta]');
+    if (status) { status.hidden = false; status.textContent = complete ? 'Fullført' : 'I gang'; status.classList.toggle('is-done', complete); }
+    if (cta) cta.textContent = complete ? 'Ta kurset på nytt →' : 'Fortsett →';
+    if (!complete && !active) { active = card; card.classList.add('is-active'); }
   });
+  var tl = document.querySelector('[data-total-lessons]');
+  if (tl && totalLessons) { tl.textContent = totalLessons + ' leksjoner'; tl.hidden = false; }
 
   return { sortByOrder: sortByOrder, done: done };
 })();

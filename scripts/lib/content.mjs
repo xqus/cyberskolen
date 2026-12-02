@@ -183,11 +183,25 @@ export function renderCourse(course) {
       { name: '#course' },
       { name: `#level-${course.level}` },
       { name: `#order-${pad(Number(data.order) || 99)}` },
+      ...courseStatsTags(course),
     ],
     lexical: toLexical(html.trim() ? [html.trim()] : []),
   };
   if (data.image) payload.feature_image = data.image;
   return withHash(payload, 1);
+}
+
+// Internal tags the front page reads (Ghost can't count draft lessons from the theme):
+//   #lessons-NN   every lesson file in the course, planned ones too
+//   #minutes-NNNN the sum of the lessons' `minutes`
+//   #coming       no lesson is ready yet (none with status drafting, review or published)
+export function courseStatsTags(course) {
+  const lessons = course.lessons;
+  const minutes = lessons.reduce((sum, l) => sum + (Number(l.data.minutes) || 0), 0);
+  const tags = [{ name: `#lessons-${pad(lessons.length)}` }];
+  if (minutes) tags.push({ name: `#minutes-${String(minutes).padStart(4, '0')}` });
+  if (!lessons.some((l) => SYNC_STATUSES.includes(l.status))) tags.push({ name: '#coming' });
+  return tags;
 }
 
 function withHash(payload, slides) {
@@ -208,13 +222,20 @@ export function targetsFor(courses, files, pages = []) {
     byPath.set(norm(c.path), { kind: 'course', course: c });
     for (const l of c.lessons) byPath.set(norm(l.path), { kind: 'lesson', lesson: l });
   }
-  const targets = [], missing = [];
+  const targets = [], missing = [], courseTargets = new Map();
+  // A lesson added, changed or deleted also changes its course's lesson count and time,
+  // so the course page is checked too (the hash check skips it if nothing differs).
+  const addCourse = (c) => { if (c && !courseTargets.has(c.slug)) courseTargets.set(c.slug, { kind: 'course', course: c }); };
   for (const f of files) {
     const t = byPath.get(norm(f));
-    if (t) targets.push(t);
-    else if (norm(f).startsWith(CONTENT_DIR + '/') && f.endsWith('.md') && !existsSync(f)) missing.push(f);
+    if (t?.kind === 'course') addCourse(t.course);
+    else if (t) { targets.push(t); if (t.kind === 'lesson') addCourse(t.lesson.course); }
+    else if (norm(f).startsWith(CONTENT_DIR + '/') && f.endsWith('.md') && !existsSync(f)) {
+      missing.push(f);
+      addCourse(courses.get(norm(f).split('/')[1]));
+    }
   }
-  return { targets, missing };
+  return { targets: [...courseTargets.values(), ...targets], missing };
 }
 
 export function allTargets(courses, pages = []) {
