@@ -1102,3 +1102,9 @@ a.course-card:hover .scene__cover { transform: scale(1.03); }
 .practice-cta__btn { justify-self: start; }
 @media (min-width: 900px) { .practice-cta { grid-template-columns: 280px 1fr auto; padding: var(--space-6) var(--space-7); } .practice-cta__art { aspect-ratio: 2 / 1; } .practice-cta__title { font-size: 34px; } }
 @media (prefers-reduced-motion: reduce) { .practice-cta { transition: none; } .practice-cta:hover { transform: none; } }
+.ws-gate { display: grid; gap: var(--space-4); align-items: center; padding: var(--space-4) var(--space-5); border: var(--stroke-ui) solid var(--pink); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--pink) 8%, var(--paper-raised)); }
+.ws-gate__copy { display: grid; gap: 4px; }
+.ws-gate__copy b { font-weight: 600; font-size: 17px; }
+.ws-gate__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+@media (min-width: 900px) { .ws-gate { grid-template-columns: auto 1fr auto; } }
+.lesson-gate { display: grid; gap: var(--space-3); max-width: 520px; margin-top: var(--space-4); }

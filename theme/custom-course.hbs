@@ -19,21 +19,28 @@
       <ul class="course-facts" data-course-facts hidden>
         <li data-fact-lessons></li>
         <li data-fact-time></li>
-        <li><b>0 kr</b>, ingen konto</li>
+        {{#has tag="#level-workshop"}}<li><b>Gratis</b> for medlemmer</li>{{else}}<li><b>0 kr</b>, ingen konto</li>{{/has}}
       </ul>
       <div class="course-progress" data-resume hidden>
         <div class="course-progress__row"><span>Fremdrift</span><span data-resume-text></span></div>
         <div class="cs-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Fremdrift i kurset"><div class="cs-progress__bar" style="width:0%"></div></div>
       </div>
       {{#has tag="#coming"}}
-        {{#if @site.members_enabled}}
+        {{#if @site.members_enabled}}{{#unless @member}}
         <div class="course-notify">
-          <p class="course-notify__label">{{#has tag="#level-workshop"}}Få en e-post når workshopen er klar{{else}}Få en e-post når første leksjon er klar{{/has}}</p>
+          <p class="course-notify__label">{{#has tag="#level-workshop"}}{{#if @member}}Vi sier fra når workshopen er klar{{else}}Bli medlem gratis, så får du beskjed når workshopen er klar{{/if}}{{else}}Få en e-post når første leksjon er klar{{/has}}</p>
           {{> member-form kind="signup" button="Få beskjed"}}
           <p class="course-notify__small">Bare om nye kurs og workshops. Meld deg av når du vil.</p>
         </div>
-        {{/if}}
+        {{/unless}}{{/if}}
       {{else}}
+        {{#has tag="#level-workshop"}}{{#unless @member}}{{#if @site.members_enabled}}
+        <div class="course-notify">
+          <p class="course-notify__label">Workshopen er gratis for medlemmer</p>
+          {{> member-form kind="signup" button="Bli medlem"}}
+          <p class="course-notify__small">Allerede medlem? <a href="{{@site.url}}/logg-inn/">Logg inn</a></p>
+        </div>
+        {{/if}}{{/unless}}{{/has}}
         <div class="hero-ctas"><a class="cs-btn cs-btn--primary cs-btn--lg" data-start href="#leksjoner">Se leksjonene →</a></div>
       {{/has}}
       </div>
@@ -76,6 +83,7 @@
           <li><span aria-hidden="true">1</span>Du gjør alt selv, på dine egne enheter</li>
           <li><span aria-hidden="true">→</span>Steg for steg, i ditt eget tempo. Ta en pause når du vil</li>
           <li><span aria-hidden="true">✓</span>Du sitter igjen med noe ferdig</li>
+          <li><span aria-hidden="true">@</span>Gratis for medlemmer. Du trenger bare en e-postadresse</li>
         </ul>
       </div>
       {{else}}
@@ -94,7 +102,7 @@
       {{#match slug "din-forste-ctf"}}
       <div class="cs-callout cs-callout--warn course-legal"><span class="cs-callout__icon" aria-hidden="true">!</span><div><p class="cs-callout__title">Bare i øvingsmiljøene</p><p>Oppgavene løser du på plattformer som er laget for det. Å angripe andres systemer er ulovlig.</p></div></div>
       {{/match}}
-      <div class="course-privacy"><img src="{{asset "img/piggen/piggen-head-wink.svg"}}" alt="" width="48" height="48"><p>Fremdriften lagres bare på denne enheten. Ingen konto, ingen sporing.</p></div>
+      <div class="course-privacy"><img src="{{asset "img/piggen/piggen-head-wink.svg"}}" alt="" width="48" height="48"><p>{{#has tag="#level-workshop"}}Fremdriften lagres bare på denne enheten. Medlemskapet brukes bare til å gi deg tilgang, ingen sporing.{{else}}Fremdriften lagres bare på denne enheten. Ingen konto, ingen sporing.{{/has}}</p></div>
       {{#get "pages" filter="tag:hash-course+tag:-hash-level-workshop" limit="100" include="tags"}}
       <div class="next-courses" data-next-courses hidden>{{#foreach pages}}<a class="next-course" href="{{url}}" data-slug="{{slug}}" data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}"><span class="next-course__art scene" aria-hidden="true">{{> course-art}}</span><span class="next-course__body"><span class="next-course__eyebrow">Neste kurs</span><span class="next-course__title">{{title}} →</span><span class="next-course__meta" data-next-meta></span></span></a>{{/foreach}}</div>
       {{/get}}
