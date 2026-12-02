@@ -109,7 +109,9 @@ window.CSU = (function () {
     }
     var status = course.querySelector('[data-course-status]');
     var allDone = ready.length && finished === ready.length;
-    if (status && finished) { status.hidden = false; status.textContent = allDone && ready.length === total ? 'Fullført' : 'I gang'; }
+    var courseDone = allDone && ready.length === total;
+    if (status && finished) { status.hidden = false; status.textContent = courseDone ? 'Fullført' : 'I gang'; status.classList.toggle('is-done', !!courseDone); }
+    course.classList.toggle('is-complete', !!courseDone);
     var cta = course.querySelector('[data-start]');
     if (cta) {
       if (!ready.length) cta.parentNode.hidden = true;
@@ -166,10 +168,16 @@ window.CSU = (function () {
     var total = Math.max(lessons, slugs.length), complete = f >= slugs.length && f >= lessons;
     prog.hidden = false;
     prog.querySelector('.cs-progress__bar').style.width = Math.round(f / total * 100) + '%';
-    prog.querySelector('.course-card__done').textContent = f + ' av ' + total + ' leksjoner fullført';
+    var noun = workshop ? ' steg' : (total === 1 ? ' leksjon' : ' leksjoner');
+    prog.querySelector('.course-card__done').textContent = complete
+      ? (total === 1 ? 'Fullført' : 'Alle ' + total + noun + ' fullført')
+      : f + ' av ' + total + noun + ' fullført';
+    card.classList.toggle('is-complete', complete);
+    var check = card.querySelector('.course-card__check');
+    if (check) check.hidden = !complete;
     var status = card.querySelector('[data-card-status]'), cta = card.querySelector('[data-card-cta]');
     if (status) { status.hidden = false; status.textContent = complete ? 'Fullført' : 'I gang'; status.classList.toggle('is-done', complete); }
-    if (cta) cta.textContent = complete ? 'Ta kurset på nytt →' : 'Fortsett →';
+    if (cta) cta.textContent = complete ? (workshop ? 'Ta workshopen på nytt →' : 'Ta kurset på nytt →') : 'Fortsett →';
     if (!complete && !active) { active = card; card.classList.add('is-active'); }
   });
   var tl = document.querySelector('[data-total-lessons]');

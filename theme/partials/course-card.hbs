@@ -4,10 +4,10 @@
 <a class="cs-card course-card{{#has tag="#level-1"}} lvl-1{{/has}}{{#has tag="#level-2"}} lvl-2{{/has}}{{#has tag="#level-3"}} lvl-3{{/has}}{{#has tag="#level-workshop"}} lvl-workshop{{/has}}{{#has tag="#coming"}} is-coming{{/has}}" href="{{url}}" data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}">
   <span class="course-card__art scene" aria-hidden="true">
     {{> course-art}}
-    <span class="course-card__status" data-card-status hidden></span>
+    <span class="course-card__check" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
   </span>
   <span class="cs-card__body">
-    <span class="course-card__tags">{{> level-tag}}{{#has tag="#coming"}}<span class="cs-tag">Kommer</span>{{/has}}</span>
+    <span class="course-card__tags">{{> level-tag}}<span class="cs-tag course-card__status" data-card-status hidden></span>{{#has tag="#coming"}}<span class="cs-tag">Kommer</span>{{/has}}</span>
     <span class="cs-card__title">{{title}}</span>
     {{#if custom_excerpt}}<span class="cs-card__text">{{custom_excerpt}}</span>{{/if}}
     {{#primary_tag}}{{#get "posts" filter="tag:{{slug}}+tag:hash-lesson" limit="100" fields="slug"}}<span class="course-card__progress" data-card-lessons="{{#foreach posts}}{{slug}} {{/foreach}}" hidden><span class="cs-progress"><span class="cs-progress__bar"></span></span><span class="course-card__done"></span></span>{{/get}}{{/primary_tag}}
