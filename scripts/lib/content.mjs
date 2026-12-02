@@ -173,6 +173,7 @@ export function renderCourse(course) {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     html += `\n<h2>Dette lærer du</h2>\n<ul class="learn">\n${data.goals.map((g) => `<li>${esc(g)}</li>`).join('\n')}\n</ul>`;
   }
+  html += '\n' + coursePlanHtml(course);
   const payload = {
     title: data.title,
     slug: course.slug,
@@ -189,6 +190,19 @@ export function renderCourse(course) {
   };
   if (data.image) payload.feature_image = data.image;
   return withHash(payload, 1);
+}
+
+// The course plan: every lesson file in order, planned ones too, with time and first goal.
+// The course template turns it into the lesson list; lessons not ready yet show as "Kommer".
+export function coursePlanHtml(course) {
+  const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const items = [...course.lessons].sort((a, b) => a.order - b.order).map((l) => {
+    const goal = Array.isArray(l.data.goals) && l.data.goals.length ? String(l.data.goals[0]) : '';
+    const learn = goal ? `Du lærer å ${goal.charAt(0).toLowerCase()}${goal.slice(1)}` : '';
+    const ready = SYNC_STATUSES.includes(l.status) ? '1' : '0';
+    return `<li data-slug="${esc(l.slug)}" data-minutes="${Number(l.data.minutes) || 0}" data-ready="${ready}"><b>${esc(l.data.title)}</b>${learn ? ` <span>${esc(learn)}</span>` : ''}</li>`;
+  });
+  return items.length ? `<ol class="cs-plan" data-plan>\n${items.join('\n')}\n</ol>` : '';
 }
 
 // Internal tags the front page reads (Ghost can't count draft lessons from the theme):

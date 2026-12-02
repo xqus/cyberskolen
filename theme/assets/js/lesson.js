@@ -70,6 +70,10 @@
     });
     prev.disabled = i === 0; next.hidden = i === cells.length - 1;
     if (i === cells.length - 1) markDone();
+    // Remember the slide, so the course page can say "Lysbilde 5 av 12" and resume here
+    var posMap = store.get('cs-pos') || {};
+    posMap[cfg.lesson] = { i: i + 1, n: cells.length, t: Date.now() };
+    store.set('cs-pos', posMap);
     if (history.replaceState) { try { history.replaceState(null, '', '#slide-' + (i + 1)); } catch (e) {} }
   }
   var t; stage.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
@@ -82,6 +86,10 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
   var m = /^#slide-(\d+)$/.exec(location.hash);
+  if (!m && /(^|[?&])fortsett=1/.test(location.search)) {
+    var saved = (store.get('cs-pos') || {})[cfg.lesson];
+    if (saved && saved.i > 1 && saved.i < cells.length) m = [null, saved.i];
+  }
   if (m) { stage.style.scrollBehavior = 'auto'; stage.scrollLeft = (Math.min(+m[1], cells.length) - 1) * stage.clientWidth; stage.style.scrollBehavior = ''; }
   update();
 })();

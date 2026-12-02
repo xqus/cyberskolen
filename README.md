@@ -80,6 +80,8 @@ Optional intro text in Markdown.
 
 In Ghost this becomes a **page** with the template *Course*, the course tag (e.g. `Grunnleggende`) and the internal tags `#course`, `#level-1` and `#order-01`. The sync also adds `#lessons-NN` (number of lesson files, planned ones too), `#minutes-NNNN` (their total time) and `#coming` (no lesson ready yet). The front page uses them for "8 leksjoner · ca. 2,5 t" and the "Kommer" cards, since the theme can't count draft lessons. A lesson change also re-checks its course page, so the numbers stay current.
 
+The sync also adds the **course plan** to the end of the course page: every lesson file in order, with its title, `minutes` and first goal ("Du lærer å …"), ready or not. The course page turns it into the lesson list, so lessons that aren't synced yet show as "Kommer". The lesson player remembers the slide you're on, so the list can show "Lysbilde 5 av 12" and the "Fortsett" button picks up there.
+
 Each course card on the front page has its own scene (`theme/partials/course-art.hbs`, matched on the course slug). A course with a feature image uses that instead; a new course without either gets Piggen pointing.
 
 ### Lesson (`NN-slug.md`)
@@ -180,7 +182,7 @@ npm run sync:routes -- --dry-run         # compare routes.yaml with Ghost
 |---|---|
 | `home.hbs` | Front page: hero with a "find the 3 red flags" email and the three levels, how it works, level 1 courses, news |
 | `kurs.hbs` | `/kurs/`: every course by level, with workshops last |
-| `custom-course.hbs` (*Course*) | Course overview: lessons in order, progress, "Fortsett" button |
+| `custom-course.hbs` (*Course*) | Course page: the course's scene, facts, progress, lesson list (done, in progress, next, not started, coming), "Få beskjed" for courses still to come |
 | `custom-lesson.hbs` (*Lesson*) | Full-screen slideshow: arrows, swipe, keyboard, dots, "Les mer", checklist |
 | `custom-about.hbs` (*About*) | About page with avatar, name, promises and newsletter box |
 | `members-signup.hbs`, `members-signin.hbs`, `members-account.hbs` | Newsletter sign-up, sign-in and account |
