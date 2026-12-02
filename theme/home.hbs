@@ -5,14 +5,27 @@
   <div class="hero-copy">
     <p class="cs-eyebrow">Gratis kurs i digital trygghet</p>
     <h1>Bli <span class="cs-mark">vanskelig</span> å lure på nett.</h1>
-    <p class="lead">Korte kurs som tar deg fra helt nybegynner til trygg ekspert. Ett lysbilde om gangen, og en sjekkliste du kan gjøre i dag.</p>
-    <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div>
-    <div class="hero-proof">{{#get "pages" filter="tag:hash-course" limit="100" fields="id"}}<span><b>{{pagination.total}}</b> kurs</span>{{/get}}<span><b>15 min</b> per leksjon</span><span><b>0 kr</b>, alltid</span></div>
+    <p class="lead">Korte kurs fra helt nybegynner til trygg ekspert. Ett lysbilde om gangen, og en sjekkliste du kan gjøre i dag.</p>
+    <div class="hero-ctas"><a class="cs-btn cs-btn--primary cs-btn--lg" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary cs-btn--lg" href="{{@site.url}}/kurs/">Se alle kurs</a></div>
   </div>
-  <div class="hero-art" role="img" aria-label="Piggen pinnsvinet ved siden av en falsk e-post med en mistenkelig avsenderadresse">
-    <div class="msg"><span class="from">Fra: Fjordbanken &lt;<s>kundeservice@fjordbank-sikker.example</s>&gt;</span><span class="subj">Kontoen din er sperret!</span><span>Bekreft BankID innen 24 timer for å unngå stenging …</span></div>
-    <img class="piggen" src="{{asset "img/piggen/piggen-point.svg"}}" alt="">
-  </div>
+  <figure class="hero-quiz">
+    <figcaption class="hero-quiz__task">Oppgave · finn 3 tegn på svindel</figcaption>
+    <div class="hero-quiz__mail">
+      <img src="{{asset "img/kit/windows/email-message.svg"}}" alt="En falsk e-post som later som den er fra Posten og ber deg betale 29 kroner i toll innen 24 timer.">
+      <span class="hero-quiz__flag" style="left:50%;top:21%" aria-hidden="true">1</span>
+      <span class="hero-quiz__flag" style="left:72%;top:60%" aria-hidden="true">2</span>
+      <span class="hero-quiz__flag" style="left:38%;top:72%" aria-hidden="true">3</span>
+    </div>
+    <img class="hero-quiz__piggen" src="{{asset "img/piggen/piggen-detective.svg"}}" alt="">
+    <p class="hero-quiz__hint">Svaret får du i første leksjon.</p>
+  </figure>
+  <nav class="hero-levels" aria-label="Nivåer">
+    {{#get "pages" filter="tag:hash-course+tag:hash-level-1" limit="100" fields="id"}}<a href="{{@site.url}}/kurs/"><span class="m">01</span><span><b>For alle</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small></span></a>{{else}}<a href="{{@site.url}}/kurs/"><span class="m">01</span><span><b>For alle</b><small>Kommer</small></span></a>{{/get}}
+    <span class="hero-levels__line" aria-hidden="true"></span>
+    {{#get "pages" filter="tag:hash-course+tag:hash-level-2" limit="100" fields="id"}}<a class="l2" href="{{@site.url}}/kurs/"><span class="m">02</span><span><b>Viderekommen</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small></span></a>{{else}}<a class="l2" href="{{@site.url}}/kurs/"><span class="m">02</span><span><b>Viderekommen</b><small>Kommer</small></span></a>{{/get}}
+    <span class="hero-levels__line" aria-hidden="true"></span>
+    {{#get "pages" filter="tag:hash-course+tag:hash-level-3" limit="100" fields="id"}}<a class="l3" href="{{@site.url}}/kurs/"><span class="m">03</span><span><b>Avansert</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small></span></a>{{else}}<a class="l3" href="{{@site.url}}/kurs/"><span class="m">03</span><span><b>Avansert</b><small>Kommer</small></span></a>{{/get}}
+  </nav>
 </div></section>
 
 <section class="section band" id="slik"><div class="wrap">

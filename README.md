@@ -178,7 +178,7 @@ npm run sync:routes -- --dry-run         # compare routes.yaml with Ghost
 
 | Template | Used for |
 |---|---|
-| `home.hbs` | Front page: hero, how it works, level 1 courses, news |
+| `home.hbs` | Front page: hero with a "find the 3 red flags" email and the three levels, how it works, level 1 courses, news |
 | `kurs.hbs` | `/kurs/`: every course by level, with workshops last |
 | `custom-course.hbs` (*Course*) | Course overview: lessons in order, progress, "Fortsett" button |
 | `custom-lesson.hbs` (*Lesson*) | Full-screen slideshow: arrows, swipe, keyboard, dots, "Les mer", checklist |

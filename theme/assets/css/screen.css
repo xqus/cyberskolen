@@ -782,3 +782,34 @@ a.course-card.is-active:hover .course-card__cta { background: var(--brand); box-
 @media (prefers-reduced-motion: reduce) { .course-card__cta { transition: none; } }
 .kurs-page .section-head h1 { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
 @media (min-width: 900px) { .kurs-page .section-head h1 { font-size: 48px; line-height: 1.05; } }
+
+/* ---------- Header and hero, direction A "Finn feilene" ---------- */
+.site-head .wrap { min-height: 76px; }
+.nav { gap: var(--space-6); }
+.nav-sep { width: 1px; height: 24px; background: var(--line); }
+.nav a.nav-member { font-family: var(--font-mono); font-size: 14px; color: var(--ink-muted); }
+.nav a.nav-member:hover { color: var(--ink); }
+@media (max-width: 720px) { .nav-sep { display: none; } .nav { gap: var(--space-4); } }
+.cs-btn--lg { min-height: 52px; padding: 0 var(--space-5); font-size: 17px; }
+.hero .cs-btn--primary { box-shadow: var(--glow-brand); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 78% 40%, rgba(123,97,255,.16), transparent 45%); pointer-events: none; }
+.hero .lead { max-width: 30em; }
+.hero-quiz { position: relative; margin: 0; min-height: 380px; border-radius: var(--radius-xl); border: var(--stroke-ui) solid var(--line); background-color: var(--paper-raised); background-image: radial-gradient(rgba(168,148,255,.14) 1px, transparent 1px); background-size: 24px 24px; box-shadow: var(--glow-violet); overflow: hidden; padding: var(--space-5) var(--space-5) var(--space-6); display: grid; gap: var(--space-4); align-content: start; }
+.hero-quiz__task { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
+.hero-quiz__mail { position: relative; width: 78%; }
+.hero-quiz__mail img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+.hero-quiz__flag { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--font-mono); font-weight: 600; font-size: 13px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+.hero-quiz__piggen { position: absolute; right: -6px; bottom: -14px; width: 34%; max-width: 170px; }
+.hero-quiz__hint { margin: 0; font-size: 15px; color: var(--ink-muted); max-width: 60%; }
+.hero-levels { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3) 0; }
+.hero-levels a { --lvl: var(--brand); --lvl-soft: var(--brand-soft); flex: 1 1 220px; display: flex; align-items: center; gap: var(--space-3); padding: 14px 18px; border: var(--stroke-ui) solid var(--line); border-radius: var(--radius-lg); background: var(--paper-raised); color: var(--ink); text-decoration: none; transition: border-color .15s ease; }
+.hero-levels a:hover { border-color: var(--line-strong); }
+.hero-levels a.l2 { --lvl: var(--violet); --lvl-soft: var(--violet-soft); }
+.hero-levels a.l3 { --lvl: var(--level-3); --lvl-soft: var(--level-3-soft); }
+.hero-levels .m { flex: 0 0 36px; height: 36px; border-radius: 50%; border: var(--stroke-strong) solid var(--lvl); background: var(--lvl-soft); color: var(--lvl); display: grid; place-items: center; font-family: var(--font-mono); font-weight: 600; font-size: 13px; }
+.hero-levels b { display: block; font-weight: 600; font-size: 16px; }
+.hero-levels small { display: block; font-size: 14px; color: var(--ink-muted); }
+.hero-levels__line { flex: 0 0 32px; height: 2px; background: var(--line); }
+@media (max-width: 760px) { .hero-levels { flex-direction: column; align-items: stretch; } .hero-levels a { flex-basis: auto; } .hero-levels__line { width: 2px; height: 12px; flex-basis: 12px; margin-left: 35px; } }
+@media (max-width: 520px) { .hero-quiz { min-height: 320px; } .hero-quiz__mail { width: 92%; } .hero-quiz__piggen { width: 30%; } }
+@media (prefers-reduced-motion: reduce) { .hero-levels a { transition: none; } }
