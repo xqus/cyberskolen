@@ -79,7 +79,7 @@ window.CSU = (function () {
       var mins = it.minutes ? it.minutes + ' min' : '';
       st.textContent = isDone ? 'Fullført' : isCur ? (inProgress ? 'Fortsett →' : (finished ? 'Neste' : 'Start her') + (mins ? ' · ' + mins : '')) : !it.href ? 'Kommer' + (mins ? ' · ' + mins : '') : mins;
       var sr = document.createElement('span'); sr.className = 'sr-only';
-      sr.textContent = 'Leksjon ' + (n + 1) + (isDone ? ', fullført' : !it.href ? ', kommer senere' : '') + ': ';
+      sr.textContent = (course.classList.contains('lvl-workshop') ? 'Steg ' : 'Leksjon ') + (n + 1) + (isDone ? ', fullført' : !it.href ? ', kommer senere' : '') + ': ';
       box.appendChild(sr); box.appendChild(num); box.appendChild(main); box.appendChild(st);
       li.appendChild(box); list.appendChild(li);
     });
@@ -93,7 +93,8 @@ window.CSU = (function () {
     var facts = course.querySelector('[data-course-facts]');
     if (facts && count) {
       facts.hidden = false;
-      facts.querySelector('[data-fact-lessons]').innerHTML = '<b>' + count + '</b> ' + (count === 1 ? 'leksjon' : 'leksjoner') + (ready.length ? '' : ' planlagt');
+      var ws = course.classList.contains('lvl-workshop');
+      facts.querySelector('[data-fact-lessons]').innerHTML = '<b>' + count + '</b> ' + (ws ? 'steg' : count === 1 ? 'leksjon' : 'leksjoner') + (ready.length ? '' : ' planlagt');
       var ft = facts.querySelector('[data-fact-time]');
       if (minutes) ft.innerHTML = '<b>' + hrs(minutes) + '</b> til sammen'; else ft.remove();
     }
@@ -115,8 +116,8 @@ window.CSU = (function () {
       else if (current) {
         var at = p[current.slug], mid = at && at.i > 1 && at.i < at.n;
         cta.href = current.href + (mid ? '?fortsett=1' : '');
-        cta.textContent = (finished || mid ? 'Fortsett: ' + current.title : 'Start første leksjon') + ' →';
-      } else { cta.href = ready[0].href; cta.textContent = 'Ta kurset på nytt →'; }
+        cta.textContent = (finished || mid ? 'Fortsett: ' + current.title : course.classList.contains('lvl-workshop') ? 'Start workshopen' : 'Start første leksjon') + ' →';
+      } else { cta.href = ready[0].href; cta.textContent = course.classList.contains('lvl-workshop') ? 'Ta workshopen på nytt →' : 'Ta kurset på nytt →'; }
     }
 
     // "Neste kurs": the course after this one by level and order
@@ -154,8 +155,8 @@ window.CSU = (function () {
     if (!workshop && card.closest('.ladder')) totalLessons += lessons;
     var meta = card.querySelector('[data-card-meta]');
     if (meta && lessons) {
-      var noun = workshop ? (lessons === 1 ? ' workshop' : ' workshops') : (lessons === 1 ? ' leksjon' : ' leksjoner');
-      meta.textContent = lessons + noun + (coming && !workshop ? ' planlagt' : '') + (minutes && !workshop ? ' · ' + hours(minutes) : '');
+      var noun = workshop ? ' steg' : (lessons === 1 ? ' leksjon' : ' leksjoner');
+      meta.textContent = lessons + noun + (coming && !workshop ? ' planlagt' : '') + (minutes ? ' · ' + hours(minutes) : '');
     }
     var prog = card.querySelector('[data-card-lessons]');
     if (!prog || coming) return;

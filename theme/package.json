@@ -40,7 +40,7 @@
       "show_workshops": {
         "type": "boolean",
         "default": true,
-        "description": "Show the workshop section on the front page"
+        "description": "Show the workshop invitation at the bottom of /kurs/ and the Workshops link in the footer"
       },
       "about_avatar": {
         "type": "image",

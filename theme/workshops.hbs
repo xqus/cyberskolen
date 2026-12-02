@@ -1,0 +1,23 @@
+{{!< default}}
+{{!-- /workshops/ (route in ghost/routes.yaml): every workshop, grouped by difficulty (#difficulty-N).
+     A workshop is a course page with level "workshop": done alone, on your own devices. --}}
+<main class="site-main backdrop">
+<section class="section kurs-page workshops-page" id="workshops"><div class="wrap ladder">
+  <div class="ladder__head">
+    <div class="section-head"><p class="cs-eyebrow">Workshops</p><h1>Fra kunnskap til <span class="cs-mark">praksis</span></h1><p class="lead muted">Praktiske workshops du gjør alene, på dine egne enheter og i ditt eget tempo. Ingen instruktør, ingen gruppe. Du sitter igjen med noe som faktisk er gjort.</p></div>
+    <ul class="ladder__facts">{{#get "pages" filter="tag:hash-course+tag:hash-level-workshop" limit="100" fields="id"}}<li>{{plural pagination.total empty="Workshops kommer" singular="% workshop" plural="% workshops"}}</li>{{/get}}<li>Ingen instruktør</li><li>Gratis · uten konto</li></ul>
+  </div>
+  <ol class="ws-how" aria-label="Slik fungerer en workshop">
+    <li><span class="m">01</span><span><b>Velg en workshop</b><small>Hver tar fra 45 minutter til et par timer.</small></span></li>
+    <li><span class="m">02</span><span><b>Gjør den steg for steg</b><small>På dine egne enheter. Ta pause når du vil, vi husker hvor du var.</small></span></li>
+    <li><span class="m">03</span><span><b>Sitt igjen med noe ferdig</b><small>En passordbehandler i bruk, en testet sikkerhetskopi, en plan.</small></span></li>
+  </ol>
+  <div class="ladder__rungs">
+    {{> workshop-group difficulty="1" marker="01" title="For alle" tagline="Ingen forkunnskaper. Start her."}}
+    {{> workshop-group difficulty="2" marker="02" title="Viderekommen" tagline="Du kan det grunnleggende og vil gå et steg videre."}}
+    {{> workshop-group difficulty="3" marker="03" title="Avansert" tagline="Terminal, e-posthoder og ekte verktøy."}}
+  </div>
+  <p class="ws-back muted">Vil du lære det grunnleggende først? <a href="{{@site.url}}/kurs/">Se kursene →</a></p>
+</div></section>
+<div class="wrap">{{> subscribe}}</div>
+</main>

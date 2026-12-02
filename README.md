@@ -40,6 +40,7 @@ It gives these URLs:
 
 - `/` – front page with the level 1 courses
 - `/kurs/` – all courses, as a ladder of levels (template `kurs.hbs`)
+- `/workshops/` – all workshops, grouped by difficulty (template `workshops.hbs`)
 - `/grunnleggende/` – course overview (a Ghost page)
 - `/grunnleggende/hvorfor-akkurat-deg/` – a lesson (a Ghost post), kept out of the front page feed
 
@@ -69,6 +70,7 @@ content/
 ---
 title: "Grunnleggende"
 level: 1               # 1, 2, 3 or "workshop"
+difficulty: 1          # workshops only: 1, 2 or 3 (adds #difficulty-N; groups /workshops/)
 order: 1               # order within its level on the front page
 summary: "Det alle bør kunne …"    # shown on the card and under the title
 image: /content/images/…           # optional; a Piggen illustration is used otherwise
@@ -81,6 +83,8 @@ Optional intro text in Markdown.
 In Ghost this becomes a **page** with the template *Course*, the course tag (e.g. `Grunnleggende`) and the internal tags `#course`, `#level-1` and `#order-01`. The sync also adds `#lessons-NN` (number of lesson files, planned ones too), `#minutes-NNNN` (their total time) and `#coming` (no lesson ready yet). The front page uses them for "8 leksjoner · ca. 2,5 t" and the "Kommer" cards, since the theme can't count draft lessons. A lesson change also re-checks its course page, so the numbers stay current.
 
 The sync also adds the **course plan** to the end of the course page: every lesson file in order, with its title, `minutes` and first goal ("Du lærer å …"), ready or not. The course page turns it into the lesson list, so lessons that aren't synced yet show as "Kommer". The lesson player remembers the slide you're on, so the list can show "Lysbilde 5 av 12" and the "Fortsett" button picks up there.
+
+**Workshops** are courses with `level: "workshop"` and a `difficulty`. They are hands-on and done alone, on the learner's own devices, so each "lesson" is a step (the course page says *Stegene* and *Start workshopen*). They are listed on `/workshops/`, not on the `/kurs/` ladder.
 
 Each course card on the front page has its own scene (`theme/partials/course-art.hbs`, matched on the course slug). A course with a feature image uses that instead; a new course without either gets Piggen pointing.
 
@@ -181,7 +185,8 @@ npm run sync:routes -- --dry-run         # compare routes.yaml with Ghost
 | Template | Used for |
 |---|---|
 | `home.hbs` | Front page: hero with a "find the 3 red flags" email and the three levels, how it works, level 1 courses, news |
-| `kurs.hbs` | `/kurs/`: every course by level, with workshops last |
+| `kurs.hbs` | `/kurs/`: every course by level, then a "Klar til å gjøre det i praksis?" invitation to `/workshops/` |
+| `workshops.hbs` | `/workshops/`: every workshop, grouped by difficulty |
 | `custom-course.hbs` (*Course*) | Course page: the course's scene, facts, progress, lesson list (done, in progress, next, not started, coming), "Få beskjed" for courses still to come |
 | `custom-lesson.hbs` (*Lesson*) | Full-screen slideshow: arrows, swipe, keyboard, dots, "Les mer", checklist |
 | `custom-about.hbs` (*About*) | About page with avatar, name, promises and newsletter box |

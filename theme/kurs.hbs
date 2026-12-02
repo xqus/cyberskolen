@@ -17,8 +17,8 @@
     {{> level-group level="1" marker="01" title="For alle" tagline="Ingen forkunnskaper. Start her."}}
     {{> level-group level="2" marker="02" title="Viderekommen" tagline="Du kan det grunnleggende og vil skjønne hvordan svindlerne jobber."}}
     {{> level-group level="3" marker="03" title="Avansert" tagline="For deg som vil forstå teknikken bak."}}
-    {{#if @custom.show_workshops}}{{> level-group level="workshop" marker="+" title="Workshops" tagline="For grupper, på stedet eller digitalt."}}{{/if}}
   </div>
 </div></section>
+{{#if @custom.show_workshops}}{{> practice-cta}}{{/if}}
 <div class="wrap">{{> subscribe}}</div>
 </main>

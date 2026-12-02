@@ -6,7 +6,7 @@
       <ul class="foot-promises"><li>Gratis</li><li>Ingen reklame</li><li>Ingen sporing</li></ul>
     </div>
     {{#get "pages" filter="tag:hash-course+tag:-hash-level-workshop" limit="8" include="tags"}}
-    <nav class="foot-col" aria-label="Kurs"><h2>Kurs</h2><div class="foot-links" data-foot-courses>{{#foreach pages}}<a href="{{url}}" data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}">{{title}}</a>{{/foreach}}<a href="{{@site.url}}/kurs/">Alle kurs →</a></div></nav>
+    <nav class="foot-col" aria-label="Kurs"><h2>Kurs</h2><div class="foot-links" data-foot-courses>{{#foreach pages}}<a href="{{url}}" data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}">{{title}}</a>{{/foreach}}{{#if @custom.show_workshops}}<a href="{{@site.url}}/workshops/">Workshops</a>{{/if}}<a href="{{@site.url}}/kurs/">Alle kurs →</a></div></nav>
     {{/get}}
     <nav class="foot-col" aria-label="Bunnmeny"><h2>{{@site.title}}</h2><div class="foot-links">
       {{#if @site.secondary_navigation}}{{navigation type="secondary"}}{{else}}<a href="{{@site.url}}/om/">Om Cyberskolen</a>{{#if @site.members_enabled}}<a href="{{@site.url}}/meld-deg-pa/">Nyhetsbrev</a>{{#if @member}}<a href="{{@site.url}}/konto/">Konto</a>{{else}}<a href="{{@site.url}}/logg-inn/">Logg inn</a>{{/if}}{{/if}}{{/if}}

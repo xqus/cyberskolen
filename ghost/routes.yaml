@@ -8,6 +8,7 @@
 
 routes:
   /kurs/: kurs                    # all courses, as a ladder of levels
+  /workshops/: workshops          # all workshops, grouped by difficulty
   /meld-deg-pa/: members-signup   # newsletter sign-up
   /logg-inn/: members-signin       # magic-link sign-in
   /konto/: members-account         # member account

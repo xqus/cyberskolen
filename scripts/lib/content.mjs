@@ -85,6 +85,7 @@ export function loadCourses(root = CONTENT_DIR) {
     const errors = [];
     if (!data.title) errors.push('title is required');
     if (!LEVELS.includes(level)) errors.push(`level must be one of ${LEVELS.join(', ')}`);
+    if (data.difficulty != null && ![1, 2, 3].includes(Number(data.difficulty))) errors.push('difficulty must be 1, 2 or 3');
     if (slug !== dir) errors.push(`slug "${slug}" must match the folder name "${dir}"`);
     if (errors.length) throw new Error(`${coursePath}: ${errors.join('; ')}`);
     courses.set(slug, { slug, dir: full, path: coursePath, data, body, level, lessons: [] });
@@ -171,7 +172,7 @@ export function renderCourse(course) {
   let html = renderMarkdown(course.body || '');
   if (Array.isArray(data.goals) && data.goals.length) {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    html += `\n<h2>Dette lærer du</h2>\n<ul class="learn">\n${data.goals.map((g) => `<li>${esc(g)}</li>`).join('\n')}\n</ul>`;
+    html += `\n<h2>${course.level === 'workshop' ? 'Dette gjør du' : 'Dette lærer du'}</h2>\n<ul class="learn">\n${data.goals.map((g) => `<li>${esc(g)}</li>`).join('\n')}\n</ul>`;
   }
   html += '\n' + coursePlanHtml(course);
   const payload = {
@@ -183,6 +184,7 @@ export function renderCourse(course) {
       { name: data.title, slug: course.slug },
       { name: '#course' },
       { name: `#level-${course.level}` },
+      ...(data.difficulty != null ? [{ name: `#difficulty-${Number(data.difficulty)}` }] : []),
       { name: `#order-${pad(Number(data.order) || 99)}` },
       ...courseStatsTags(course),
     ],

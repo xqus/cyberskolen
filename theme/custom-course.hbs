@@ -5,7 +5,7 @@
      site.js builds the lesson list and progress from those. --}}
 {{#post}}
 <main class="site-main backdrop course-page{{#has tag="#level-1"}} lvl-1{{/has}}{{#has tag="#level-2"}} lvl-2{{/has}}{{#has tag="#level-3"}} lvl-3{{/has}}{{#has tag="#level-workshop"}} lvl-workshop{{/has}}{{#has tag="#coming"}} is-coming{{/has}}" data-course="{{slug}}" data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}"><div class="wrap">
-  <nav class="crumbs" aria-label="Brødsmuler"><a href="{{@site.url}}/kurs/">Kurs</a><span aria-hidden="true">/</span>{{#has tag="#level-1"}}<span>Nivå 1</span><span aria-hidden="true">/</span>{{/has}}{{#has tag="#level-2"}}<span>Nivå 2</span><span aria-hidden="true">/</span>{{/has}}{{#has tag="#level-3"}}<span>Nivå 3</span><span aria-hidden="true">/</span>{{/has}}<span aria-current="page">{{title}}</span></nav>
+  <nav class="crumbs" aria-label="Brødsmuler"><a href="{{@site.url}}/kurs/">Kurs</a><span aria-hidden="true">/</span>{{#has tag="#level-1"}}<span>Nivå 1</span><span aria-hidden="true">/</span>{{/has}}{{#has tag="#level-2"}}<span>Nivå 2</span><span aria-hidden="true">/</span>{{/has}}{{#has tag="#level-3"}}<span>Nivå 3</span><span aria-hidden="true">/</span>{{/has}}{{#has tag="#level-workshop"}}<a href="{{@site.url}}/workshops/">Workshops</a><span aria-hidden="true">/</span>{{/has}}<span aria-current="page">{{title}}</span></nav>
 
   <section class="course-banner">
     <div class="course-banner__art scene" aria-hidden="true">{{> course-art}}</div>
@@ -28,9 +28,9 @@
       {{#has tag="#coming"}}
         {{#if @site.members_enabled}}
         <div class="course-notify">
-          <p class="course-notify__label">Få en e-post når første leksjon er klar</p>
+          <p class="course-notify__label">{{#has tag="#level-workshop"}}Få en e-post når workshopen er klar{{else}}Få en e-post når første leksjon er klar{{/has}}</p>
           {{> member-form kind="signup" button="Få beskjed"}}
-          <p class="course-notify__small">Bare om nye kurs. Meld deg av når du vil.</p>
+          <p class="course-notify__small">Bare om nye kurs og workshops. Meld deg av når du vil.</p>
         </div>
         {{/if}}
       {{else}}
@@ -44,7 +44,7 @@
     <div class="course-main">
       <section class="course-intro gh-content" data-course-intro>{{content}}</section>
       <section class="course-lessons" id="leksjoner" aria-labelledby="leksjoner-title">
-        <div class="course-lessons__head"><h2 id="leksjoner-title">Leksjoner</h2><span class="muted">{{#has tag="#coming"}}Dette er planen. Leksjonene kommer én etter én.{{else}}Ta dem i rekkefølge, eller hopp dit du trenger.{{/has}}</span></div>
+        <div class="course-lessons__head"><h2 id="leksjoner-title">{{#has tag="#level-workshop"}}Stegene{{else}}Leksjoner{{/has}}</h2><span class="muted">{{#has tag="#coming"}}{{#has tag="#level-workshop"}}Dette er planen. Workshopen kommer snart.{{else}}Dette er planen. Leksjonene kommer én etter én.{{/has}}{{else}}Ta dem i rekkefølge, eller hopp dit du trenger.{{/has}}</span></div>
         {{#primary_tag}}
         {{#get "posts" filter="tag:{{slug}}+tag:hash-lesson" limit="100" include="tags" order="published_at asc"}}
           <ol class="lessons" data-lessons>{{#foreach posts}}{{> lesson-item}}{{/foreach}}</ol>
@@ -52,7 +52,7 @@
           <ol class="lessons" data-lessons></ol>
         {{/get}}
         {{/primary_tag}}
-        <p class="lessons-empty" data-lessons-empty>Leksjonene i dette kurset kommer snart.</p>
+        <p class="lessons-empty" data-lessons-empty>{{#has tag="#level-workshop"}}Denne workshopen kommer snart.{{else}}Leksjonene i dette kurset kommer snart.{{/has}}</p>
       </section>
     </div>
 
@@ -69,6 +69,15 @@
         <p class="muted">Kurset bygger på nivå 1. Ta gjerne dette først:</p>
         {{#get "pages" filter="tag:hash-course+tag:hash-level-1" limit="100" include="tags"}}<div class="prereq" data-sort>{{#foreach pages}}<a href="{{url}}" data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}"><span>{{title}}</span><span aria-hidden="true">→</span></a>{{/foreach}}</div>{{/get}}
       </div>
+      {{else}}{{#has tag="#level-workshop"}}
+      <div class="aside-card">
+        <h3>Slik er workshopen bygd</h3>
+        <ul class="how">
+          <li><span aria-hidden="true">1</span>Du gjør alt selv, på dine egne enheter</li>
+          <li><span aria-hidden="true">→</span>Steg for steg, i ditt eget tempo. Ta en pause når du vil</li>
+          <li><span aria-hidden="true">✓</span>Du sitter igjen med noe ferdig</li>
+        </ul>
+      </div>
       {{else}}
       <div class="aside-card">
         <h3>Slik er kurset bygd</h3>
@@ -78,9 +87,12 @@
           <li><span aria-hidden="true">✓</span>En sjekkliste du gjør med en gang</li>
         </ul>
       </div>
-      {{/has}}{{/has}}
+      {{/has}}{{/has}}{{/has}}
       {{#match slug "hackerteknikker"}}
       <div class="cs-callout cs-callout--warn course-legal"><span class="cs-callout__icon" aria-hidden="true">!</span><div><p class="cs-callout__title">Bare på egne systemer</p><p>Alt i kurset øver du på i egne øvingsmiljøer. Å angripe andres systemer er ulovlig.</p></div></div>
+      {{/match}}
+      {{#match slug "din-forste-ctf"}}
+      <div class="cs-callout cs-callout--warn course-legal"><span class="cs-callout__icon" aria-hidden="true">!</span><div><p class="cs-callout__title">Bare i øvingsmiljøene</p><p>Oppgavene løser du på plattformer som er laget for det. Å angripe andres systemer er ulovlig.</p></div></div>
       {{/match}}
       <div class="course-privacy"><img src="{{asset "img/piggen/piggen-head-wink.svg"}}" alt="" width="48" height="48"><p>Fremdriften lagres bare på denne enheten. Ingen konto, ingen sporing.</p></div>
       {{#get "pages" filter="tag:hash-course+tag:-hash-level-workshop" limit="100" include="tags"}}
