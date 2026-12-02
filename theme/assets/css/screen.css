@@ -495,6 +495,12 @@ a.lesson:hover { transform: none; border-color: var(--line-strong); box-shadow: 
 .cs-statement cite::before { content: "— "; color: var(--pink); }
 .cs-slide--statement { background-image: radial-gradient(var(--line) 1.2px, transparent 1.6px); background-size: 24px 24px; }
 
+/* Code and copyable templates on slides (e.g. GDPR letter, terminal output, mail headers) */
+.cs-slide pre { margin: 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.55; color: var(--ink); background: var(--paper-sunk); border: var(--stroke-ui) solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 52vh; overflow-y: auto; }
+.cs-slide pre code { font: inherit; background: none; border: 0; padding: 0; }
+.cs-slide pre b { color: var(--pink); font-weight: 600; }
+.cs-slide :not(pre) > code { font-family: var(--font-mono); font-size: .9em; background: var(--paper-sunk); border: var(--stroke-ui) solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+
 .cs-compare { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .cs-compare li { display: grid; gap: 6px; padding: var(--space-4); border: var(--stroke-ui) solid var(--line); border-radius: var(--radius-lg); background: var(--paper-sunk); }
 .cs-compare .verdict { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
