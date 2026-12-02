@@ -592,6 +592,12 @@ html.is-lesson { padding-top: env(safe-area-inset-top, 0px); }
 .gh-content :not(pre) > code { font-family: var(--font-mono); font-size: .88em; background: var(--paper-sunk); border: var(--stroke-ui) solid var(--line); border-radius: 4px; padding: 1px 5px; }
 .gh-content hr { border: 0; border-top: var(--stroke-ui) solid var(--line); width: 100%; }
 .gh-content figure img { border-radius: var(--radius-lg); }
+/* Pictures in news posts (content/posts/): square 480 art, or a wide 800x400 hero without text */
+.article .gh-content { max-width: 720px; }
+.gh-content figure img { max-width: 100%; height: auto; }
+.gh-content figure.cs-post-art img { display: block; width: 100%; max-width: 480px; }
+.gh-content figure.cs-post-art--wide img { max-width: 800px; }
+.article .gh-content figure.piggen img { width: 160px; border-radius: 0; }
 .gh-content figcaption { font-size: 14px; color: var(--ink-muted); text-align: center; margin-top: var(--space-2); }
 .gh-content .kg-width-wide { grid-column: wide-start / wide-end; }
 .gh-content .kg-width-full { grid-column: full-start / full-end; }

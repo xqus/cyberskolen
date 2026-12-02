@@ -8,7 +8,9 @@
 //   --update-published also update posts/pages that are already published in Ghost
 //
 // Rules:
-//   * New posts and pages are always created as drafts. The sync never publishes anything.
+//   * New posts and pages are created as drafts. The one exception is a news post in content/posts/
+//     with `publish: true`: it is created as published, or moved from draft to published. Ghost
+//     does not e-mail it (no newsletter is passed). Nothing is ever unpublished.
 //   * Each synced item carries a content hash (in its code injection footer). If the hash in
 //     Ghost matches the repo, the item is skipped, so only real changes are sent.
 //   * Items already published in Ghost are left alone unless --update-published is given.
@@ -16,7 +18,7 @@
 //   * Deleted files are reported, never deleted in Ghost.
 import { readFileSync, appendFileSync } from 'node:fs';
 import {
-  loadCourses, loadPages, renderLesson, renderCourse, renderPage, readHash, targetsFor, allTargets, SYNC_STATUSES,
+  loadCourses, loadPages, loadPosts, renderLesson, renderCourse, renderPage, renderPost, readHash, targetsFor, allTargets, SYNC_STATUSES,
 } from './lib/content.mjs';
 import { GhostAdmin } from './lib/ghost.mjs';
 
@@ -43,14 +45,15 @@ const log = (state, what, note = '') => {
 async function main() {
   const courses = loadCourses();
   const pages = loadPages();
+  const posts = loadPosts();
   let targets;
   if (filesFrom) {
     const files = readFileSync(filesFrom, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
-    const r = targetsFor(courses, files, pages);
+    const r = targetsFor(courses, files, pages, posts);
     targets = r.targets;
     for (const f of r.missing) log('removed', f, 'file deleted in the repo; delete or unpublish it in Ghost by hand if needed');
   } else {
-    targets = allTargets(courses, pages);
+    targets = allTargets(courses, pages, posts);
   }
 
   // Render everything first so a broken file fails before anything is sent.
@@ -58,6 +61,8 @@ async function main() {
   for (const t of targets) {
     if (t.kind === 'page') {
       jobs.pages.push({ label: t.page.path, ...renderPage(t.page) });
+    } else if (t.kind === 'post') {
+      jobs.posts.push({ label: t.post.path, news: true, ...renderPost(t.post) });
     } else if (t.kind === 'course') {
       jobs.pages.push({ label: `${t.course.path}`, ...renderCourse(t.course) });
     } else {
@@ -69,7 +74,7 @@ async function main() {
 
   if (offline) {
     for (const [res, list] of Object.entries(jobs)) {
-      for (const j of list) log('ok', j.label, res === 'pages' ? `page → /${j.payload.slug}/` : `${j.slides} slides → /${j.payload.tags[0].slug}/${j.payload.slug}/`);
+      for (const j of list) log('ok', j.label, res === 'pages' ? `page → /${j.payload.slug}/` : j.news ? `post → /${j.payload.slug}/${j.publish ? ' (publish)' : ''}` : `${j.slides} slides → /${j.payload.tags[0].slug}/${j.payload.slug}/`);
     }
     return finish();
   }
@@ -80,10 +85,15 @@ async function main() {
     const existing = await ghost.findBySlugs(resource, list.map((j) => j.payload.slug));
     for (const j of list) {
       const cur = existing.get(j.payload.slug);
-      const kind = resource === 'pages' ? 'page' : 'lesson';
+      const kind = resource === 'pages' ? 'page' : j.news ? 'post' : 'lesson';
       if (!cur) {
-        if (!dryRun) await ghost.create(resource, { ...j.payload, ...(j.createOnly || {}), status: 'draft' });
-        log(dryRun ? 'would add' : 'added', j.label, `new ${kind} draft /${j.payload.slug}/${j.createOnly?.visibility ? ` (${j.createOnly.visibility} only)` : ''}`);
+        const status = j.publish ? 'published' : 'draft';
+        if (!dryRun) await ghost.create(resource, { ...j.payload, ...(j.createOnly || {}), status });
+        log(dryRun ? 'would add' : 'added', j.label, `new ${kind} ${status === 'published' ? 'published' : 'draft'} /${j.payload.slug}/${j.createOnly?.visibility ? ` (${j.createOnly.visibility} only)` : ''}`);
+      } else if (j.publish && cur.status === 'draft') {
+        // A news post marked `publish: true` that is still a draft in Ghost: send it and publish it.
+        if (!dryRun) await ghost.update(resource, cur.id, { ...j.payload, status: 'published', updated_at: cur.updated_at });
+        log(dryRun ? 'would publish' : 'published', j.label, `post /${j.payload.slug}/`);
       } else if (readHash(cur.codeinjection_foot) === j.hash) {
         log('unchanged', j.label);
       } else if (cur.status !== 'draft' && !updatePublished) {

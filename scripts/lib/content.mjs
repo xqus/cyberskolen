@@ -9,6 +9,8 @@ import YAML from 'yaml';
 export const CONTENT_DIR = 'content';
 // content/pages/*.md: standalone Ghost pages (about, privacy …), not courses.
 export const PAGES_DIR = 'pages';
+// content/posts/*.md: news posts (shown under "Siste nytt" on the front page).
+export const POSTS_DIR = 'posts';
 // Bump when the rendering below changes in a way that should re-sync everything.
 export const RENDER_VERSION = 1;
 // Editorial statuses (same as the kursplan tracker). Only these are sent to Ghost.
@@ -76,7 +78,7 @@ export function loadCourses(root = CONTENT_DIR) {
   if (!existsSync(root)) return courses;
   for (const dir of readdirSync(root).sort()) {
     const full = join(root, dir);
-    if (dir === PAGES_DIR || dir.startsWith('_') || dir.startsWith('.') || !statSync(full).isDirectory()) continue;
+    if (dir === PAGES_DIR || dir === POSTS_DIR || dir.startsWith('_') || dir.startsWith('.') || !statSync(full).isDirectory()) continue;
     const coursePath = join(full, 'course.md');
     if (!existsSync(coursePath)) throw new Error(`${full}: missing course.md`);
     const { data, body } = parseFile(coursePath);
@@ -171,6 +173,42 @@ export function renderPage(page) {
   return withHash(payload, 1);
 }
 
+// News posts. Front matter: title, excerpt, tags (public tag names, first one is shown above the
+// title), image (+ image_alt), and `publish: true` to let the sync publish it (see sync.mjs).
+export function loadPosts(root = CONTENT_DIR) {
+  const dir = join(root, POSTS_DIR);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).sort().filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
+    const path = join(dir, f);
+    const { data, body } = parseFile(path);
+    const slug = data.slug || basename(f, '.md');
+    const errors = [];
+    if (!data.title) errors.push('title is required');
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`slug "${slug}" may only use a-z, 0-9 and dashes`);
+    if (data.publish != null && typeof data.publish !== 'boolean') errors.push('publish must be true or false');
+    if (data.tags != null && !Array.isArray(data.tags)) errors.push('tags must be a list');
+    if (errors.length) throw new Error(`${path}: ${errors.join('; ')}`);
+    return { kind: 'post', path, data, body, slug, publish: data.publish === true };
+  });
+}
+
+export function renderPost(post) {
+  const { data } = post;
+  const html = renderMarkdown(post.body || '');
+  const payload = {
+    title: data.title,
+    slug: post.slug,
+    custom_excerpt: String(data.excerpt || '').slice(0, 300),
+    tags: (data.tags || ['Nytt']).map((name) => ({ name: String(name) })),
+    lexical: toLexical(html ? [html] : []),
+  };
+  if (data.image) payload.feature_image = data.image;
+  if (data.image_alt) payload.feature_image_alt = String(data.image_alt).slice(0, 191);
+  // `publish` is not part of the payload or the hash: it only decides the status on create, or
+  // moves a draft to published. The sync never unpublishes.
+  return { ...withHash(payload, 1), publish: post.publish };
+}
+
 export function renderCourse(course) {
   const { data } = course;
   let html = renderMarkdown(course.body || '');
@@ -235,9 +273,10 @@ export function readHash(codeinjection) {
 }
 
 // Map file paths (e.g. from git diff) to sync targets. Unknown paths are ignored.
-export function targetsFor(courses, files, pages = []) {
+export function targetsFor(courses, files, pages = [], posts = []) {
   const byPath = new Map();
   for (const p of pages) byPath.set(norm(p.path), { kind: 'page', page: p });
+  for (const p of posts) byPath.set(norm(p.path), { kind: 'post', post: p });
   for (const c of courses.values()) {
     byPath.set(norm(c.path), { kind: 'course', course: c });
     for (const l of c.lessons) byPath.set(norm(l.path), { kind: 'lesson', lesson: l });
@@ -258,8 +297,8 @@ export function targetsFor(courses, files, pages = []) {
   return { targets: [...courseTargets.values(), ...targets], missing };
 }
 
-export function allTargets(courses, pages = []) {
-  const out = pages.map((p) => ({ kind: 'page', page: p }));
+export function allTargets(courses, pages = [], posts = []) {
+  const out = [...pages.map((p) => ({ kind: 'page', page: p })), ...posts.map((p) => ({ kind: 'post', post: p }))];
   for (const c of courses.values()) {
     out.push({ kind: 'course', course: c });
     for (const l of c.lessons) out.push({ kind: 'lesson', lesson: l });

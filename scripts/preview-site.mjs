@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, basename, resolve, relative } from 'node:path';
 import Handlebars from 'handlebars';
-import { loadCourses, loadPages, renderCourse, renderLesson, renderPage, splitSlides, renderMarkdown, coursePlanHtml, SYNC_STATUSES } from './lib/content.mjs';
+import { loadCourses, loadPages, loadPosts, renderCourse, renderPost, renderLesson, renderPage, splitSlides, renderMarkdown, coursePlanHtml, SYNC_STATUSES } from './lib/content.mjs';
 
 const THEME = 'theme';
 const OUT = resolve(process.argv[2] || 'preview/site');
@@ -40,10 +40,13 @@ for (const c of courses) {
 }
 pages.sort((a, b) => a.order - b.order);
 const about = loadPages().map((pg) => { const p = renderPage(pg).payload; return { slug: pg.slug, title: p.title, url: `/${pg.slug}/`, custom_excerpt: p.custom_excerpt, tags: [], html: renderMarkdown(pg.body || '') }; });
-const news = [
-  { slug: 'cyberhygiene-er-ute', title: 'Nytt kurs: Cyberhygiene er ute', url: '/cyberhygiene-er-ute/', excerpt: 'Åtte korte leksjoner om vanene som holder deg trygg hver dag: mobilen, hjemmenettet, personvern og hva du gjør når noe går galt.', custom_excerpt: 'Åtte korte leksjoner om vanene som holder deg trygg hver dag.', published_at: '2026-12-01', tags: [tagOf({ name: 'Nytt' })], html: '<p>Cyberhygiene er det andre kurset på nivå 1. Det handler om de små vanene som gjør at du sjelden havner i trøbbel.</p><h2>Hva er nytt?</h2><p>Åtte leksjoner på rundt fem minutter hver, med sjekklister du kan gjøre med en gang.</p><ul><li>Lås mobilen skikkelig</li><li>Rydd i apper og tillatelser</li><li>Sikre hjemmenettet</li></ul><blockquote>Svindlerne er flinke, men du kan bli flinkere.</blockquote>' },
-  { slug: 'velkommen-til-cyberskolen', title: 'Velkommen til Cyberskolen', url: '/velkommen-til-cyberskolen/', excerpt: 'Gratis kurs i digital trygghet, uten reklame og uten sporing. Første kurs, Grunnleggende, er klart.', custom_excerpt: '', published_at: '2026-11-24', tags: [tagOf({ name: 'Nytt' })], html: '<p>Første kurs er klart.</p>' },
-];
+// News: the real posts in content/posts/, newest first, plus a stand-in so the list has more than one.
+const news = loadPosts().map((pp) => {
+  const p = renderPost(pp).payload;
+  const html = renderMarkdown(pp.body || '').replace(/(src|href)="\/assets\//g, `$1="${ASSETS}/`);
+  return { slug: pp.slug, title: p.title, url: `/${pp.slug}/`, excerpt: p.custom_excerpt, custom_excerpt: p.custom_excerpt, published_at: String(pp.data.date || '2026-12-02'), tags: p.tags.map(tagOf), html };
+});
+news.push({ slug: 'cyberhygiene-er-ute', title: 'Nytt kurs: Cyberhygiene er ute', url: '/cyberhygiene-er-ute/', excerpt: 'Åtte korte leksjoner om vanene som holder deg trygg hver dag: mobilen, hjemmenettet, personvern og hva du gjør når noe går galt.', custom_excerpt: 'Åtte korte leksjoner om vanene som holder deg trygg hver dag.', published_at: '2026-12-01', tags: [tagOf({ name: 'Nytt' })], html: '<p>Cyberhygiene er det andre kurset på nivå 1.</p>' });
 news.forEach((n) => { n.primary_tag = n.tags[0]; });
 const pkg = JSON.parse(read('package.json'));
 const custom = Object.fromEntries(Object.entries(pkg.config.custom).map(([k, v]) => [k, v.default ?? '']));
