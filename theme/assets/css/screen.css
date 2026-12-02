@@ -916,3 +916,14 @@ a.lrow__box:hover { border-color: var(--line-strong); }
 .course-banner__art.scene img[style*="height:"] { max-height: 240px; }
 .course-notify [data-members-name], .course-notify label[for^="mf-name"] { display: none; }
 .course-notify .member-form .cs-btn { min-height: 48px; }
+
+/* Course banner: the cover runs across the top (covers are 800x400 and may be cropped to 1.5:1–2.4:1) */
+.course-banner { flex-direction: column; flex-wrap: nowrap; }
+.course-banner__art.scene { flex: none; width: 100%; aspect-ratio: 12 / 5; min-height: 0; border-left: 0; border-top: 0; border-bottom: var(--stroke-ui) solid var(--line); }
+.course-banner__copy { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--space-6) var(--space-7) var(--space-7); }
+@media (min-width: 900px) {
+  .course-banner__copy { grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); column-gap: var(--space-7); align-items: start; align-content: start; grid-auto-flow: dense; }
+  .course-banner__copy > .course-banner__tags, .course-banner__copy > h1, .course-banner__copy > .lead { grid-column: 1; }
+  .course-banner__copy > .course-facts, .course-banner__copy > .course-progress, .course-banner__copy > .hero-ctas, .course-banner__copy > .course-notify { grid-column: 2; }
+}
+@media (max-width: 640px) { .course-banner__art.scene { aspect-ratio: 3 / 2; border-top: 0; } .course-banner__copy { padding: var(--space-5); } }

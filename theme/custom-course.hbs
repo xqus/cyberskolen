@@ -8,6 +8,7 @@
   <nav class="crumbs" aria-label="Brødsmuler"><a href="{{@site.url}}/kurs/">Kurs</a><span aria-hidden="true">/</span>{{#has tag="#level-1"}}<span>Nivå 1</span><span aria-hidden="true">/</span>{{/has}}{{#has tag="#level-2"}}<span>Nivå 2</span><span aria-hidden="true">/</span>{{/has}}{{#has tag="#level-3"}}<span>Nivå 3</span><span aria-hidden="true">/</span>{{/has}}<span aria-current="page">{{title}}</span></nav>
 
   <section class="course-banner">
+    <div class="course-banner__art scene" aria-hidden="true">{{> course-art}}</div>
     <div class="course-banner__copy">
       <div class="course-banner__tags">{{> level-tag}}{{#has tag="#coming"}}<span class="cs-tag">Kommer</span>{{/has}}<span class="cs-tag course-banner__status" data-course-status hidden></span></div>
       <h1>{{title}}</h1>
@@ -33,7 +34,6 @@
         <div class="hero-ctas"><a class="cs-btn cs-btn--primary cs-btn--lg" data-start href="#leksjoner">Se leksjonene →</a></div>
       {{/has}}
     </div>
-    <div class="course-banner__art scene" aria-hidden="true">{{> course-art}}</div>
   </section>
 
   <div class="course-body">
