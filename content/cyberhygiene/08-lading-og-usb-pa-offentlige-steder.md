@@ -136,7 +136,7 @@ I forsøk der forskere har lagt ut minnepinner, har mange av dem blitt satt inn 
 <div class="cs-speech"><img class="cs-speech__piggen" src="/assets/img/piggen/piggen-wink.svg" alt=""><p class="cs-speech__bubble">Din egen lader er den tryggeste laderen på flyplassen.</p></div>
 
 :::notes
-Med denne leksjonen har du fullført Cyberhygiene. Du har ryddet i kontoene, sikret mobilen og hjemmenettet, lært om offentlig wifi og deling, hjulpet familien og lært førstehjelp for hackede kontoer. Gratulerer! Gå gjerne tilbake til sjekklistene og se hva du mangler.
+Neste leksjon handler om spam: hvor søppelposten kommer fra, og hvordan du får mindre av den.
 :::
 
 ---

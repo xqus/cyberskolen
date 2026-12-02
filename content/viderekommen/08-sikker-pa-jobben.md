@@ -149,10 +149,10 @@ Angripere jobber raskt. Fra noen skriver inn passordet sitt på en falsk side ti
 <li>Si ifra med en gang. Det er ingen skam å bli lurt.</li>
 </ul>
 
-<div class="cs-speech"><img class="cs-speech__piggen" src="/assets/img/piggen/piggen-cheer.svg" alt=""><p class="cs-speech__bubble">Du har fullført Viderekommen! Nå er du vanskelig å lure.</p></div>
+<div class="cs-speech"><img class="cs-speech__piggen" src="/assets/img/piggen/piggen-wink.svg" alt=""><p class="cs-speech__bubble">Ett anrop til en kjent kontakt stopper de fleste jobbsvindler.</p></div>
 
 :::notes
-Gratulerer, du har fullført hele Viderekommen. Vil du lære mer, er Avansert neste nivå. Der lærer du å tenke som en forsvarer: trusselmodeller, DNS og sertifikater, e-posthoder og logger.
+Neste og siste leksjon handler om apper: hvordan du skiller en ekte app fra en falsk, og hvorfor du aldri installerer fra en lenke.
 :::
 
 ---

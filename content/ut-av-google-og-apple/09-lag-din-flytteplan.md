@@ -8,7 +8,7 @@ goals:
   - "Unngå å låse deg til et nytt selskap"
 ---
 
-<p class="cs-eyebrow">Ut av Google og Apple · leksjon 7 · ca. 15 min</p>
+<p class="cs-eyebrow">Ut av Google og Apple · leksjon 9 · ca. 15 min</p>
 
 ## Lag din ==flytteplan==
 

@@ -91,6 +91,18 @@ Denne svindelen går på SMS og WhatsApp. Svindleren later som de er barnet ditt
 
 ---
 
+<p class="cs-eyebrow">Ansikt til ansikt</p>
+
+## Svindleren står i ==døra==
+
+<figure><img src="/assets/img/lessons/viderekommen/01-falsk-tekniker.svg" alt="En person med IT-skilt står i døra og sier «Jeg skal bare sjekke ruteren deres». Piggen er mistenksom." width="480" height="480"></figure>
+
+:::notes
+Sosial manipulering skjer ikke bare på telefon og nett. Noen dukker opp på døra som «tekniker fra teleselskapet», «vaktmester» eller «fra IT». På jobben følger de etter deg inn døra med armene fulle, fordi ingen vil være uhøflig og stenge den. Et skilt, en vest eller en kaffekopp er nok til å se ut som en som hører til. Regelen er den samme som på telefon: sjekk selv. Be om navn, ring firmaet på et nummer du finner selv, og ikke slipp inn noen du ikke har bestilt. På jobben følger du gjesten til resepsjonen i stedet for å holde døra.
+:::
+
+---
+
 <blockquote class="cs-statement"><p>Jo mer det <span class="cs-mark">haster</span>, jo roligere skal du gå.</p><cite>Piggens regel</cite></blockquote>
 
 :::notes

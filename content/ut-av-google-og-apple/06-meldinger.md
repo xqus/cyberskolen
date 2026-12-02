@@ -127,7 +127,7 @@ Det hjelper lite å ha Signal hvis ingen du kjenner, bruker den. Vær tålmodig.
 <div class="cs-speech"><img class="cs-speech__piggen" src="/assets/img/piggen/piggen-cheer.svg" alt=""><p class="cs-speech__bubble">Start med familiegruppa. Resten kommer etter.</p></div>
 
 :::notes
-Neste og siste leksjon setter alt sammen. Du lager en flytteplan med det som gir mest for minst innsats, og ser på om du bør samle alt hos ett selskap.
+Neste leksjon handler om sporingspiksler: usynlige bilder i e-post og på nettsider som forteller avsenderen når og hvor du leste.
 :::
 
 ---

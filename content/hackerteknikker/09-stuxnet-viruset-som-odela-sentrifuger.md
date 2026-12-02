@@ -145,10 +145,10 @@ B flytter bare problemet hjem. En minnepinne kan også være utstyr som later so
 <li>Minnepinner, leverandører og stjålne sertifikater brukes fortsatt.</li>
 </ul>
 
-<div class="cs-speech"><img class="cs-speech__piggen" src="/assets/img/piggen/piggen-cheer.svg" alt=""><p class="cs-speech__bubble">Du har fullført Hackerteknikker! Bruk kreftene til det gode.</p></div>
+<div class="cs-speech"><img class="cs-speech__piggen" src="/assets/img/piggen/piggen-think.svg" alt=""><p class="cs-speech__bubble">En minnepinne kan krysse grenser som internett ikke kan.</p></div>
 
 :::notes
-Gratulerer, du har fullført Hackerteknikker. Du har sett angrepene fra innsiden, fra rekognosering til sabotasje. Vil du øve videre, er workshopen «Din første CTF» et naturlig neste steg.
+Neste leksjon handler om doxing: når små, offentlige opplysninger settes sammen for å skade noen.
 :::
 
 ---

@@ -33,7 +33,7 @@ De fleste av oss bruker Google eller Apple til nesten alt, fordi det er enkelt o
 </ol>
 
 :::notes
-Dette er den første av sju leksjoner. Her legger vi grunnlaget. I de neste leksjonene ser vi på søk og nettleser, e-post, bilder, filer og kalender, og meldinger. Til slutt lager du en flytteplan som passer for deg.
+Dette er den første av ni leksjoner. Her legger vi grunnlaget. I de neste leksjonene ser vi på søk og nettleser, e-post, bilder, filer og kalender, meldinger, sporingspiksler og posisjon. Til slutt lager du en flytteplan som passer for deg.
 :::
 
 ---
