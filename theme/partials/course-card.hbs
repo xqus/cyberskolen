@@ -13,7 +13,7 @@
     {{#primary_tag}}{{#get "posts" filter="tag:{{slug}}+tag:hash-lesson" limit="100" fields="slug"}}<span class="course-card__progress" data-card-lessons="{{#foreach posts}}{{slug}} {{/foreach}}" hidden><span class="cs-progress"><span class="cs-progress__bar"></span></span><span class="course-card__done"></span></span>{{/get}}{{/primary_tag}}
     <span class="course-card__foot">
       <span class="course-card__meta" data-card-meta></span>
-      {{#has tag="#coming"}}<span class="course-card__cta">Få beskjed →</span>{{else}}<span class="course-card__cta" data-card-cta>Start kurset →</span>{{/has}}
+      {{#has tag="#coming"}}<span class="course-card__cta">Få beskjed →</span>{{else}}<span class="course-card__cta" data-card-cta>{{#has tag="#level-workshop"}}Start workshop{{else}}Start kurset{{/has}} →</span>{{/has}}
     </span>
   </span>
 </a>
