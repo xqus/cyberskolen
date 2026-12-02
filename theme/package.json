@@ -41,6 +41,34 @@
         "type": "boolean",
         "default": true,
         "description": "Show the workshop section on the front page"
+      },
+      "about_avatar": {
+        "type": "image",
+        "description": "Avatar on the about page. Empty: the drawing from kilappen.no is used",
+        "group": "post"
+      },
+      "about_name": {
+        "type": "text",
+        "default": "Audun",
+        "description": "Name on the about page",
+        "group": "post"
+      },
+      "about_role": {
+        "type": "text",
+        "default": "Lager Cyberskolen og KI-lappen",
+        "description": "One line under the name on the about page",
+        "group": "post"
+      },
+      "about_link": {
+        "type": "text",
+        "default": "https://kilappen.no/om/",
+        "description": "Link from the name on the about page (leave empty for none)",
+        "group": "post"
+      },
+      "newsletter_cta": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show the \"Få beskjed om nye kurs\" sign-up box (needs members turned on in Ghost)"
       }
     }
   }

@@ -121,6 +121,22 @@ Les mer-teksten: forklaringen en lærer ville sagt høyt.
 
 In Ghost a lesson is a **post** with the template *Lesson*, its course tag first (that makes the URL), and the internal tags `#lesson` and `#order-NN`.
 
+### Standalone pages (`content/pages/*.md`)
+
+Pages like the about page live in `content/pages/`. The file name is the slug (`om.md` → `/om/`). Front matter: `title`, optional `excerpt`, `image` and `template` (for example `about` uses `custom-about.hbs`). They sync as drafts like everything else.
+
+The about page shows an avatar and name from the theme settings (Settings → Design → Theme): **About avatar** (upload an image; without one the drawing from kilappen.no is used), **About name**, **About role** and **About link**.
+
+### Members and newsletter
+
+If members are turned on in Ghost, the theme has its own pages for them (routes in `ghost/routes.yaml`):
+
+- `/meld-deg-pa/` sign up for the newsletter about new courses
+- `/logg-inn/` sign in with a magic link
+- `/konto/` see the email address, change newsletter settings, sign out
+
+A "Få beskjed om nye kurs" box appears on the front page, the about page and news posts. Turn it off with the theme setting **Newsletter cta**. Course progress never depends on an account.
+
 ### Preview a lesson locally
 
 ```sh
@@ -162,7 +178,10 @@ npm run sync:routes -- --dry-run         # compare routes.yaml with Ghost
 | `home.hbs` | Front page: hero, how it works, courses by level, workshops, news |
 | `custom-course.hbs` (*Course*) | Course overview: lessons in order, progress, "Fortsett" button |
 | `custom-lesson.hbs` (*Lesson*) | Full-screen slideshow: arrows, swipe, keyboard, dots, "Les mer", checklist |
-| `post.hbs`, `page.hbs`, `index.hbs`, `tag.hbs`, `error.hbs` | News, plain pages, lists, errors |
+| `custom-about.hbs` (*About*) | About page with avatar, name, promises and newsletter box |
+| `members-signup.hbs`, `members-signin.hbs`, `members-account.hbs` | Newsletter sign-up, sign-in and account |
+| `error-404.hbs`, `error.hbs` | Not found (with course suggestions) and other errors |
+| `post.hbs`, `page.hbs`, `index.hbs`, `tag.hbs` | News, plain pages, lists |
 
 - Dark first, with light mode when the visitor's device asks for it.
 - Fonts: Erode Semibold and Recia Regular load from Fontshare; JetBrains Mono is bundled. Ghost's own font settings override them if set.

@@ -7,6 +7,8 @@ import { Marked } from 'marked';
 import YAML from 'yaml';
 
 export const CONTENT_DIR = 'content';
+// content/pages/*.md: standalone Ghost pages (about, privacy …), not courses.
+export const PAGES_DIR = 'pages';
 // Bump when the rendering below changes in a way that should re-sync everything.
 export const RENDER_VERSION = 1;
 // Editorial statuses (same as the kursplan tracker). Only these are sent to Ghost.
@@ -71,7 +73,7 @@ export function loadCourses(root = CONTENT_DIR) {
   if (!existsSync(root)) return courses;
   for (const dir of readdirSync(root).sort()) {
     const full = join(root, dir);
-    if (dir.startsWith('_') || dir.startsWith('.') || !statSync(full).isDirectory()) continue;
+    if (dir === PAGES_DIR || dir.startsWith('_') || dir.startsWith('.') || !statSync(full).isDirectory()) continue;
     const coursePath = join(full, 'course.md');
     if (!existsSync(coursePath)) throw new Error(`${full}: missing course.md`);
     const { data, body } = parseFile(coursePath);
@@ -133,6 +135,34 @@ export function renderLesson(lesson) {
   return withHash(payload, slides.length);
 }
 
+export function loadPages(root = CONTENT_DIR) {
+  const dir = join(root, PAGES_DIR);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).sort().filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
+    const path = join(dir, f);
+    const { data, body } = parseFile(path);
+    const slug = data.slug || basename(f, '.md');
+    if (!data.title) throw new Error(`${path}: title is required`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error(`${path}: slug "${slug}" may only use a-z, 0-9 and dashes`);
+    return { kind: 'page', path, data, body, slug };
+  });
+}
+
+export function renderPage(page) {
+  const { data } = page;
+  const html = renderMarkdown(page.body || '');
+  const payload = {
+    title: data.title,
+    slug: page.slug,
+    custom_excerpt: String(data.excerpt || '').slice(0, 300),
+    custom_template: data.template ? `custom-${String(data.template).replace(/^custom-/, '')}` : null,
+    tags: [{ name: '#page' }],
+    lexical: toLexical(html ? [html] : []),
+  };
+  if (data.image) payload.feature_image = data.image;
+  return withHash(payload, 1);
+}
+
 export function renderCourse(course) {
   const { data } = course;
   let html = renderMarkdown(course.body || '');
@@ -168,8 +198,9 @@ export function readHash(codeinjection) {
 }
 
 // Map file paths (e.g. from git diff) to sync targets. Unknown paths are ignored.
-export function targetsFor(courses, files) {
+export function targetsFor(courses, files, pages = []) {
   const byPath = new Map();
+  for (const p of pages) byPath.set(norm(p.path), { kind: 'page', page: p });
   for (const c of courses.values()) {
     byPath.set(norm(c.path), { kind: 'course', course: c });
     for (const l of c.lessons) byPath.set(norm(l.path), { kind: 'lesson', lesson: l });
@@ -183,8 +214,8 @@ export function targetsFor(courses, files) {
   return { targets, missing };
 }
 
-export function allTargets(courses) {
-  const out = [];
+export function allTargets(courses, pages = []) {
+  const out = pages.map((p) => ({ kind: 'page', page: p }));
   for (const c of courses.values()) {
     out.push({ kind: 'course', course: c });
     for (const l of c.lessons) out.push({ kind: 'lesson', lesson: l });

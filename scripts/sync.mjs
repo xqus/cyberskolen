@@ -16,7 +16,7 @@
 //   * Deleted files are reported, never deleted in Ghost.
 import { readFileSync, appendFileSync } from 'node:fs';
 import {
-  loadCourses, renderLesson, renderCourse, readHash, targetsFor, allTargets, SYNC_STATUSES,
+  loadCourses, loadPages, renderLesson, renderCourse, renderPage, readHash, targetsFor, allTargets, SYNC_STATUSES,
 } from './lib/content.mjs';
 import { GhostAdmin } from './lib/ghost.mjs';
 
@@ -42,20 +42,23 @@ const log = (state, what, note = '') => {
 
 async function main() {
   const courses = loadCourses();
+  const pages = loadPages();
   let targets;
   if (filesFrom) {
     const files = readFileSync(filesFrom, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
-    const r = targetsFor(courses, files);
+    const r = targetsFor(courses, files, pages);
     targets = r.targets;
     for (const f of r.missing) log('removed', f, 'file deleted in the repo; delete or unpublish it in Ghost by hand if needed');
   } else {
-    targets = allTargets(courses);
+    targets = allTargets(courses, pages);
   }
 
   // Render everything first so a broken file fails before anything is sent.
   const jobs = { pages: [], posts: [] };
   for (const t of targets) {
-    if (t.kind === 'course') {
+    if (t.kind === 'page') {
+      jobs.pages.push({ label: t.page.path, ...renderPage(t.page) });
+    } else if (t.kind === 'course') {
       jobs.pages.push({ label: `${t.course.path}`, ...renderCourse(t.course) });
     } else {
       const l = t.lesson;
@@ -66,7 +69,7 @@ async function main() {
 
   if (offline) {
     for (const [res, list] of Object.entries(jobs)) {
-      for (const j of list) log('ok', j.label, res === 'pages' ? `course page → /${j.payload.slug}/` : `${j.slides} slides → /${j.payload.tags[0].slug}/${j.payload.slug}/`);
+      for (const j of list) log('ok', j.label, res === 'pages' ? `page → /${j.payload.slug}/` : `${j.slides} slides → /${j.payload.tags[0].slug}/${j.payload.slug}/`);
     }
     return finish();
   }

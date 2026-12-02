@@ -1,0 +1,17 @@
+{{!< default}}
+{{!-- /logg-inn/ (see ghost/routes.yaml). Ghost sends a magic link; no passwords. --}}
+<main class="site-main"><div class="wrap auth">
+  <div class="auth-card">
+    <img class="auth-card__piggen" src="{{asset "img/piggen/piggen-key.svg"}}" alt="" width="140" height="140">
+    <p class="cs-eyebrow">Logg inn</p>
+    <h1>Velkommen tilbake</h1>
+    <p class="muted">Skriv inn e-postadressen din, så sender vi en innloggingslenke. Ingen passord å huske.</p>
+    {{#if @member}}
+      <div class="cs-callout cs-callout--tip"><span class="cs-callout__icon" aria-hidden="true">✓</span><div><p class="cs-callout__title">Du er logget inn</p><p>Gå til <a href="{{@site.url}}/konto/">kontosiden</a>.</p></div></div>
+    {{else}}
+      {{> member-form kind="signin" button="Send lenke"}}
+      <p class="auth-alt">Ikke påmeldt ennå? <a href="{{@site.url}}/meld-deg-pa/">Meld deg på nyhetsbrevet</a></p>
+      <p class="auth-note">Sjekk søppelpost hvis e-posten ikke kommer. Lenken virker bare én gang.</p>
+    {{/if}}
+  </div>
+</div></main>

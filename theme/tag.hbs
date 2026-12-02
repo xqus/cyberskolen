@@ -1,12 +1,11 @@
 {{!< default}}
 {{!-- Tag archive. For a course tag, point to the course page (same slug). --}}
+<main class="site-main"><div class="wrap">
 {{#tag}}
-<main class="site-main"><div class="wrap section">
-  <div class="section-head"><p class="cs-eyebrow">Emne</p><h1 class="h1">{{name}}</h1>{{#if description}}<p class="lead muted">{{description}}</p>{{/if}}</div>
-  {{#get "pages" filter="slug:{{slug}}+tag:hash-course" limit="1"}}{{#foreach pages}}<p><a class="cs-btn cs-btn--primary" href="{{url}}">Gå til kurset →</a></p>{{/foreach}}{{/get}}
-</div></main>
+  <header class="list-head"><p class="cs-eyebrow">Emne</p><h1 class="h1">{{name}}</h1>{{#if description}}<p class="lead muted">{{description}}</p>{{/if}}
+  {{#get "pages" filter="slug:{{slug}}+tag:hash-course" limit="1"}}{{#foreach pages}}<p><a class="cs-btn cs-btn--primary" href="{{url}}">Gå til kurset →</a></p>{{/foreach}}{{/get}}</header>
 {{/tag}}
-<div class="wrap" style="padding-bottom:var(--space-8)">
-  <ul class="post-list">{{#foreach posts}}{{> post-item}}{{/foreach}}</ul>
-  {{pagination}}
-</div>
+  {{#if posts}}<ul class="post-list">{{#foreach posts}}{{> post-item}}{{/foreach}}</ul>{{pagination}}
+  {{else}}<div class="empty-state"><img src="{{asset "img/piggen/piggen-shrug.svg"}}" alt=""><p class="muted">Ingenting her ennå.</p></div>{{/if}}
+  <div style="height:var(--space-8)"></div>
+</div></main>

@@ -1,0 +1,9 @@
+{{!-- Ghost members form. kind: signup | signin. Ghost adds .loading / .success / .error to the form. --}}
+<form class="member-form" data-members-form="{{kind}}" novalidate>
+  {{#match kind "signup"}}<label class="sr-only" for="mf-name-{{kind}}">Navn</label><input class="cs-input" id="mf-name-{{kind}}" data-members-name type="text" autocomplete="name" placeholder="Fornavn (valgfritt)">{{/match}}
+  <label class="sr-only" for="mf-email-{{kind}}">E-postadresse</label>
+  <input class="cs-input" id="mf-email-{{kind}}" data-members-email type="email" autocomplete="email" placeholder="din@epost.no" required>
+  <button class="cs-btn cs-btn--primary" type="submit"><span class="when-idle">{{button}}</span><span class="when-loading" aria-hidden="true">Sender …</span></button>
+  <p class="form-msg form-msg--ok" role="status">{{#match kind "signin"}}Sjekk e-posten din. Vi har sendt deg en lenke for å logge inn.{{else}}Nesten ferdig! Sjekk e-posten din og trykk på lenken for å bekrefte.{{/match}}</p>
+  <p class="form-msg form-msg--err" role="alert" data-members-error>Noe gikk galt. Sjekk adressen og prøv igjen.</p>
+</form>
