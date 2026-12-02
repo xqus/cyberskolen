@@ -14,7 +14,7 @@ goals:
 
 Det kan skje alle, også de som er forsiktige. Det viktigste er å handle raskt og i riktig rekkefølge.
 
-<figure><img src="/assets/img/lessons/cyberhygiene/07-passordet-er-endret.svg" alt="Et varsel på mobilen: «Passordet ditt er endret. Var ikke dette deg?» Piggen sier oi." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/07-passordet-er-endret.svg" alt="Et varsel på mobilen: «Passordet ditt er endret. Var det deg?» Piggen sier oi." width="480" height="480"></figure>
 
 :::notes
 Ta det med ro. At en konto blir overtatt, er ikke et bevis på at du er dum eller uforsiktig. Svindlere er profesjonelle, og lekkasjer skjer hos tjenestene, ikke hos deg. Denne leksjonen er en førstehjelpsliste. Lær den nå, mens alt er i orden, så vet du hva du skal gjøre hvis det skjer. Den er også fin å ha når noen i familien ringer.
@@ -59,7 +59,7 @@ Ett av tegnene alene trenger ikke bety at du er hacket. Et varsel om ny innloggi
 
 ## Fem ==steg== i riktig rekkefølge
 
-<figure><img src="/assets/img/lessons/cyberhygiene/07-forstehjelp.svg" alt="Diagram: fem steg for å ta tilbake en overtatt konto: ta tilbake e-posten, bytt passord, logg ut alle enheter, slå på totrinn og varsle." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/07-forstehjelp.svg" alt="Fem steg for å ta tilbake en overtatt konto: ta tilbake e-posten, bytt passord, logg ut alle enheter, slå på totrinn og varsle." width="480" height="480"></figure>
 
 :::notes
 Gjør stegene fra en enhet du stoler på, helst en annen enn den du tror kan være infisert. Bruker du en passordbehandler, la den lage de nye passordene. Har du brukt det gamle passordet andre steder, må du bytte det der også, og det er nå du merker hvor mye en passordbehandler sparer deg for.
@@ -88,7 +88,7 @@ Videresending er en felle mange overser. Selv etter at du har byttet passord, ka
 
 ## Kast ut ==inntrengeren==
 
-<figure><img src="/assets/img/lessons/cyberhygiene/07-aktive-okter.svg" alt="Kontoinnstillinger som viser hvor du er logget inn. To ukjente enheter i andre land er merket, og det finnes en knapp for å logge ut alle andre." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/07-aktive-okter.svg" alt="Kontoinnstillinger som viser hvor du er logget inn. To ukjente enheter i andre land er merket, og det finnes en knapp for å logge ut alle andre." width="480" height="480"></figure>
 
 :::notes
 Å bytte passord kaster ikke alltid ut den som allerede er logget inn. De fleste tjenester har en oversikt over hvor du er logget inn, under «Sikkerhet», «Enheter» eller «Aktive økter». Trykk «Logg ut alle andre» eller fjern enhetene du ikke kjenner igjen. Stedet som vises, er ofte omtrentlig, så ikke stol blindt på det.

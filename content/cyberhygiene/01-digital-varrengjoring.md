@@ -14,7 +14,7 @@ goals:
 
 Gamle kontoer, glemte apper og tilganger du ga for lenge siden. Alt du ikke bruker, kan bli brukt mot deg.
 
-<figure><img src="/assets/img/lessons/cyberhygiene/01-rydd-opp.svg" alt="Gamle apper og kontoer havner i søppelkassen. Piggen gir tommel opp." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/01-rydd-opp.svg" alt="Gamle apper og kontoer havner i søppelkassen. Piggen gir tommel opp." width="480" height="480"></figure>
 
 :::notes
 Velkommen til Cyberhygiene! Dette kurset handler om små vaner som holder deg trygg i hverdagen, litt som å pusse tennene. Vi starter med å rydde. Jo færre kontoer og apper du har liggende, jo færre dører kan en svindler prøve. Du trenger mobilen og e-posten din for å gjøre øvelsene.
@@ -42,7 +42,7 @@ Har du tatt Grunnleggende-kurset, har du allerede en passordbehandler. Den er et
 
 ## Glemte kontoer er ==åpne== dører
 
-<figure><img src="/assets/img/lessons/cyberhygiene/01-glemte-kontoer.svg" alt="Diagram: kontoene du bruker er låst med passord og totrinn. Gamle, glemte kontoer står åpne med gamle passord." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/01-glemte-kontoer.svg" alt="Kontoene du bruker er låst med passord og totrinn. Gamle, glemte kontoer står åpne med gamle passord." width="480" height="480"></figure>
 
 :::notes
 Kontoene du bruker hver dag, har du sikkert passet på. Men hva med spillsiden fra 2014 eller nettbutikken du handlet i én gang? De har ofte gamle passord og ingen totrinnsbekreftelse, og de kan ha navnet ditt, adressen din og kanskje et lagret kort. Når en slik tjeneste blir hacket, lekker dataene dine, selv om du ikke har logget inn på mange år.
@@ -96,7 +96,7 @@ Etter personvernreglene i EU og Norge, GDPR, har du rett til å be om at opplysn
 
 ## Hvem har nøkkel til ==kontoen== din?
 
-<figure><img src="/assets/img/lessons/cyberhygiene/01-tilkoblede-apper.svg" alt="Kontoinnstillinger som viser apper med tilgang. En gammel quiz-app leser fortsatt e-post og kontakter." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/01-tilkoblede-apper.svg" alt="Kontoinnstillinger som viser apper med tilgang. En gammel quiz-app leser fortsatt e-post og kontakter." width="480" height="480"></figure>
 
 :::notes
 Når du logger inn på en tjeneste med Google, Apple, Microsoft eller Facebook, eller gir en app lov til å lese kalenderen din, får den en egen nøkkel til kontoen din. Den nøkkelen virker til du tar den tilbake, også om du har glemt appen. Gå gjennom listen i kontoinnstillingene og fjern alt du ikke kjenner igjen eller ikke bruker.

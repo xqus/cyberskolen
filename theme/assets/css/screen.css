@@ -404,6 +404,9 @@ html.is-lesson, html.is-lesson body { height: 100%; }
   .cs-slide h2 { font-size: 44px; line-height: 1.08; letter-spacing: -.015em; }
   .cs-slide p { font-size: 21px; }
   .cs-slide figure.piggen { max-width: 320px; }
+  /* Lesson pictures are square (480 x 480) so their text reads on a phone. Beside the text on a wide
+     screen, keep them short enough that the whole slide fits a laptop screen without scrolling. */
+  .cs-slide .cs-slide__art { width: min(100%, 460px, max(300px, calc(100dvh - 430px))); justify-self: center; }
 }
 
 .lnav { background: var(--paper); border-top: var(--stroke-ui) solid var(--line); padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; }

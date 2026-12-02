@@ -42,7 +42,7 @@ VPN står for virtuelt privat nettverk. Det er en tjeneste som sender all trafik
 
 ## Det eieren av nettet ==kan== se
 
-<figure><img src="/assets/img/lessons/cyberhygiene/04-hva-ser-de.svg" alt="Diagram: hva eieren av et offentlig wifi-nett kan se. Med HTTPS ser de nettstedene, men ikke innholdet. Med VPN ser de bare at du bruker VPN. En falsk innloggingsside kan få det du skriver." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/04-hva-ser-de.svg" alt="Hva eieren av et offentlig wifi-nett kan se. Med HTTPS ser de nettstedene, men ikke innholdet. Med VPN ser de bare at du bruker VPN. En falsk innloggingsside kan få det du skriver." width="480" height="480"></figure>
 
 :::notes
 Med HTTPS, som nesten alle nettsider bruker i dag, kan eieren av nettet se hvilke nettsteder du besøker, men ikke hva du gjør der. Passord, meldinger og kortnumre er kryptert. Med VPN ser eieren av nettet bare at du bruker en VPN. Men da ser VPN-selskapet det kafeen ellers ville sett, så du flytter tilliten, du fjerner den ikke.
@@ -54,7 +54,7 @@ Med HTTPS, som nesten alle nettsider bruker i dag, kan eieren av nettet se hvilk
 
 ## Den falske ==tvillingen==
 
-<figure><img src="/assets/img/lessons/cyberhygiene/04-falsk-tvilling.svg" alt="Diagram: en falsk ruter sender ut samme navn som kafeens ekte nett, og mobilen kobler seg til den falske fordi signalet er sterkest." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/04-falsk-tvilling.svg" alt="En falsk ruter sender ut samme navn som kafeens ekte nett, og mobilen kobler seg til den falske fordi signalet er sterkest." width="480" height="480"></figure>
 
 :::notes
 Hvem som helst kan sette opp et wifi-nett med samme navn som kafeens. Kobler du deg til det, går all trafikken gjennom svindlerens utstyr. HTTPS beskytter fortsatt innholdet, men svindleren kan vise deg en falsk side som ber deg logge inn med e-post og passord «for å få gratis wifi». Det er den vanligste fellen.
@@ -66,7 +66,7 @@ Hvem som helst kan sette opp et wifi-nett med samme navn som kafeens. Kobler du 
 
 ## Hvilket av disse er ==ekte==?
 
-<figure><img src="/assets/img/lessons/cyberhygiene/04-hvilket-nett.svg" alt="Wifi-listen på en mobil på en kafé. To åpne nettverk med nesten samme navn kan være falske. Piggen er mistenksom." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/04-hvilket-nett.svg" alt="Wifi-listen på en mobil på en kafé. To åpne nettverk med nesten samme navn kan være falske. Piggen er mistenksom." width="480" height="480"></figure>
 
 :::notes
 Du kan ikke se på navnet om et nett er ekte. Spør betjeningen hva nettet heter og om det har passord, og se etter et skilt. Er det flere nett med nesten samme navn, er det et faresignal. Mobilen husker nett du har brukt før og kobler seg til automatisk, så slå av «Koble til automatisk» for offentlige nett.

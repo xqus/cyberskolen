@@ -42,7 +42,7 @@ Svindel på SMS kalles ofte smishing, og svindel på telefon kalles vishing. Nav
 
 ## To meldinger, begge ==falske==
 
-<figure><img src="/assets/img/lessons/grunnleggende/06-falske-sms.svg" alt="To falske SMS-er på en mobil: en om toll på en pakke og en om en ny melding fra helsetjenesten. Begge har lenker til ukjente nettsteder." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/06-falske-sms.svg" alt="To falske SMS-er på en mobil: toll på en pakke og en ny melding fra helsetjenesten, begge med lenke til ukjente nettsteder." width="480" height="480"></figure>
 
 :::notes
 Falske SMS-er later ofte som de kommer fra Posten, Helsenorge, Skatteetaten, banken eller et bompengeselskap. Avsendernavnet kan forfalskes, så meldingen kan til og med havne i samme tråd som ekte meldinger fra samme avsender. Små beløp, som 29 kroner i toll, er et vanlig triks. Det virker ufarlig, men målet er kortnummeret eller BankID-en din, ikke de 29 kronene.
@@ -62,7 +62,7 @@ Du trenger aldri lenken i en SMS. Venter du en pakke, åpner du appen til frakts
 
 ## «Hei, dette er banken»
 
-<figure><img src="/assets/img/lessons/grunnleggende/06-falsk-bankansatt.svg" alt="En telefon ringer: «Banken, sikkerhetsavdelingen». Innringeren sier at kontoen er angrepet og at du må flytte pengene. Piggen sier stopp." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/06-falsk-bankansatt.svg" alt="En telefon ringer fra «Banken». Innringeren sier at kontoen er angrepet og at du må flytte pengene. Piggen sier stopp." width="480" height="480"></figure>
 
 :::notes
 Den falske bankansatte er en av de dyreste svindlene i Norge. Innringeren er hyggelig og profesjonell, kan vite navnet ditt og hvilken bank du bruker, og nummeret kan se ekte ut på skjermen. Historien er nesten alltid at kontoen din er angrepet, og at du må flytte pengene til en «sikker konto» eller godkjenne noe i BankID for å stoppe angrepet.
@@ -91,7 +91,7 @@ Lær denne lista utenat, og fortell den til foreldre og besteforeldre. Hvis noen
 
 ## Legg på, og ring ==tilbake==
 
-<figure><img src="/assets/img/lessons/grunnleggende/06-legg-pa-ring-tilbake.svg" alt="Diagram i tre steg: legg på, finn nummeret selv, for eksempel bak på kortet, og ring tilbake." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/06-legg-pa-ring-tilbake.svg" alt="Tre steg: legg på, finn nummeret selv, for eksempel bak på kortet, og ring tilbake." width="480" height="480"></figure>
 
 :::notes
 Du trenger ikke avsløre svindleren mens dere snakker. Si «Jeg ringer tilbake» og legg på. Finn nummeret selv, bak på bankkortet, i nettbanken eller på bankens egen nettside. Ring gjerne fra en annen telefon, eller vent et par minutter før du ringer, siden svindlere i noen tilfeller kan holde linjen åpen. En ekte bankansatt har ingenting imot at du gjør dette.

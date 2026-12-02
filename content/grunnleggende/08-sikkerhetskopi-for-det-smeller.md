@@ -42,7 +42,7 @@ Sikkerhetskopi betyr en ekstra kopi av filene dine et annet sted enn der du vanl
 
 ## Når uhellet er ==ute==
 
-<figure><img src="/assets/img/lessons/grunnleggende/08-bildene-er-trygge.svg" alt="En PC slutter å virke, men bildene finnes både i skyen og på en ekstern harddisk. Piggen jubler." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/08-bildene-er-trygge.svg" alt="En PC slutter å virke, men bildene finnes både i skyen og på en ekstern harddisk. Piggen jubler." width="480" height="480"></figure>
 
 :::notes
 Med en god sikkerhetskopi er en død PC bare en utgift. Du kjøper en ny, logger inn og henter filene tilbake. Det gjelder også løsepengevirus, som låser filene dine og krever betaling for å låse dem opp. Har du en kopi som viruset ikke nådde, kan du la være å betale og hente filene fra kopien i stedet.
@@ -54,7 +54,7 @@ Med en god sikkerhetskopi er en død PC bare en utgift. Du kjøper en ny, logger
 
 ## 3-2-1-==regelen==
 
-<figure><img src="/assets/img/lessons/grunnleggende/08-3-2-1.svg" alt="Diagram: 3-2-1-regelen. Tre kopier av filene, på to typer lagring, og én kopi utenfor huset." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/08-3-2-1.svg" alt="3-2-1-regelen: tre kopier av filene, på to typer lagring, og én kopi utenfor huset." width="480" height="480"></figure>
 
 :::notes
 Tre kopier: originalen og to sikkerhetskopier. To typer lagring: for eksempel PC-en og en ekstern harddisk, slik at én feil ikke tar begge. Én kopi utenfor huset: i skyen eller hos noen du stoler på, slik at et innbrudd eller en brann ikke tar alt. For de fleste holder det godt med skylagring pluss en ekstern disk du kobler til av og til.
@@ -108,7 +108,7 @@ En disk som alltid står tilkoblet, kan bli kryptert av et løsepengevirus samme
 
 ## Hent tilbake én ==fil==
 
-<figure><img src="/assets/img/lessons/grunnleggende/08-gjenopprett.svg" alt="Et vindu for å gjenopprette en fil fra sikkerhetskopien, med versjoner fra i går, forrige uke og forrige måned." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/08-gjenopprett.svg" alt="Et vindu for å gjenopprette en fil fra sikkerhetskopien, med versjoner fra i går, forrige uke og forrige måned." width="480" height="480"></figure>
 
 :::notes
 Velg et bilde eller et dokument, og prøv å hente det fra sikkerhetskopien. I skyen kan du logge inn på nettsiden fra en annen enhet og laste ned filen. På disken åpner du Filhistorikk eller Time Machine og gjenoppretter en eldre versjon. Fikk du filen tilbake og kan åpne den, virker kopien. Gjør dette en gang i året.

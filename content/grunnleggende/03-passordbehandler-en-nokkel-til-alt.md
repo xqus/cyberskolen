@@ -44,7 +44,7 @@ Dette er leksjonen som gir mest igjen for innsatsen i hele kurset. Når den er g
 
 En passordbehandler er en app som lagrer alle passordene dine i et kryptert hvelv. Du låser det opp med én god passordfrase, eller med fingeren eller ansiktet.
 
-<figure><img src="/assets/img/lessons/grunnleggende/03-ett-hvelv.svg" alt="Mange nøkler samles i én passordbehandler. Piggen er forelsket." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/03-ett-hvelv.svg" alt="Mange nøkler samles i ett låst hvelv, passordbehandleren. Piggen er forelsket." width="480" height="480"></figure>
 
 :::notes
 Tenk på det som et nøkkelskap med en svært god lås. Inne i skapet henger én nøkkel for hver dør du har. Du trenger bare å huske koden til skapet. Passordbehandleren kan også lage nye, tilfeldige passord når du oppretter en konto, og fylle dem inn automatisk når du logger inn. Du trenger altså verken finne på eller skrive inn passordene selv.
@@ -56,7 +56,7 @@ Tenk på det som et nøkkelskap med en svært god lås. Inne i skapet henger én
 
 ## Én frase låser opp ==hvelvet==
 
-<figure><img src="/assets/img/lessons/grunnleggende/03-slik-virker-den.svg" alt="Diagram: én hovedpassordfrase låser opp et kryptert hvelv med alle passordene, som synkroniseres mellom mobil og PC." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/03-slik-virker-den.svg" alt="Diagram: én hovedpassordfrase låser opp et kryptert hvelv med alle passordene, som synkroniseres mellom mobil og PC." width="480" height="480"></figure>
 
 :::notes
 Hvelvet er kryptert på din egen enhet før det lagres eller synkroniseres. Kryptert betyr at innholdet er gjort om til uleselig rot som bare kan låses opp med hovedpassordfrasen din. Selv om noen stjeler hvelvet fra selskapet bak appen, får de ikke lest passordene uten frasen. Hvelvet synkroniseres mellom mobilen og PC-en, så du har passordene med deg overalt.
@@ -68,7 +68,7 @@ Hvelvet er kryptert på din egen enhet før det lagres eller synkroniseres. Kryp
 
 ## Den lar seg ikke ==lure==
 
-<figure><img src="/assets/img/lessons/grunnleggende/03-fyller-bare-ut-riktig-sted.svg" alt="Passordbehandleren fyller ut passordet på den ekte siden minbank.no, men ikke på en falsk side med en annen adresse." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/03-fyller-bare-ut-riktig-sted.svg" alt="Passordbehandleren fyller ut passordet på den ekte siden minbank.no, men ikke på en falsk side med en annen adresse." width="480" height="480"></figure>
 
 :::notes
 Passordbehandleren husker hvilken adresse hvert passord hører til. På den ekte siden fyller den ut passordet automatisk. På en falsk side med en annen adresse gjør den ingenting, selv om siden ser helt lik ut. Det er et viktig varsel. Hvis passordbehandleren plutselig ikke vil fylle ut, skal du stoppe opp og sjekke adressen i stedet for å kopiere passordet inn selv.
@@ -116,7 +116,7 @@ Hovedpassordfrasen er den eneste du må huske, så bruk teknikken fra forrige le
 
 <p>Når du oppretter en konto eller bytter passord, foreslår passordbehandleren et tilfeldig passord og lagrer det med en gang.</p>
 
-<figure><img src="/assets/img/lessons/grunnleggende/03-generator.svg" alt="Passordbehandler som lagrer en ny innlogging med en generert passordfrase på fem ord." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/03-generator.svg" alt="Passordbehandler som lagrer en ny innlogging med en generert passordfrase." width="480" height="480"></figure>
 
 :::notes
 Du trenger aldri se eller huske disse passordene. Generatoren kan lage både tilfeldige tegn og passordfraser. Velg passordfrase der du kanskje må skrive passordet for hånd, for eksempel på TV-en. Velg tilfeldige tegn der passordbehandleren alltid fyller ut. Begge deler er sterkt, så lenge passordet er langt og bare brukt ett sted.

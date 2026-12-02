@@ -42,7 +42,7 @@ Vi bruker ikke navnet på én bestemt app, fordi innstillingene finnes i nesten 
 
 ## Ett innlegg, mye ==informasjon==
 
-<figure><img src="/assets/img/lessons/cyberhygiene/05-for-mye-deling.svg" alt="Et offentlig innlegg i sosiale medier: ferie i to uker, bilde av boardingkortet med bookingreferanse og posisjon. Piggen holder for øynene." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/05-for-mye-deling.svg" alt="Et offentlig innlegg i sosiale medier: ferie i to uker og bilde av boardingkortet med bookingreferanse. Piggen holder for øynene." width="480" height="480"></figure>
 
 :::notes
 Se på hva dette ene innlegget forteller: Kari er borte i to uker, så huset står tomt. Boardingkortet viser fullt navn og bookingreferanse, og med dem kan hvem som helst logge inn og endre eller avbestille reisen. Posisjonen viser hvor hun er. Og innlegget er offentlig, så alle på nett kan se det. Del gjerne feriebilder, men gjør det når du er hjemme igjen.
@@ -54,7 +54,7 @@ Se på hva dette ene innlegget forteller: Kari er borte i to uker, så huset st�
 
 ## Velg ==publikum==
 
-<figure><img src="/assets/img/lessons/cyberhygiene/05-hvem-ser.svg" alt="Diagram: ringer for hvem som ser innleggene dine: bare meg, venner, venners venner og offentlig." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/05-hvem-ser.svg" alt="Ringer for hvem som ser innleggene dine: bare meg, venner, venners venner og offentlig. Venner er anbefalt standard." width="480" height="480"></figure>
 
 :::notes
 «Venners venner» høres lite ut, men hvis du har 200 venner og hver av dem har 200, er det opptil 40 000 mennesker. «Offentlig» betyr alle, også folk som ikke har konto. Sett «Venner» som standard for nye innlegg, og gå gjennom gamle innlegg også. Mange apper har en knapp for å gjøre alle gamle innlegg synlige bare for venner på én gang.
@@ -91,7 +91,7 @@ En enkel test før du poster: ville du vært komfortabel med at en fremmed, en f
 
 ## En venn du ==allerede== har
 
-<figure><img src="/assets/img/lessons/cyberhygiene/05-falsk-profil.svg" alt="En venneforespørsel fra en kopiert profil: opprettet forrige uke, tre venner og ingen innlegg." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/cyberhygiene/05-falsk-profil.svg" alt="En venneforespørsel fra en kopiert profil: opprettet forrige uke, tre venner og ingen innlegg." width="480" height="480"></figure>
 
 :::notes
 Svindlere kopierer navnet og profilbildet til en ekte person og sender venneforespørsler til vennene deres. Når du har godtatt, kommer meldingen: «Hei, kan du hjelpe meg med en kode jeg fikk på SMS?» eller «Jeg trenger å låne penger, banken min er nede». Får du en forespørsel fra noen du allerede er venn med, sjekk med personen et annet sted.

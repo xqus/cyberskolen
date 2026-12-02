@@ -42,7 +42,7 @@ Målene står også på kursoversikten. Det viktigste i hele leksjonen er mål n
 
 ## Lengde slår ==krumspring==
 
-<figure><img src="/assets/img/lessons/grunnleggende/02-lengde-slar-krumspring.svg" alt="To passordfelt. «Sommer2024!» er kort og vanlig og gjettes fort. «ugle sykkel taco fjord» er lang og tilfeldig. Piggen holder en nøkkel." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/02-lengde-slar-krumspring.svg" alt="To passordfelt. «Sommer2024!» er kort og vanlig og gjettes fort. «ugle sykkel taco fjord» er lang og tilfeldig. Piggen holder en nøkkel." width="480" height="480"></figure>
 
 :::notes
 «Sommer2024!» har store og små bokstaver, tall og tegn, og mange nettsider vil si at det er sterkt. Men det følger et mønster som svindlerne kjenner godt: et ord, et årstall og et utropstegn. Fire tilfeldige ord er mye lengre og har ikke noe mønster å gjette på. Og de er lettere å huske. Ikke bruk akkurat «ugle sykkel taco fjord», for nå står den på nettet.
@@ -126,7 +126,7 @@ Dette er den viktigste regelen i hele leksjonen. Selv en perfekt passordfrase bl
 
 ## Én lekkasje, ==mange== dører
 
-<figure><img src="/assets/img/lessons/grunnleggende/02-ett-passord-mange-dorer.svg" alt="Diagram: en nettbutikk blir hacket og passordlisten lekker. Fordi samme passord er brukt overalt, åpner det også e-post, sosiale medier og nettbank." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/02-ett-passord-mange-dorer.svg" alt="En nettbutikk blir hacket og passordet lekker. Fordi samme passord er brukt overalt, åpner det også e-post, meldinger og nettbank." width="480" height="480"></figure>
 
 :::notes
 Du har kanskje en konto i en liten nettbutikk som du har glemt. Den blir hacket, og lista med e-postadresser og passord havner på nettet. Et program prøver så den samme kombinasjonen hos e-posttjenester, sosiale medier og andre store tjenester. Det kalles «credential stuffing» på engelsk. Har du brukt samme passord, kommer programmet rett inn, uten at noen har gjettet noe som helst.
@@ -140,7 +140,7 @@ Du har kanskje en konto i en liten nettbutikk som du har glemt. Den blir hacket,
 
 <p>Gratistjenesten <a href="https://haveibeenpwned.com" rel="noopener" target="_blank">haveibeenpwned.com</a> viser hvilke kjente datalekkasjer e-postadressen din er med i. Slik ser et resultat ut:</p>
 
-<figure><img src="/assets/img/lessons/grunnleggende/02-lekkasjesjekk.svg" alt="Nettleser med en tjeneste for lekkasjesjekk. E-postadressen er funnet i tre datalekkasjer, to av dem med passord." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/02-lekkasjesjekk.svg" alt="Nettleser med en tjeneste for lekkasjesjekk. E-postadressen er funnet i tre datalekkasjer, to av dem med passord." width="480" height="480"></figure>
 
 :::notes
 Bildet er et eksempel, ikke den ekte siden. På haveibeenpwned.com skriver du inn e-postadressen din og får en liste over lekkasjer den er med i. Du skal aldri skrive inn passordet ditt der. Ikke bli redd hvis du får treff. Det er helt vanlig, og det betyr ikke at noen har vært inne på kontoene dine. Det betyr at du bør bytte passord der det samme passordet er brukt.

@@ -42,7 +42,7 @@ Totrinnsbekreftelse kalles også tofaktorautentisering, 2FA eller MFA. Det betyr
 
 ## Passordet er ikke ==nok==
 
-<figure><img src="/assets/img/lessons/grunnleggende/04-passordet-er-ikke-nok.svg" alt="En ukjent person har passordet ditt, men stoppes av et skjold fordi den ikke har mobilen din. Piggen holder skjoldet." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/04-passordet-er-ikke-nok.svg" alt="En ukjent person har passordet ditt, men stoppes av et skjold fordi den ikke har mobilen din. Piggen holder skjoldet." width="480" height="480"></figure>
 
 :::notes
 Med totrinnsbekreftelse må den som logger inn, vise to ting: noe du vet, som passordet, og noe du har, som mobilen din. En svindler på den andre siden av jorda kan ha fått tak i passordet ditt fra en lekkasje. Men mobilen din ligger i lomma di. Uten den kommer ikke svindleren inn, og du får ofte et varsel om at noen har prøvd.
@@ -62,7 +62,7 @@ Det er derfor det heter totrinns: to trinn, to ulike ting. Det tredje som kan br
 
 ## Ikke alle trinn er like ==sterke==
 
-<figure><img src="/assets/img/lessons/grunnleggende/04-metodene.svg" alt="Diagram: totrinnsmetoder fra svakest til sterkest. SMS-kode er bedre enn ingenting, kodeapp eller BankID-app er et godt valg, passnøkkel eller sikkerhetsnøkkel er best fordi den ikke kan phishes." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/04-metodene.svg" alt="Totrinnsmetoder fra svakest til sterkest: SMS-kode er bedre enn ingenting, kodeapp eller BankID-app er et godt valg, passnøkkel er best fordi den ikke kan phishes." width="480" height="480"></figure>
 
 :::notes
 SMS-kode er langt bedre enn ingenting, men svindlere kan i sjeldne tilfeller få nummeret ditt flyttet til et nytt SIM-kort, og de kan lure deg til å lese opp koden. En kodeapp lager koden på selve mobilen. Passnøkler og fysiske sikkerhetsnøkler er sterkest, fordi de sjekker adressen selv og ikke virker på falske sider. Velg det sterkeste tjenesten tilbyr, men ikke la det beste bli det godes fiende.
@@ -91,7 +91,7 @@ Menyene er litt forskjellige hos hver tjeneste, men ordene går igjen. Hos noen 
 
 ## På, med ==reservekoder==
 
-<figure><img src="/assets/img/lessons/grunnleggende/04-sla-pa.svg" alt="Sikkerhetsinnstillingene i en e-postkonto: totrinnsbekreftelse er slått på med kodeapp og reservekoder." width="800" height="450"></figure>
+<figure><img src="/assets/img/lessons/grunnleggende/04-sla-pa.svg" alt="Sikkerhetsinnstillingene i en e-postkonto: totrinnsbekreftelse er slått på med kodeapp og reservekoder." width="480" height="480"></figure>
 
 :::notes
 Slik ser det ut når det er på. Reservekodene er viktige: de er engangskoder du kan bruke hvis du mister mobilen. Uten dem kan det ta lang tid å få tilgang til kontoen igjen. Gjør det samme for Apple- eller Google-kontoen, sosiale medier og passordbehandleren.
