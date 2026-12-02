@@ -1,6 +1,6 @@
 {{!-- One step of the course ladder. Params: level (tag slug suffix), marker, title, tagline. --}}
 {{#get "pages" filter="tag:hash-course+tag:hash-level-{{level}}" limit="100" include="tags" order="published_at asc"}}
-<div class="rung rung--{{../level}}">
+<div class="rung rung--{{../level}}" id="niva-{{../level}}">
   <div class="rung__rail" aria-hidden="true"><span class="rung__marker">{{../marker}}</span><span class="rung__line"></span></div>
   <div class="rung__body">
     <div class="rung__head"><h3>{{../title}}</h3><span class="muted">{{../tagline}}</span></div>

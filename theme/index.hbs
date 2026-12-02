@@ -1,7 +1,7 @@
 {{!< default}}
 {{!-- News list (posts that are not lessons). --}}
-<main class="site-main"><div class="wrap">
-  <header class="list-head"><p class="cs-eyebrow">Nytt</p><h1 class="h1">Nytt fra {{@site.title}}</h1><p class="lead muted">Nye kurs, workshops og ting som er verdt å vite om.</p></header>
+<main class="site-main backdrop"><div class="wrap">
+  <header class="list-head list-head--art"><div class="list-head__copy"><p class="cs-eyebrow">Nytt</p><h1 class="h1">Nytt fra {{@site.title}}</h1><p class="lead muted">Nye kurs, workshops og ting som er verdt å vite om.</p></div><img class="list-head__art" src="{{asset "img/scenes/news.svg"}}" width="640" height="360" alt=""></header>
   {{#if posts}}
   <ul class="post-list">{{#foreach posts}}{{> post-item}}{{/foreach}}</ul>
   {{pagination}}

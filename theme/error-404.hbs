@@ -1,13 +1,13 @@
 {{!< default}}
 {{!-- 404 inside the normal layout, with a way back to the courses. --}}
-<main class="site-main"><section class="error-hero"><div class="wrap error-page">
-  <img src="{{asset "img/piggen/piggen-confused.svg"}}" alt="Piggen pinnsvinet ser forvirret ut" width="220" height="220">
+<main class="site-main backdrop"><section class="error-hero"><div class="wrap error-page">
   <div class="stack" style="gap:var(--space-4)">
     <p class="cs-eyebrow">Feil 404</p>
     <h1>Denne siden <span class="cs-mark">finnes</span> ikke.</h1>
     <p class="lead muted">Kanskje lenken er gammel, eller så er det en skrivefeil i adressen. Sjekk den bakfra, slik du lærte i kurset!</p>
     <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@site.url}}/">Til forsiden</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div>
   </div>
+  <img class="error-page__art" src="{{asset "img/scenes/not-found.svg"}}" width="640" height="480" alt="Piggen pinnsvinet ser forvirret på en brukket lenke under en adresselinje med skrivefeil.">
 </div></section>
 {{#get "pages" filter="tag:hash-course+tag:hash-level-1" limit="3" include="tags"}}
 <section class="section band"><div class="wrap">

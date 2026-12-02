@@ -1,10 +1,19 @@
 <footer class="site-foot"><div class="wrap">
-  <div class="foot-brand">
-    <a class="logo" href="{{@site.url}}/" style="font-size:20px">{{#match @site.title "Cyberskolen"}}<img class="logo__mark" src="{{asset "img/logo/mark.svg"}}" alt="" width="40" height="40"><span aria-hidden="true">yberskolen</span><span class="sr-only">Cyberskolen</span>{{else}}<img class="logo__mark" src="{{asset "img/logo/mark.svg"}}" alt="" width="40" height="40">{{@site.title}}{{/match}}</a>
-    <span>{{#if @site.description}}{{@site.description}}{{else}}Gratis kurs i digital trygghet. Ingen reklame, ingen sporing.{{/if}}</span>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="logo" href="{{@site.url}}/" style="font-size:22px">{{#match @site.title "Cyberskolen"}}<img class="logo__mark" src="{{asset "img/logo/mark.svg"}}" alt="" width="40" height="40"><span aria-hidden="true">yberskolen</span><span class="sr-only">Cyberskolen</span>{{else}}<img class="logo__mark" src="{{asset "img/logo/mark.svg"}}" alt="" width="40" height="40">{{@site.title}}{{/match}}</a>
+      <p>{{#if @site.description}}{{@site.description}}{{else}}Gratis kurs i digital trygghet, fra første passord til hackerteknikker.{{/if}}</p>
+      <ul class="foot-promises"><li>Gratis</li><li>Ingen reklame</li><li>Ingen sporing</li></ul>
+    </div>
+    {{#get "pages" filter="tag:hash-course+tag:-hash-level-workshop" limit="8" include="tags"}}
+    <nav class="foot-col" aria-label="Kurs"><h2>Kurs</h2><div class="foot-links" data-foot-courses>{{#foreach pages}}<a href="{{url}}" data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}">{{title}}</a>{{/foreach}}<a href="{{@site.url}}/kurs/">Alle kurs →</a></div></nav>
+    {{/get}}
+    <nav class="foot-col" aria-label="Bunnmeny"><h2>{{@site.title}}</h2><div class="foot-links">
+      {{#if @site.secondary_navigation}}{{navigation type="secondary"}}{{else}}<a href="{{@site.url}}/om/">Om Cyberskolen</a>{{#if @site.members_enabled}}<a href="{{@site.url}}/meld-deg-pa/">Nyhetsbrev</a>{{#if @member}}<a href="{{@site.url}}/konto/">Konto</a>{{else}}<a href="{{@site.url}}/logg-inn/">Logg inn</a>{{/if}}{{/if}}{{/if}}
+    </div></nav>
   </div>
-  <nav class="foot-nav" aria-label="Bunnmeny">
-    {{#if @site.secondary_navigation}}{{navigation type="secondary"}}{{else}}<a href="{{@site.url}}/kurs/">Kurs</a><a href="{{@site.url}}/om/">Om Cyberskolen</a>{{#if @site.members_enabled}}<a href="{{@site.url}}/meld-deg-pa/">Nyhetsbrev</a>{{/if}}{{/if}}
-  </nav>
-  <span class="foot-meta mono">© {{date format="YYYY"}} {{@site.title}}</span>
+  <div class="foot-bottom">
+    <span class="mono">© {{date format="YYYY"}} {{@site.title}}</span>
+    <span class="foot-sign"><img src="{{asset "img/piggen/piggen-head-wink.svg"}}" alt="" width="28" height="28" loading="lazy">Fremdriften din lagres bare på enheten din.</span>
+  </div>
 </div></footer>

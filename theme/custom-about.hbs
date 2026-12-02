@@ -25,16 +25,16 @@
   <div class="wrap about-body">
     <article class="gh-content about-content">{{content}}</article>
     <aside class="about-promises" aria-label="Løfter">
-      <div class="promise"><span class="promise__icon" aria-hidden="true">kr</span><div><h3>Gratis, alltid</h3><p>Alle kurs er gratis. Ingen betalingsmur, ingen «premium».</p></div></div>
+      <div class="promise"><span class="promise__icon" aria-hidden="true">0,-</span><div><h3>Gratis, alltid</h3><p>Alle kurs er gratis. Ingen betalingsmur, ingen «premium».</p></div></div>
       <div class="promise"><span class="promise__icon" aria-hidden="true">✓</span><div><h3>Ingen sporing</h3><p>Ingen reklame og ingen analyseverktøy. Fremdriften lagres bare hos deg.</p></div></div>
       <div class="promise"><span class="promise__icon" aria-hidden="true">→</span><div><h3>Uten fagprat</h3><p>Vanlige ord, ekte eksempler og noe du kan gjøre i dag.</p></div></div>
     </aside>
   </div>
 
   <div class="wrap">{{> subscribe}}</div>
-  <section class="section"><div class="wrap about-cta">
-    <img src="{{asset "img/piggen/piggen-cheer.svg"}}" alt="" width="160" height="160">
-    <div class="stack" style="gap:var(--space-4)"><h2>Klar for første leksjon?</h2><p class="muted">Start på nivå 1. Det tar under en halvtime.</p><div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div></div>
-  </div></section>
+  <section class="section"><div class="wrap"><div class="closing">
+    <img class="closing__art" src="{{asset "img/scenes/closing.svg"}}" width="800" height="400" loading="lazy" alt="Piggen har rullet seg sammen til en ball bak et lysende skjold.">
+    <div class="closing__copy"><p class="cs-eyebrow">Kom i gang</p><h2>Klar for første leksjon?</h2><p class="muted">Start på nivå 1. Du trenger ingen forkunnskaper og ingen konto.</p><div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div></div>
+  </div></div></section>
 </main>
 {{/post}}

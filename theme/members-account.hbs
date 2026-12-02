@@ -1,9 +1,10 @@
 {{!< default}}
 {{!-- /konto/ (see ghost/routes.yaml). --}}
-<main class="site-main"><div class="wrap auth">
+<main class="site-main backdrop"><div class="wrap auth">
+  <div class="auth-split">
+  <div class="auth-split__art"><img src="{{asset "img/scenes/account.svg"}}" width="640" height="480" alt="Piggen ved siden av et kontokort med brytere for nyhetsbrev."></div>
   <div class="auth-card">
     {{#if @member}}
-      <img class="auth-card__piggen" src="{{asset "img/piggen/piggen-love.svg"}}" alt="" width="140" height="140">
       <p class="cs-eyebrow">Konto</p>
       <h1>Hei{{#if @member.name}}, {{@member.name}}{{/if}}!</h1>
       <dl class="account-facts"><dt>E-post</dt><dd>{{@member.email}}</dd><dt>Medlem siden</dt><dd>{{date @member.created_at format="D. MMMM YYYY"}}</dd></dl>
@@ -13,11 +14,11 @@
       </div>
       <p class="auth-note">Fremdriften i kursene lagres på enheten din, ikke på kontoen.</p>
     {{else}}
-      <img class="auth-card__piggen" src="{{asset "img/piggen/piggen-peek.svg"}}" alt="" width="140" height="140">
       <p class="cs-eyebrow">Konto</p>
       <h1>Du er ikke logget inn</h1>
       <p class="muted">Logg inn for å se og endre påmeldingen din.</p>
       <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@site.url}}/logg-inn/">Logg inn</a></div>
     {{/if}}
+  </div>
   </div>
 </div></main>

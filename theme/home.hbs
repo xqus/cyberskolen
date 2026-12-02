@@ -1,23 +1,18 @@
 {{!< default}}
 {{!-- Landing page. Courses are Ghost pages tagged #course and #level-N (set by the repo sync). --}}
-<main class="site-main">
+<main class="site-main home">
 <section class="hero"><div class="wrap">
   <div class="hero-copy">
     <p class="cs-eyebrow">Gratis kurs i digital trygghet</p>
     <h1>Bli <span class="cs-mark">vanskelig</span> å lure på nett.</h1>
     <p class="lead">Korte kurs fra helt nybegynner til trygg ekspert. Ett lysbilde om gangen, og en sjekkliste du kan gjøre i dag.</p>
     <div class="hero-ctas"><a class="cs-btn cs-btn--primary cs-btn--lg" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary cs-btn--lg" href="{{@site.url}}/kurs/">Se alle kurs</a></div>
+    <ul class="hero-trust"><li>0 kr</li><li>Ingen konto</li><li>Ingen reklame eller sporing</li></ul>
   </div>
-  <figure class="hero-quiz">
-    <figcaption class="hero-quiz__task">Oppgave · finn 3 tegn på svindel</figcaption>
-    <div class="hero-quiz__mail">
-      <img src="{{asset "img/kit/windows/email-message.svg"}}" alt="En falsk e-post som later som den er fra Posten og ber deg betale 29 kroner i toll innen 24 timer.">
-      <span class="hero-quiz__flag" style="left:50%;top:21%" aria-hidden="true">1</span>
-      <span class="hero-quiz__flag" style="left:72%;top:60%" aria-hidden="true">2</span>
-      <span class="hero-quiz__flag" style="left:38%;top:72%" aria-hidden="true">3</span>
-    </div>
-    <img class="hero-quiz__piggen" src="{{asset "img/piggen/piggen-detective.svg"}}" alt="">
-    <p class="hero-quiz__hint">Svaret får du i første leksjon.</p>
+  <figure class="hero-scene">
+    <figcaption class="hero-scene__task"><b aria-hidden="true">3</b>Oppgave · finn tre tegn på svindel</figcaption>
+    <img src="{{asset "img/scenes/hero-spot.svg"}}" width="720" height="540" alt="En falsk e-post som later som den er fra Posten og ber deg betale 29 kroner i toll innen 24 timer. Tre faresignaler er merket med tall: avsenderadressen, tidspresset og betalingsknappen. Piggen pinnsvinet gransker adressen med forstørrelsesglass.">
+    <p class="hero-scene__hint"><span>Fant du alle tre?</span><a href="{{@custom.start_url}}">Svaret får du i første leksjon →</a></p>
   </figure>
   <nav class="hero-levels" aria-label="Nivåer">
     {{#get "pages" filter="tag:hash-course+tag:hash-level-1" limit="100" fields="id"}}<a href="{{@site.url}}/kurs/"><span class="m">01</span><span><b>For alle</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small></span></a>{{else}}<a href="{{@site.url}}/kurs/"><span class="m">01</span><span><b>For alle</b><small>Kommer</small></span></a>{{/get}}
@@ -30,10 +25,10 @@
 
 <section class="section band" id="slik"><div class="wrap">
   <div class="section-head"><p class="cs-eyebrow">Slik fungerer det</p><h2>Lær litt, gjør litt, bli tryggere.</h2></div>
-  <ol class="steps">
-    <li><span class="n" aria-hidden="true">1</span><h3>Velg et kurs</h3><p>Start på nivå 1 hvis du er usikker. Hvert kurs tar under en halvtime.</p></li>
-    <li><span class="n" aria-hidden="true">2</span><h3>Bla gjennom lysbildene</h3><p>Korte forklaringer, ekte eksempler og små spørsmål, på mobil eller PC.</p></li>
-    <li><span class="n" aria-hidden="true">3</span><h3>Kryss av sjekklisten</h3><p>Hver leksjon slutter med konkrete ting du gjør med en gang.</p></li>
+  <ol class="steps steps--art">
+    <li><img class="steps__art" src="{{asset "img/scenes/step-choose.svg"}}" width="420" height="240" alt="" loading="lazy"><div class="steps__body"><span class="n" aria-hidden="true">1</span><h3>Velg et kurs</h3><p>Start på nivå 1 hvis du er usikker. Hver leksjon tar noen få minutter.</p></div></li>
+    <li><img class="steps__art" src="{{asset "img/scenes/step-slides.svg"}}" width="420" height="240" alt="" loading="lazy"><div class="steps__body"><span class="n" aria-hidden="true">2</span><h3>Bla gjennom lysbildene</h3><p>Korte forklaringer, ekte eksempler og små spørsmål, på mobil eller PC.</p></div></li>
+    <li><img class="steps__art" src="{{asset "img/scenes/step-check.svg"}}" width="420" height="240" alt="" loading="lazy"><div class="steps__body"><span class="n" aria-hidden="true">3</span><h3>Kryss av sjekklisten</h3><p>Hver leksjon slutter med konkrete ting du gjør med en gang.</p></div></li>
   </ol>
 </div></section>
 
@@ -56,13 +51,13 @@
 
 <div class="wrap">{{> subscribe}}</div>
 
-<section class="section" id="om"><div class="wrap free">
-  <img src="{{asset "img/piggen/piggen-cheer.svg"}}" alt="Piggen pinnsvinet jubler">
-  <div style="display:grid;gap:var(--space-4);max-width:620px">
+<section class="section" id="om"><div class="wrap"><div class="closing">
+  <img class="closing__art" src="{{asset "img/scenes/closing.svg"}}" width="800" height="400" loading="lazy" alt="Piggen har rullet seg sammen til en ball bak et lysende skjold, og falske e-poster, meldinger og skadevare preller av.">
+  <div class="closing__copy">
     <p class="cs-eyebrow">Gratis. For alle.</p>
-    <h2>Pinnsvinet ruller seg sammen når det trengs. Det kan du også lære.</h2>
+    <h2>Pinnsvinet ruller seg sammen når det trengs. Det kan du også <span class="cs-mark">lære</span>.</h2>
     <p>Cyberskolen er gratis, uten reklame og uten sporing. Vi tror alle fortjener å kunne bruke nettet uten å være redde, enten du er 14 eller 84.</p>
-    <div class="hero-ctas"><a class="cs-btn cs-btn--violet" href="{{@custom.start_url}}">Ta første leksjon nå</a></div>
+    <div class="hero-ctas"><a class="cs-btn cs-btn--primary cs-btn--lg" href="{{@custom.start_url}}">Ta første leksjon nå →</a></div>
   </div>
-</div></section>
+</div></div></section>
 </main>

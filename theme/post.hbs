@@ -1,8 +1,9 @@
 {{!< default}}
 {{!-- Plain post (news). Lessons use custom-lesson.hbs, which the sync sets. --}}
 {{#post}}
-<main class="site-main"><article class="wrap article {{post_class}}">
+<main class="site-main backdrop"><article class="wrap article {{post_class}}">
   <header class="article-head">
+    <a class="back-link" href="{{@site.url}}/#nytt">← Alt nytt</a>
     {{#primary_tag}}<p class="cs-eyebrow">{{name}}</p>{{/primary_tag}}
     <h1>{{title}}</h1>
     {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
