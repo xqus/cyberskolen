@@ -1,4 +1,4 @@
-name: Sync lessons to Ghost
+name: Sync lessons and routes to Ghost
 
 # On push to main: only the lesson and course files changed in that push are considered,
 # and each one is skipped again if its content hash already matches what is in Ghost.
@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'content/**'
+      - 'ghost/routes.yaml'
       - 'scripts/**'
   workflow_dispatch:
     inputs:
@@ -50,7 +51,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$SCOPE" = "all" ]; then
-            echo "args=--all" >> "$GITHUB_OUTPUT"; exit 0
+            echo "args=--all" >> "$GITHUB_OUTPUT"; echo "routes=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           # Compare with the commit before this push (or the previous commit when run by hand).
           if [ "$EVENT" = "push" ] && git cat-file -e "${BEFORE:-0}^{commit}" 2>/dev/null; then
@@ -63,12 +64,26 @@ jobs:
           if ! git diff --quiet "$BASE" HEAD -- scripts/; then
             # The sync code changed: check everything. Unchanged items are still skipped by hash.
             echo "Sync scripts changed, checking all content."
-            echo "args=--all" >> "$GITHUB_OUTPUT"; exit 0
+            echo "args=--all" >> "$GITHUB_OUTPUT"; echo "routes=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if git diff --quiet "$BASE" HEAD -- ghost/routes.yaml; then
+            echo "routes=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "routes=true" >> "$GITHUB_OUTPUT"
           fi
           git diff --name-only "$BASE" HEAD -- content/ > changed.txt
           echo "Changed files:"; cat changed.txt
           echo "args=--files-from changed.txt" >> "$GITHUB_OUTPUT"
-      - name: Sync
+      - name: Sync routes
+        if: steps.scope.outputs.routes == 'true'
+        env:
+          GHOST_ADMIN_API_URL: ${{ secrets.GHOST_ADMIN_API_URL }}
+          GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN:-false}" = "true" ]; then node scripts/sync-routes.mjs --dry-run; else node scripts/sync-routes.mjs; fi
+      - name: Sync lessons and course pages
         env:
           GHOST_ADMIN_API_URL: ${{ secrets.GHOST_ADMIN_API_URL }}
           GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}

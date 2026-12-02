@@ -19,3 +19,5 @@ jobs:
         run: npm run check:theme
       - name: Lessons and course pages render
         run: npm run check:content
+      - name: routes.yaml is valid YAML
+        run: npm run check:routes

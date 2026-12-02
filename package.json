@@ -8,12 +8,14 @@
     "node": ">=20"
   },
   "scripts": {
-    "check": "npm run check:theme && npm run check:content",
+    "check": "npm run check:theme && npm run check:content && npm run check:routes",
     "check:theme": "gscan --fatal --verbose theme",
     "check:content": "node scripts/sync.mjs --all --dry-run --offline",
     "preview": "node scripts/preview.mjs",
     "sync": "node scripts/sync.mjs",
-    "zip": "node scripts/zip-theme.mjs"
+    "zip": "node scripts/zip-theme.mjs",
+    "check:routes": "node -e \"require('yaml').parse(require('fs').readFileSync('ghost/routes.yaml','utf8'))\" && echo routes.yaml ok",
+    "sync:routes": "node scripts/sync-routes.mjs"
   },
   "dependencies": {
     "marked": "^15.0.0",
