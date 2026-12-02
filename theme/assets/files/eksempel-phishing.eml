@@ -1,0 +1,29 @@
+Delivered-To: ola@epost.example
+Received: by 2001:db8::7 with SMTP id k12csp88213; Tue, 1 Dec 2026 07:42:19 +0100
+Received: from mx2.epost.example (mx2.epost.example [198.51.100.20])
+        by mail.epost.example with ESMTPS id 9f3c1a; Tue, 1 Dec 2026 07:42:18 +0100
+Received: from smtp.sikkervarsel.example (unknown [203.0.113.45])
+        by mx2.epost.example with ESMTP id 4d81b2; Tue, 1 Dec 2026 07:42:17 +0100
+Authentication-Results: mx2.epost.example;
+       spf=pass (domain of bounce@sikkervarsel.example designates 203.0.113.45 as permitted sender) smtp.mailfrom=bounce@sikkervarsel.example;
+       dkim=pass header.d=fjordbanken-sikkerhet.example;
+       dmarc=pass (p=NONE) header.from=fjordbanken-sikkerhet.example
+Return-Path: <bounce@sikkervarsel.example>
+From: "Fjordbanken" <varsel@fjordbanken-sikkerhet.example>
+Reply-To: <fjordbanken.kundeservice@gratispost.example>
+To: ola@epost.example
+Subject: =?UTF-8?Q?Viktig:_Kontoen_din_er_midlertidig_sperret?=
+Date: Tue, 1 Dec 2026 07:42:11 +0100
+Message-ID: <20261201064211.77ab1@smtp.sikkervarsel.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Kjære kunde,</p>
+<p>Vi har oppdaget uvanlig aktivitet på kontoen din, og den er midlertidig sperret.
+Bekreft identiteten din innen 24 timer for å unngå at kontoen stenges permanent.</p>
+<p><a href="https://fjordbanken-sikkerhet.example/bekreft?id=8812">Logg inn med BankID</a></p>
+<p>Med vennlig hilsen<br>Fjordbanken Kundeservice</p>
+<p style="font-size:11px">Denne e-posten er et øvingseksempel fra Cyberskolen. Alle navn, adresser og domener er oppdiktet.</p>
+</body></html>
