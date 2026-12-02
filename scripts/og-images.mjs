@@ -78,7 +78,7 @@ p{font:400 27px/1.3 B;color:${C.muted};margin-top:18px}
 .badge{display:inline-block;margin-top:auto;padding-top:18px;font:600 20px/1 M;color:${C.muted};letter-spacing:.04em}
 .badge b{color:${color};font-weight:600}
 </style></head><body><div class="c">
-<div class="art"><img src="${art.src}" alt=""></div>
+<div class="art">${art.stack ? art.stack.map((src, i) => `<img src="${src}" alt="" style="position:absolute;width:${art.w * 0.62}px;height:${art.w * 0.31}px;left:${30 + i * 0.17 * art.w}px;top:${20 + i * 0.27 * art.h}px;border-radius:18px;border:2px solid ${C.line};box-shadow:0 18px 40px #000a">`).join('') : `<img src="${art.src}" alt="">`}</div>
 <div class="txt">
   <img class="logo" src="${file('logo/logo-on-dark.svg')}" alt="">
   <span class="eyebrow">${dotHtml}${esc(eyebrow)}</span>
@@ -97,7 +97,7 @@ function cards() {
 
   if (!only.length) {
     add('site', { eyebrow: 'Gratis nettkurs', color: C.brand, title: 'Lær å kjenne igjen svindel og sikre deg på nett', sub: 'Fra første passord til hvordan angrep faktisk skjer.', art: { src: file('scenes/hero-spot.svg'), w: 600, h: 450, textW: 620 } });
-    add('kurs', { eyebrow: 'Alle kurs', color: C.violet, title: 'Fra første passord til hackerteknikker', sub: 'Tre nivåer som bygger på hverandre. Gratis.', art: { src: file('posts/velkommen-til-cyberskolen/tre-nivaer.svg'), w: 560, h: 560, textW: 620 } });
+    add('kurs', { eyebrow: 'Alle kurs', color: C.violet, title: 'Fra første passord til hackerteknikker', sub: 'Tre nivåer som bygger på hverandre. Gratis.', art: { stack: ['grunnleggende', 'viderekommen', 'hackerteknikker'].map((c) => file(`courses/${c}.svg`)), w: 700, h: 560, textW: 560 } });
     add('workshops', { eyebrow: 'Workshops', color: C.pink, title: 'Gjør det i praksis, på din egen enhet', sub: 'Praktiske workshops du tar alene, i ditt tempo.', art: cover('workshop') });
     for (const p of loadPages()) {
       add(`page-${p.slug}`, { eyebrow: 'Om oss', color: C.brand, title: p.data.title, sub: 'Gratis kurs i digital trygghet. Uten reklame og uten sporing.', art: { src: file('posts/velkommen-til-cyberskolen/piggen-vinker.svg'), w: 720, h: 360, textW: 540 } });
