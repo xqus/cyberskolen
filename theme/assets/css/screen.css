@@ -813,3 +813,7 @@ a.course-card.is-active:hover .course-card__cta { background: var(--brand); box-
 @media (max-width: 760px) { .hero-levels { flex-direction: column; align-items: stretch; } .hero-levels a { flex-basis: auto; } .hero-levels__line { width: 2px; height: 12px; flex-basis: 12px; margin-left: 35px; } }
 @media (max-width: 520px) { .hero-quiz { min-height: 320px; } .hero-quiz__mail { width: 92%; } .hero-quiz__piggen { width: 30%; } }
 @media (prefers-reduced-motion: reduce) { .hero-levels a { transition: none; } }
+
+/* Logo: the spiky C (mark.svg) is the C of "Cyberskolen" */
+.logo { gap: 1px; }
+.logo img.logo__mark { width: 1.45em; height: 1.45em; padding: 0; border: 0; border-radius: 0; background: none; margin-right: -.16em; transform: translateY(-.04em); }

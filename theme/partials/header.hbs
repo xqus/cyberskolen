@@ -1,5 +1,5 @@
 <header class="site-head"><div class="wrap">
-  <a class="logo" href="{{@site.url}}/" aria-label="{{@site.title}}, til forsiden"><img src="{{asset "img/piggen/piggen-head-hello.svg"}}" alt="" width="40" height="40">{{@site.title}}</a>
+  <a class="logo" href="{{@site.url}}/">{{#match @site.title "Cyberskolen"}}<img class="logo__mark" src="{{asset "img/logo/mark.svg"}}" alt="" width="40" height="40"><span aria-hidden="true">yberskolen</span><span class="sr-only">Cyberskolen</span>{{else}}<img class="logo__mark" src="{{asset "img/logo/mark.svg"}}" alt="" width="40" height="40">{{@site.title}}{{/match}}</a>
   <nav class="nav" aria-label="Hovedmeny">
     {{#if @site.navigation}}{{navigation}}{{else}}<a href="{{@site.url}}/kurs/">Kurs</a><a href="{{@site.url}}/om/">Om</a>{{/if}}
     {{#if @site.members_enabled}}<span class="nav-sep" aria-hidden="true"></span>{{#if @member}}<a class="nav-member" href="{{@site.url}}/konto/">Konto</a>{{else}}<a class="nav-member" href="{{@site.url}}/logg-inn/">Logg inn</a>{{/if}}{{/if}}
