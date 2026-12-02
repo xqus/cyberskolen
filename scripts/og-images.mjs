@@ -4,7 +4,9 @@
 //   node scripts/og-images.mjs            write every card (content/_og/ and theme/assets/img/og/)
 //   node scripts/og-images.mjs grunnleggende phishing-jakt   only these courses (and their lessons)
 //
-// Cards are drawn as HTML and screenshotted with Playwright, using the course covers, scenes and
+// Lessons and workshop steps share their own main picture (the first lesson illustration), courses
+// and workshops their cover, pages and posts their picture, all without text. Only the front page
+// and /kurs/ get a card with a title. Cards are drawn as HTML and screenshotted with Playwright, using the course covers, scenes and
 // logo already in the theme. Fonts are in scripts/og/fonts: Fraunces 600 stands in for Erode
 // (as in the logo), Source Serif 4 for Recia, JetBrains Mono for labels.
 //
@@ -88,6 +90,28 @@ p{font:400 27px/1.3 B;color:${C.muted};margin-top:18px}
 </div></div></body></html>`;
 }
 
+// The picture itself as the sharing image, no text (Audun, 2026-12-02): a wide picture fills the
+// card; a square lesson picture sits in the middle on the same dot grid, faded in at the sides.
+function picture({ src, color, square }) {
+  return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0}html,body{width:1200px;height:630px;overflow:hidden;background:${C.paper}}
+.c{position:relative;width:1200px;height:630px;background:
+  radial-gradient(circle at 50% 55%, ${color}22 0, transparent 48%),
+  radial-gradient(${C.line} 1.6px, transparent 1.7px) 0 0/28px 28px, ${C.paper}}
+img{display:block;position:absolute}
+.wide{left:-30px;top:0;width:1260px;height:630px}
+.sq{left:285px;top:0;width:630px;height:630px;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%)}
+</style></head><body><div class="c"><img class="${square ? 'sq' : 'wide'}" src="${src}" alt=""></div></body></html>`;
+}
+
+// The lesson's main picture: the first lesson illustration in it (not a Piggen pose).
+function lessonPicture(lesson) {
+  const m = /\/assets\/img\/(lessons\/[^"')\s]+\.svg)/.exec(lesson.body || '');
+  return m && existsSync(join(IMG, m[1])) ? file(m[1]) : null;
+}
+
 const cover = (slug) => ({ src: file(`courses/${existsSync(join(IMG, 'courses', slug + '.svg')) ? slug : 'workshop'}.svg`), w: 720, h: 360, textW: 540 });
 
 function cards() {
@@ -98,9 +122,9 @@ function cards() {
   if (!only.length) {
     add('site', { eyebrow: 'Gratis nettkurs', color: C.brand, title: 'Lær å kjenne igjen svindel og sikre deg på nett', sub: 'Fra første passord til hvordan angrep faktisk skjer.', art: { src: file('scenes/hero-spot.svg'), w: 600, h: 450, textW: 620 } });
     add('kurs', { eyebrow: 'Alle kurs', color: C.violet, title: 'Fra første passord til hackerteknikker', sub: 'Tre nivåer som bygger på hverandre. Gratis.', art: { stack: ['grunnleggende', 'viderekommen', 'hackerteknikker'].map((c) => file(`courses/${c}.svg`)), w: 700, h: 560, textW: 560 } });
-    add('workshops', { eyebrow: 'Workshops', color: C.pink, title: 'Gjør det i praksis, på din egen enhet', sub: 'Praktiske workshops du tar alene, i ditt tempo.', art: cover('workshop') });
+    add('workshops', { picture: { src: cover('workshop').src, color: C.pink } });
     for (const p of loadPages()) {
-      add(`page-${p.slug}`, { eyebrow: 'Om oss', color: C.brand, title: p.data.title, sub: 'Gratis kurs i digital trygghet. Uten reklame og uten sporing.', art: { src: file('posts/velkommen-til-cyberskolen/piggen-vinker.svg'), w: 720, h: 360, textW: 540 } });
+      add(`page-${p.slug}`, { picture: { src: file('posts/velkommen-til-cyberskolen/piggen-vinker.svg'), color: C.brand } });
     }
     for (const p of loadPosts()) {
       // The post's own picture (`image: /assets/img/….svg`), else the news scene.
@@ -108,7 +132,8 @@ function cards() {
       const vb = img.startsWith('/assets/img/') && /viewBox="0 0 (\d+) (\d+)"/.exec(readFileSync(join(IMG, img.slice(12)), 'utf8'));
       const wide = vb && Number(vb[1]) >= Number(vb[2]) * 1.5;
       const art = vb ? { src: file(img.slice(12)), w: wide ? 720 : 520, h: wide ? 360 : 520, textW: 540 } : { src: file('scenes/news.svg'), w: 640, h: 360, textW: 540 };
-      add(`post-${p.slug}`, { eyebrow: (p.data.tags || ['Nytt'])[0], color: C.brand, title: p.data.title, art });
+      if (vb) add(`post-${p.slug}`, { picture: { src: art.src, color: C.brand, square: !wide } });
+      else add(`post-${p.slug}`, { eyebrow: (p.data.tags || ['Nytt'])[0], color: C.brand, title: p.data.title, art });
     }
   }
 
@@ -121,10 +146,13 @@ function cards() {
     const min = c.lessons.reduce((s, l) => s + (Number(l.data.minutes) || 0), 0);
     const meta = [`${n} ${ws ? 'steg' : n === 1 ? 'leksjon' : 'leksjoner'}`, min ? hours(min) : '', 'gratis'].filter(Boolean).join(' · ');
     const eyebrow = ws ? `Workshop · ${WS_DIFF[d] || ''}`.replace(/ · $/, '') : `${L.label} · Kurs`;
-    add(`course-${c.slug}`, { eyebrow, color: L.c, dots: ws ? d : L.dots, title: c.data.title, sub: meta, art: cover(c.slug) });
+    add(`course-${c.slug}`, { picture: { src: cover(c.slug).src, color: L.c } });
     const lessons = [...c.lessons].sort((a, b) => a.order - b.order);
     lessons.forEach((l, i) => {
       if (!SYNC_STATUSES.includes(l.status)) return;
+      const pic = lessonPicture(l);
+      // No picture of its own: the course or workshop cover.
+      return add(`lesson-${c.slug}-${l.slug}`, { picture: pic ? { src: pic, color: L.c, square: true } : { src: cover(c.slug).src, color: L.c } });
       add(`lesson-${c.slug}-${l.slug}`, {
         eyebrow: `${ws ? 'Steg' : 'Leksjon'} ${i + 1} av ${n}`, color: L.c, dots: ws ? d : L.dots,
         title: l.data.title, sub: `${ws ? 'Workshop' : 'Kurs'}: ${c.data.title}`, art: cover(c.slug),
@@ -146,11 +174,11 @@ async function main() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   for (const { name, opts } of list) {
-    writeFileSync(tmp, card(opts));
+    writeFileSync(tmp, opts.picture ? picture(opts.picture) : card(opts));
     await page.goto(pathToFileURL(tmp).href);
     await page.evaluate(() => document.fonts.ready);
     // Shrink the title until it fits in three lines and leaves room for the rest.
-    await page.evaluate(() => {
+    if (!opts.picture) await page.evaluate(() => {
       const t = document.getElementById('t');
       const box = t.parentElement;
       for (let fs = 68; fs >= 40; fs -= 2) {
