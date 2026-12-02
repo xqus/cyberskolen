@@ -5,7 +5,7 @@ This repo holds both the **Ghost theme** and the **course content**. GitHub Acti
 
 | What changed on `main` | What happens |
 |---|---|
-| `theme/**` | The theme is checked with gscan, zipped, uploaded and activated in Ghost. |
+| `theme/**` | The theme is checked with gscan, zipped, uploaded and made the active theme in Ghost. |
 | `content/**` | Only the changed lesson and course files are sent to Ghost, as **drafts**. Unchanged ones are skipped. Nothing is ever published automatically. |
 | `ghost/routes.yaml` | The routes file is uploaded to Ghost, but only if it differs from the one Ghost has. |
 | anything else | Nothing. |

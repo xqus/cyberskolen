@@ -1,11 +1,14 @@
 name: Deploy theme
 
-# Runs only when files in theme/ change on main (or by hand from the Actions tab).
+# Runs only when files in theme/ (or this deploy code) change on main (or by hand from the Actions tab).
 on:
   push:
     branches: [main]
     paths:
       - 'theme/**'
+      - 'scripts/deploy-theme.mjs'
+      - 'scripts/zip-theme.mjs'
+      - '.github/workflows/deploy-theme.yml'
   workflow_dispatch:
 
 concurrency:
@@ -27,8 +30,7 @@ jobs:
       - name: Zip theme
         run: npm run zip
       - name: Upload and activate theme in Ghost
-        uses: TryGhost/action-deploy-theme@v1
-        with:
-          api-url: ${{ secrets.GHOST_ADMIN_API_URL }}
-          api-key: ${{ secrets.GHOST_ADMIN_API_KEY }}
-          file: dist/cyberskolen.zip
+        env:
+          GHOST_ADMIN_API_URL: ${{ secrets.GHOST_ADMIN_API_URL }}
+          GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+        run: node scripts/deploy-theme.mjs

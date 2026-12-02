@@ -15,7 +15,8 @@
     "sync": "node scripts/sync.mjs",
     "zip": "node scripts/zip-theme.mjs",
     "check:routes": "node -e \"require('yaml').parse(require('fs').readFileSync('ghost/routes.yaml','utf8'))\" && echo routes.yaml ok",
-    "sync:routes": "node scripts/sync-routes.mjs"
+    "sync:routes": "node scripts/sync-routes.mjs",
+    "deploy:theme": "npm run zip && node scripts/deploy-theme.mjs"
   },
   "dependencies": {
     "marked": "^15.0.0",
