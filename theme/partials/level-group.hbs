@@ -1,12 +1,9 @@
-{{!-- One step of the course ladder. Params: level (tag slug suffix), marker, title, tagline. --}}
+{{!-- One level on /kurs/: a label column and the list. Params: level, title, tagline. --}}
 {{#get "pages" filter="tag:hash-course+tag:hash-level-{{level}}" limit="100" include="tags" order="published_at asc"}}
-<div class="rung rung--{{../level}}" id="niva-{{../level}}">
-  <div class="rung__rail" aria-hidden="true"><span class="rung__marker">{{../marker}}</span><span class="rung__line"></span></div>
-  <div class="rung__body">
-    <div class="rung__head"><h3>{{../title}}</h3><span class="muted">{{../tagline}}</span></div>
-    <div class="course-grid" data-sort>
-      {{#foreach pages}}{{> course-card}}{{/foreach}}
-    </div>
+<section class="group lvl-{{../level}}" id="niva-{{../level}}" aria-labelledby="niva-{{../level}}-title">
+  <div class="group__label"><span class="lvtag" data-n="{{../level}}"><span class="lvtag__dots" aria-hidden="true"><i></i><i></i><i></i></span>Nivå {{../level}}</span><h2 id="niva-{{../level}}-title">{{../title}}</h2><p>{{../tagline}}</p></div>
+  <div class="rows" data-sort>
+    {{#foreach pages}}{{> course-card}}{{/foreach}}
   </div>
-</div>
+</section>
 {{/get}}

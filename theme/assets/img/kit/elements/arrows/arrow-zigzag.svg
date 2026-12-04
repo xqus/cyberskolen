@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="200" height="100" role="img" aria-label="Pil, sikksakk">
-<defs><filter id="el-arrow-zigzag-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
-<path d="M16 80 L56 30 L96 80 L136 30 L176 60 M156 46 L178 62 L158 74" fill="none" stroke="#FF7AC6" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" opacity=".5" filter="url(#el-arrow-zigzag-b)"/><path d="M16 80 L56 30 L96 80 L136 30 L176 60 M156 46 L178 62 L158 74" fill="none" stroke="#FF7AC6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 80 L56 30 L96 80 L136 30 L176 60 M156 46 L178 62 L158 74" fill="none" stroke="#FF7AC6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

@@ -8,6 +8,13 @@ window.CSU = (function () {
       .sort(function (a, b) { return a.o - b.o || a.i - b.i; })
       .map(function (w) { return w.x; });
   }
+  // Piggen's spike marks "you are here"; a check marks what is done.
+  var SPIKE = '<svg class="spike" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 2 L10.5 12.5 H1.5 Z"/></svg>';
+  var CHECK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  function setStatus(el, complete) {
+    el.hidden = false; el.innerHTML = complete ? '' : SPIKE;
+    el.appendChild(document.createTextNode(complete ? 'Fullført' : 'I gang'));
+  }
   function done() { try { return JSON.parse(localStorage.getItem('cs-done') || '{}') || {}; } catch (e) { return {}; } }
 
   // Sort any [data-sort] list by its children's data-tags
@@ -64,7 +71,7 @@ window.CSU = (function () {
       box.className = 'lrow__box';
       if (it.href) { box.href = it.href + (inProgress ? '?fortsett=1' : ''); if (isCur) box.setAttribute('aria-current', 'step'); }
       var num = document.createElement('span'); num.className = 'lrow__num'; num.setAttribute('aria-hidden', 'true');
-      num.textContent = isDone ? '✓' : String(n + 1).padStart(2, '0');
+      if (isDone) num.innerHTML = CHECK; else if (isCur) num.innerHTML = SPIKE; else num.textContent = String(n + 1);
       var main = document.createElement('span'); main.className = 'lrow__main';
       var t = document.createElement('span'); t.className = 'lrow__title'; t.textContent = it.title; main.appendChild(t);
       if (it.goal) { var g = document.createElement('span'); g.className = 'lrow__goal'; g.textContent = it.goal; main.appendChild(g); }
@@ -77,7 +84,12 @@ window.CSU = (function () {
       }
       var st = document.createElement('span'); st.className = 'lrow__state';
       var mins = it.minutes ? it.minutes + ' min' : '';
-      st.textContent = isDone ? 'Fullført' : isCur ? (inProgress ? 'Fortsett →' : (finished ? 'Neste' : 'Start her') + (mins ? ' · ' + mins : '')) : !it.href ? 'Kommer' + (mins ? ' · ' + mins : '') : mins;
+      st.textContent = isDone ? 'Ferdig' : !it.href ? 'Kommer' + (mins ? ' · ' + mins : '') : mins;
+      if (isCur) {
+        var go = document.createElement('span'); go.className = 'cs-btn cs-btn--primary cs-btn--md';
+        go.textContent = inProgress || finished ? 'Fortsett' : 'Start';
+        st.appendChild(go);
+      }
       var sr = document.createElement('span'); sr.className = 'sr-only';
       sr.textContent = (course.classList.contains('lvl-workshop') ? 'Steg ' : 'Leksjon ') + (n + 1) + (isDone ? ', fullført' : !it.href ? ', kommer senere' : '') + ': ';
       box.appendChild(sr); box.appendChild(num); box.appendChild(main); box.appendChild(st);
@@ -94,23 +106,23 @@ window.CSU = (function () {
     if (facts && count) {
       facts.hidden = false;
       var ws = course.classList.contains('lvl-workshop');
-      facts.querySelector('[data-fact-lessons]').innerHTML = '<b>' + count + '</b> ' + (ws ? 'steg' : count === 1 ? 'leksjon' : 'leksjoner') + (ready.length ? '' : ' planlagt');
+      facts.querySelector('[data-fact-lessons]').textContent = count + ' ' + (ws ? 'steg' : count === 1 ? 'leksjon' : 'leksjoner') + (ready.length ? '' : ' planlagt');
       var ft = facts.querySelector('[data-fact-time]');
-      if (minutes) ft.innerHTML = '<b>' + hrs(minutes) + '</b> til sammen'; else ft.remove();
+      if (minutes) ft.textContent = 'ca. ' + hrs(minutes) + ' til sammen'; else ft.remove();
     }
     var total = items.length || ready.length;
     var resume = course.querySelector('[data-resume]');
     if (resume && finished) {
       resume.hidden = false;
       var pct = Math.round(finished / total * 100);
-      resume.querySelector('[data-resume-text]').textContent = finished + ' av ' + total;
+      resume.querySelector('[data-resume-text]').textContent = finished + ' av ' + total + (course.classList.contains('lvl-workshop') ? ' steg ferdig' : ' leksjoner ferdig');
       var rb = resume.querySelector('.cs-progress');
       rb.setAttribute('aria-valuenow', pct); rb.querySelector('.cs-progress__bar').style.width = pct + '%';
     }
     var status = course.querySelector('[data-course-status]');
     var allDone = ready.length && finished === ready.length;
     var courseDone = allDone && ready.length === total;
-    if (status && finished) { status.hidden = false; status.textContent = courseDone ? 'Fullført' : 'I gang'; status.classList.toggle('is-done', !!courseDone); }
+    if (status && finished) setStatus(status, !!courseDone);
     course.classList.toggle('is-complete', !!courseDone);
     var cta = course.querySelector('[data-start]');
     if (cta) {
@@ -118,8 +130,9 @@ window.CSU = (function () {
       else if (current) {
         var at = p[current.slug], mid = at && at.i > 1 && at.i < at.n;
         cta.href = current.href + (mid ? '?fortsett=1' : '');
-        cta.textContent = (finished || mid ? 'Fortsett: ' + current.title : course.classList.contains('lvl-workshop') ? 'Start workshopen' : 'Start første leksjon') + ' →';
-      } else { cta.href = ready[0].href; cta.textContent = course.classList.contains('lvl-workshop') ? 'Ta workshopen på nytt →' : 'Ta kurset på nytt →'; }
+        var wsc = course.classList.contains('lvl-workshop'), nr = items.indexOf(current) + 1;
+        cta.textContent = finished || mid ? 'Fortsett ' + (wsc ? 'steg ' : 'leksjon ') + nr : wsc ? 'Start workshopen' : 'Start første leksjon';
+      } else { cta.href = ready[0].href; cta.textContent = course.classList.contains('lvl-workshop') ? 'Ta workshopen på nytt' : 'Ta kurset på nytt'; }
     }
 
     // "Neste kurs": the course after this one by level and order
@@ -142,7 +155,7 @@ window.CSU = (function () {
   })();
 
   // Course cards: lesson count and time from the sync's tags, progress from this browser.
-  // The first course in progress gets the one glowing "Fortsett" button on the page.
+  // The first course in progress gets the one primary "Fortsett" button on the page.
   function tagNum(tags, name) { var m = new RegExp('hash-' + name + '-(\\d+)').exec(tags || ''); return m ? parseInt(m[1], 10) : 0; }
   function hours(min) {
     if (min < 60) return 'ca. ' + min + ' min';
@@ -154,7 +167,7 @@ window.CSU = (function () {
     var tags = card.dataset.tags || '', coming = /\bhash-coming\b/.test(tags);
     var lessons = tagNum(tags, 'lessons'), minutes = tagNum(tags, 'minutes');
     var workshop = card.classList.contains('lvl-workshop');
-    if (!workshop && card.closest('.ladder')) totalLessons += lessons;
+    if (!workshop && card.closest('[data-count-lessons]')) totalLessons += lessons;
     var meta = card.querySelector('[data-card-meta]');
     if (meta && lessons) {
       var noun = workshop ? ' steg' : (lessons === 1 ? ' leksjon' : ' leksjoner');
@@ -170,14 +183,12 @@ window.CSU = (function () {
     prog.querySelector('.cs-progress__bar').style.width = Math.round(f / total * 100) + '%';
     var noun = workshop ? ' steg' : (total === 1 ? ' leksjon' : ' leksjoner');
     prog.querySelector('.course-card__done').textContent = complete
-      ? (total === 1 ? 'Fullført' : 'Alle ' + total + noun + ' fullført')
-      : f + ' av ' + total + noun + ' fullført';
+      ? (total === 1 ? 'Fullført' : 'Alle ' + total + noun + ' ferdig')
+      : f + ' av ' + total + noun;
     card.classList.toggle('is-complete', complete);
-    var check = card.querySelector('.course-card__check');
-    if (check) check.hidden = !complete;
     var status = card.querySelector('[data-card-status]'), cta = card.querySelector('[data-card-cta]');
-    if (status) { status.hidden = false; status.textContent = complete ? 'Fullført' : 'I gang'; status.classList.toggle('is-done', complete); }
-    if (cta) cta.textContent = complete ? (workshop ? 'Ta workshopen på nytt →' : 'Ta kurset på nytt →') : 'Fortsett →';
+    if (status) setStatus(status, complete);
+    if (cta) cta.textContent = complete ? (workshop ? 'Ta workshopen på nytt' : 'Ta kurset på nytt') : 'Fortsett';
     if (!complete && !active) { active = card; card.classList.add('is-active'); }
   });
   var tl = document.querySelector('[data-total-lessons]');

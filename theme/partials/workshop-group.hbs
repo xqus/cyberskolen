@@ -1,12 +1,9 @@
-{{!-- One step on /workshops/: the workshops with #difficulty-N. Params: difficulty, marker, title, tagline. --}}
+{{!-- One step on /workshops/: the workshops with #difficulty-N: a label column and the list. Params: difficulty, title, tagline. --}}
 {{#get "pages" filter="tag:hash-course+tag:hash-level-workshop+tag:hash-difficulty-{{difficulty}}" limit="100" include="tags" order="published_at asc"}}
-<div class="rung rung--{{../difficulty}} rung--ws" id="niva-{{../difficulty}}">
-  <div class="rung__rail" aria-hidden="true"><span class="rung__marker">{{../marker}}</span><span class="rung__line"></span></div>
-  <div class="rung__body">
-    <div class="rung__head"><h3>{{../title}}</h3><span class="muted">{{../tagline}}</span></div>
-    <div class="course-grid" data-sort>
-      {{#foreach pages}}{{> course-card}}{{/foreach}}
-    </div>
+<section class="group dif-{{../difficulty}}" id="niva-{{../difficulty}}" aria-labelledby="niva-{{../difficulty}}-title">
+  <div class="group__label"><span class="lvtag" data-n="{{../difficulty}}"><span class="lvtag__dots" aria-hidden="true"><i></i><i></i><i></i></span>Nivå {{../difficulty}}</span><h2 id="niva-{{../difficulty}}-title">{{../title}}</h2><p>{{../tagline}}</p></div>
+  <div class="rows rows--ws" data-sort>
+    {{#foreach pages}}{{> course-card}}{{/foreach}}
   </div>
-</div>
+</section>
 {{/get}}

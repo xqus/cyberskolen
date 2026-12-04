@@ -1,11 +1,9 @@
-{{!-- Newsletter / member sign-up box. Shown only when members are on in Ghost and the theme setting allows it. --}}
+{{!-- Newsletter / member sign-up band. Shown only when members are on in Ghost and the theme setting allows it. --}}
 {{#if @site.members_enabled}}{{#if @custom.newsletter_cta}}{{#unless @member}}
 <section class="subscribe" aria-labelledby="subscribe-title">
-  <img class="subscribe__art" src="{{asset "img/scenes/signup.svg"}}" alt="" width="640" height="480" loading="lazy">
   <div class="subscribe__copy">
-    <p class="cs-eyebrow">Nyhetsbrev</p>
     <h2 id="subscribe-title">Få beskjed om nye kurs</h2>
-    <p class="muted">Én e-post når det kommer noe nytt. Ingen reklame, og du kan melde deg av når som helst.</p>
+    <p>Én e-post når det kommer noe nytt. Ingen reklame, og du kan melde deg av når som helst.</p>
   </div>
   {{> member-form kind="signup" button="Meld meg på"}}
 </section>

@@ -1,17 +1,17 @@
 {{!< default}}
 {{!-- Plain post (news). Lessons use custom-lesson.hbs, which the sync sets. --}}
 {{#post}}
-<main class="site-main backdrop"><article class="wrap article {{post_class}}">
-  <header class="article-head">
-    <a class="back-link" href="{{@site.url}}/#nytt">← Alt nytt</a>
-    {{#primary_tag}}<p class="cs-eyebrow">{{name}}</p>{{/primary_tag}}
-    <h1>{{title}}</h1>
-    {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
-    <p class="article-meta"><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D. MMMM YYYY"}}</time> · {{reading_time minute="1 min" minutes="% min"}}</p>
-  </header>
-  {{#if feature_image}}<figure class="article-image"><img src="{{img_url feature_image size="l"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"></figure>{{/if}}
-  <div class="gh-content">{{content}}</div>
-  <footer class="article-foot"><a class="back-link" href="{{@site.url}}/#nytt">← Alt nytt</a></footer>
+<main class="site-main"><div class="wrap">
+  <article class="article {{post_class}}">
+    <div class="article__meta"><a href="{{@site.url}}/#nytt"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>Alt nytt</a><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D. MMMM YYYY"}}</time><span>{{reading_time minute="1 min lesing" minutes="% min lesing"}}</span></div>
+    <div class="article__main">
+      <h1>{{title}}</h1>
+      {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
+      {{#if feature_image}}<figure class="article-image"><img src="{{img_url feature_image size="l"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"></figure>{{/if}}
+      <div class="gh-content">{{content}}</div>
+    </div>
+  </article>
   {{> subscribe}}
-</article></main>
+  <div class="page-end"></div>
+</div></main>
 {{/post}}

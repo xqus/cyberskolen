@@ -11,8 +11,7 @@
 //   node scripts/og-images.mjs --preview DIR   also draw every item's sharing picture into DIR
 //
 // The front page and /kurs/ cards have a title (there is no single picture for them), set in
-// Fraunces 600 (stand-in for Erode, as in the logo), Source Serif 4 and JetBrains Mono from
-// scripts/og/fonts. Needs Playwright (npm ci installs it).
+// Fraunces 600 (stand-in for Erode, as in the logo) from scripts/og/fonts and Figtree from the theme. Needs Playwright (npm ci installs it).
 import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -27,7 +26,7 @@ const pi = process.argv.indexOf('--preview');
 const previewDir = pi > -1 ? resolve(process.argv[pi + 1]) : null;
 
 const C = {
-  paper: '#0E1014', raised: '#161920', ink: '#ECEEF3', muted: '#9BA3B4', line: '#232832',
+  paper: '#0C0E13', raised: '#12151C', ink: '#EEF0F5', muted: '#A6ACBA', line: 'rgba(238,240,245,.16)',
   brand: '#3DDC97', violet: '#A894FF', pink: '#FF7AC6', amber: '#FFC857', accent: '#FF7A59',
 };
 const LEVEL = {
@@ -52,14 +51,11 @@ function card({ eyebrow, color, dots, title, sub, art, badge }) {
   const dotHtml = dots ? `<span class="dots">${[1, 2, 3].map((i) => `<i class="${i <= dots ? 'on' : ''}"></i>`).join('')}</span>` : '';
   return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><style>
 @font-face{font-family:D;src:url(${pathToFileURL(join(FONTS, 'fraunces-600.ttf')).href});font-weight:600}
-@font-face{font-family:B;src:url(${pathToFileURL(join(FONTS, 'source-serif-4-400.ttf')).href});font-weight:400}
+@font-face{font-family:B;src:url(${pathToFileURL(join(ROOT, 'theme/assets/fonts/figtree-latin-wght-normal.woff2')).href});font-weight:300 900}
 @font-face{font-family:M;src:url(${pathToFileURL(join(FONTS, 'jetbrains-mono-600.ttf')).href});font-weight:600}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden;background:${C.paper}}
-.c{position:relative;width:1200px;height:630px;background:
-  radial-gradient(circle at 78% 50%, ${color}26 0, transparent 52%),
-  radial-gradient(${C.line} 1.6px, transparent 1.7px) 0 0/28px 28px, ${C.paper};color:${C.ink}}
-.c::after{content:"";position:absolute;inset:0;border-top:8px solid ${color}}
+.c{position:relative;width:1200px;height:630px;background:${C.paper};color:${C.ink}}
 .art{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:${art.w}px;height:${art.h}px;
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%),linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect;
@@ -67,15 +63,14 @@ html,body{width:1200px;height:630px;overflow:hidden;background:${C.paper}}
 .art img{width:100%;height:100%;display:block}
 .txt{position:absolute;left:72px;top:64px;bottom:58px;width:${art.textW || 600}px;display:flex;flex-direction:column}
 .logo{height:46px;align-self:flex-start}
-.eyebrow{margin-top:auto;display:inline-flex;align-items:center;gap:12px;align-self:flex-start;font:600 22px/1 M;letter-spacing:.06em;text-transform:uppercase;color:${color};
-  border:2px solid ${color}88;background:${color}1a;border-radius:999px;padding:10px 20px}
+.eyebrow{margin-top:auto;display:inline-flex;align-items:center;gap:12px;align-self:flex-start;font:500 26px/1 B;color:${color}}
 .dots{display:inline-flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid ${color}}.dots i.on{background:${color}}
-h1{font:600 var(--fs,68px)/1.06 D;letter-spacing:-.01em;margin-top:22px;text-wrap:balance}
+h1{font:600 var(--fs,68px)/1.06 D;letter-spacing:-.02em;margin-top:18px;text-wrap:balance}
 p{font:400 27px/1.3 B;color:${C.muted};margin-top:18px}
-.badge{display:inline-block;margin-top:auto;padding-top:18px;font:600 20px/1 M;color:${C.muted};letter-spacing:.04em}
+.badge{display:inline-block;margin-top:auto;padding-top:18px;font:500 22px/1 B;color:${C.muted}}
 .badge b{color:${color};font-weight:600}
 </style></head><body><div class="c">
-<div class="art">${art.stack ? art.stack.map((src, i) => `<img src="${src}" alt="" style="position:absolute;width:${art.w * 0.62}px;height:${art.w * 0.31}px;left:${30 + i * 0.17 * art.w}px;top:${20 + i * 0.27 * art.h}px;border-radius:18px;border:2px solid ${C.line};box-shadow:0 18px 40px #000a">`).join('') : `<img src="${art.src}" alt="">`}</div>
+<div class="art">${art.stack ? art.stack.map((src, i) => `<img src="${src}" alt="" style="position:absolute;width:${art.w * 0.62}px;height:${art.w * 0.31}px;left:${30 + i * 0.17 * art.w}px;top:${20 + i * 0.27 * art.h}px;border-radius:18px;border:2px solid ${C.line};background:#08090D">`).join('') : `<img src="${art.src}" alt="">`}</div>
 <div class="txt">
   <img class="logo" src="${file('logo/logo-on-dark.svg')}" alt="">
   <span class="eyebrow">${dotHtml}${esc(eyebrow)}</span>
@@ -91,8 +86,8 @@ async function main() {
   try {
     // Title cards: the front page and /kurs/.
     const titled = [
-      ['site', { eyebrow: 'Gratis nettkurs', color: C.brand, title: 'Lær å kjenne igjen svindel og sikre deg på nett', sub: 'Fra første passord til hvordan angrep faktisk skjer.', art: { src: file('scenes/hero-spot.svg'), w: 600, h: 450, textW: 620 } }],
-      ['kurs', { eyebrow: 'Alle kurs', color: C.violet, title: 'Fra første passord til hackerteknikker', sub: 'Tre nivåer som bygger på hverandre. Gratis.', art: { stack: ['grunnleggende', 'viderekommen', 'hackerteknikker'].map((c) => file(`courses/${c}.svg`)), w: 700, h: 560, textW: 560 } }],
+      ['site', { eyebrow: 'Gratis nettkurs', color: C.muted, title: 'Lær å kjenne igjen svindel og sikre deg på nett', sub: 'Fra første passord til hvordan angrep faktisk skjer.', art: { src: file('scenes/hero-spot.svg'), w: 600, h: 450, textW: 520 } }],
+      ['kurs', { eyebrow: 'Alle kurs', color: C.muted, title: 'Fra første passord til hackerteknikker', sub: 'Tre nivåer som bygger på hverandre. Gratis.', art: { stack: ['grunnleggende', 'viderekommen', 'hackerteknikker'].map((c) => file(`courses/${c}.svg`)), w: 700, h: 560, textW: 560 } }],
     ];
     for (const [name, opts] of titled) {
       const tmp = join(THEME_OUT, '.card.html');

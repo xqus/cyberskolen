@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="200" height="80" role="img" aria-label="Pil, rett">
-<defs><filter id="el-arrow-straight-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
-<path d="M16 40 H176 M156 22 L178 40 L156 58" fill="none" stroke="#3DDC97" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" opacity=".5" filter="url(#el-arrow-straight-b)"/><path d="M16 40 H176 M156 22 L178 40 L156 58" fill="none" stroke="#3DDC97" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 40 H176 M156 22 L178 40 L156 58" fill="none" stroke="#3DDC97" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

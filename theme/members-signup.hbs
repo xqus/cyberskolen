@@ -1,11 +1,9 @@
 {{!< default}}
 {{!-- /meld-deg-pa/ (see ghost/routes.yaml). Free membership = newsletter about new courses. --}}
-<main class="site-main backdrop"><div class="wrap auth">
-  <div class="auth-split">
-  <div class="auth-split__art"><img src="{{asset "img/scenes/signup.svg"}}" width="640" height="480" alt="Piggen vinker ved siden av en konvolutt med et brev om nye kurs."></div>
-  <div class="auth-card">
+<main class="site-main"><div class="wrap auth">
+  <div class="auth__copy">
     <p class="cs-eyebrow">Nyhetsbrev</p>
-    <h1>Få beskjed om <span class="cs-mark">nye</span> kurs</h1>
+    <h1>Få beskjed om nye kurs</h1>
     <p class="muted">Gratis. Én e-post når det kommer nye leksjoner eller workshops. Du trenger ikke konto for å ta kursene, men workshopene er for medlemmer.</p>
     {{#if @member}}
       <div class="cs-callout cs-callout--tip"><span class="cs-callout__icon" aria-hidden="true">✓</span><div><p class="cs-callout__title">Du er allerede påmeldt</p><p>Endre innstillinger på <a href="{{@site.url}}/konto/">kontosiden</a>.</p></div></div>
@@ -14,5 +12,5 @@
       <p class="auth-alt">Allerede påmeldt? <a href="{{@site.url}}/logg-inn/">Logg inn</a></p>
     {{/if}}
   </div>
-  </div>
+  <img class="auth__art" src="{{asset "img/scenes/signup.svg"}}" width="640" height="480" alt="Piggen vinker ved siden av en konvolutt med et brev om nye kurs.">
 </div></main>

@@ -3,7 +3,7 @@
 One cover per course and per workshop, shown on the course cards (`partials/course-art.hbs`). The file name is the course page slug.
 
 - 800 × 400. The cards crop with `object-fit: cover` between about 1.5:1 and 2.4:1, so subjects stay inside x 90–710, y 35–365.
-- Glow in the level colour: mint for level 1, violet for level 2, amber for level 3, pink for workshops.
+- Transparent ground, so the picture sits on the page colour. No glow, dot grid, vignette or sparkles. The level colour belongs to the page (level tag and border), not the picture.
 - Text is outlined from JetBrains Mono, because an SVG shown as `<img>` cannot load web fonts.
 
 The files are generated. Edit the generator in the project files (`illustration-kit/build/courses.py`) and run

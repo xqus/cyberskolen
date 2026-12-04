@@ -52,7 +52,7 @@ window.CS = (function () {
       box.addEventListener('change', function () { saved[n] = box.checked; store.set(k, saved); status(); });
     });
     var row = document.createElement('div'); row.className = 'done-row';
-    row.innerHTML = '<span class="cs-speech" style="align-items:center"><img class="cs-speech__piggen" style="width:72px" alt=""><span class="chk-status" style="font-size:16px"></span></span><a class="cs-btn cs-btn--violet" data-finish>Fullfør leksjonen</a>';
+    row.innerHTML = '<span class="cs-speech" style="align-items:center"><img class="cs-speech__piggen" style="width:72px" alt=""><span class="chk-status" style="font-size:16px"></span></span><a class="cs-btn cs-btn--primary" data-finish>Fullfør leksjonen</a>';
     row.querySelector('img').src = opts.cheer || '';
     row.querySelector('[data-finish]').href = opts.doneHref || '/';
     txt.appendChild(row);

@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Merke: felle (rosa)">
-<defs><filter id="el-badge-trap-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
-<circle cx="32" cy="32" r="24" fill="#FF7AC6" opacity=".35" filter="url(#el-badge-trap-b)"/><circle cx="32" cy="32" r="24" fill="#FF7AC6"/><path d="M32 16 V34 C32 46 46 46 46 34 L42 38" fill="none" stroke="#0E1014" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="32" cy="32" r="24" fill="#FF7AC6"/><path d="M32 16 V34 C32 46 46 46 46 34 L42 38" fill="none" stroke="#0E1014" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

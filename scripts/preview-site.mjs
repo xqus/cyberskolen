@@ -116,7 +116,7 @@ hb.registerHelper('pagination', function () { return this.pagination && this.pag
 for (const f of readdirSync(join(THEME, 'partials'))) hb.registerPartial(basename(f, '.hbs'), hb.compile(read(`partials/${f}`)));
 
 // ---------- render ----------
-const HEAD_FIX = '<style>:root{--font-display:"Erode","Fraunces",Georgia,serif;--font-body:"Recia","Source Serif 4",Georgia,serif}</style>';
+const HEAD_FIX = '<style>:root{--font-display:"Erode","Fraunces",Georgia,serif}</style>';
 function render(template, context, { member = null, storage = null, theme = '' } = {}) {
   const src = read(`${template}.hbs`);
   const data = { site, custom, member, page: { show_title_and_feature_image: true } };
@@ -130,6 +130,7 @@ function render(template, context, { member = null, storage = null, theme = '' }
 }
 const course = (slug) => ({ post: pages.find((p) => p.slug === slug) });
 const g = posts.filter((p) => p.primary_tag.slug === 'grunnleggende');
+const ws = posts.filter((p) => p.primary_tag.slug === 'passordbehandler-pa-en-kveld');
 const progress = g.length > 2 ? { 'cs-done': { [g[0].slug]: 1, [g[1].slug]: 1 }, 'cs-pos': { [g[2].slug]: { i: 4, n: 11 } } } : null;
 // Every lesson of the first course done, one lesson of cyberhygiene done: a completed card next to one in progress.
 const h = posts.filter((p) => p.primary_tag.slug === 'cyberhygiene');
@@ -152,7 +153,10 @@ const out = {
   'course-light': render('custom-course', course('grunnleggende'), { storage: progress, theme: 'light' }),
   'course-coming': render('custom-course', course('viderekommen')),
   'course-level3': render('custom-course', course('hackerteknikker')),
-  'lesson': g[0] ? render('custom-lesson', { post: g[0] }) : '',
+  'lesson': g[0] ? render('custom-lesson', { post: { ...g[0], access: true } }) : '',
+  'lesson-phishing': g[4] ? render('custom-lesson', { post: { ...g[4], access: true } }) : '',
+  'lesson-gate': g[0] ? render('custom-lesson', { post: g[0] }) : '',
+  'workshop-step': ws[1] ? render('custom-lesson', { post: { ...ws[1], access: true } }) : '',
   'about': about[0] ? render('custom-about', { post: about[0] }) : '',
   'signup': render('members-signup', {}),
   'signin': render('members-signin', {}),

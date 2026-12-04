@@ -10,14 +10,14 @@
     </div>
     <figure class="about-maker" aria-label="Hvem som lager Cyberskolen">
       <div class="about-maker__avatar">
-        {{#if @custom.about_avatar}}<img src="{{img_url @custom.about_avatar size="s"}}" alt="Tegning av {{@custom.about_name}}" width="160" height="160">
-        <img class="about-maker__piggen" src="{{asset "img/piggen/piggen-head-wink.svg"}}" alt="" width="64" height="64">
-        {{else}}<img src="{{asset "img/piggen/piggen-head-hello.svg"}}" alt="Piggen pinnsvinet" width="160" height="160">{{/if}}
+        {{#if @custom.about_avatar}}<img src="{{img_url @custom.about_avatar size="s"}}" alt="Tegning av {{@custom.about_name}}" width="112" height="112">
+        <img class="about-maker__piggen" src="{{asset "img/piggen/piggen-head-wink.svg"}}" alt="" width="48" height="48">
+        {{else}}<img src="{{asset "img/piggen/piggen-head-hello.svg"}}" alt="Piggen pinnsvinet" width="112" height="112">{{/if}}
       </div>
       <figcaption>
         <span class="about-maker__hi">Hei, jeg er</span>
         <span class="about-maker__name">{{#if @custom.about_link}}<a href="{{@custom.about_link}}">{{@custom.about_name}}</a>{{else}}{{@custom.about_name}}{{/if}}</span>
-        {{#if @custom.about_role}}<span class="about-maker__role mono">{{@custom.about_role}}</span>{{/if}}
+        {{#if @custom.about_role}}<span class="about-maker__role">{{@custom.about_role}}</span>{{/if}}
       </figcaption>
     </figure>
   </div></section>
@@ -25,16 +25,16 @@
   <div class="wrap about-body">
     <article class="gh-content about-content">{{content}}</article>
     <aside class="about-promises" aria-label="Løfter">
-      <div class="promise"><span class="promise__icon" aria-hidden="true">0,-</span><div><h3>Gratis, alltid</h3><p>Alle kurs er gratis. Ingen betalingsmur, ingen «premium».</p></div></div>
-      <div class="promise"><span class="promise__icon" aria-hidden="true">✓</span><div><h3>Ingen sporing</h3><p>Ingen reklame og ingen analyseverktøy. Fremdriften lagres bare hos deg.</p></div></div>
-      <div class="promise"><span class="promise__icon" aria-hidden="true">→</span><div><h3>Uten fagprat</h3><p>Vanlige ord, ekte eksempler og noe du kan gjøre i dag.</p></div></div>
+      <div class="promise"><h3>Gratis, alltid</h3><p>Alle kurs er gratis. Ingen betalingsmur, ingen «premium».</p></div>
+      <div class="promise"><h3>Ingen sporing</h3><p>Ingen reklame og ingen analyseverktøy. Fremdriften lagres bare hos deg.</p></div>
+      <div class="promise"><h3>Uten fagprat</h3><p>Vanlige ord, ekte eksempler og noe du kan gjøre i dag.</p></div>
     </aside>
   </div>
 
   <div class="wrap">{{> subscribe}}</div>
-  <section class="section"><div class="wrap"><div class="closing">
-    <img class="closing__art" src="{{asset "img/scenes/closing.svg"}}" width="800" height="400" loading="lazy" alt="Piggen har rullet seg sammen til en ball bak et lysende skjold.">
-    <div class="closing__copy"><p class="cs-eyebrow">Kom i gang</p><h2>Klar for første leksjon?</h2><p class="muted">Start på nivå 1. Du trenger ingen forkunnskaper og ingen konto.</p><div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div></div>
-  </div></div></section>
+  <div class="wrap"><section class="closing">
+    <div><h2>Klar for første leksjon?</h2><p>Start på nivå 1. Du trenger ingen forkunnskaper og ingen konto.</p><div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Start med første kurs</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div></div>
+    <img class="closing__art" src="{{asset "img/scenes/closing.svg"}}" width="800" height="400" loading="lazy" alt="Piggen har rullet seg sammen til en ball. En falsk e-post på en krok og en svindelmelding når ikke inn.">
+  </section></div>
 </main>
 {{/post}}

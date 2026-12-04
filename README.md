@@ -56,7 +56,7 @@ The theme setting **"Start url"** (Settings → Design → Theme) decides where 
 
 This is automatic for every lesson, workshop step, course page, page and news post, including new ones: the sync attaches the pictures and texts below in Ghost, and nothing has to be made by hand.
 
-The **sharing picture** (og:image / twitter:image) is the item's own picture, drawn by the sync as a 1200 × 630 JPEG without text (`scripts/lib/share.mjs`, Playwright, also in GitHub Actions). A wide picture fills it; a square lesson picture sits in the middle on the dark dot grid. Which picture (`sharePicture` in `scripts/lib/content.mjs`), first match wins:
+The **sharing picture** (og:image / twitter:image) is the item's own picture, drawn by the sync as a 1200 × 630 JPEG without text (`scripts/lib/share.mjs`, Playwright, also in GitHub Actions). A wide picture fills it; a square lesson picture sits in the middle on the plain dark ground. Which picture (`sharePicture` in `scripts/lib/content.mjs`), first match wins:
 
 | Item | Sharing picture |
 |---|---|
@@ -222,7 +222,7 @@ npm run sync:routes -- --dry-run         # compare routes.yaml with Ghost
 | `post.hbs`, `page.hbs`, `index.hbs`, `tag.hbs` | News, plain pages, lists |
 
 - Dark first, with light mode when the visitor's device asks for it.
-- Fonts: Erode Semibold and Recia Regular load from Fontshare; JetBrains Mono is bundled. Ghost's own font settings override them if set.
+- Fonts: Erode Medium loads from Fontshare; Figtree (body) and JetBrains Mono (fake messages and code only) are bundled. Ghost's own font settings override them if set.
 - Learner progress (finished lessons, ticked checklist items, the "Les mer" switch) is stored only in the browser's localStorage. No accounts, no tracking.
 
 Lesson order on course pages is read from the `#order-NN` tags by `assets/js/site.js`, because Ghost cannot sort by tag.

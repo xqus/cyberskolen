@@ -5,63 +5,71 @@
 {{/contentFor}}
 {{!-- Landing page. Courses are Ghost pages tagged #course and #level-N (set by the repo sync). --}}
 <main class="site-main home">
-<section class="hero"><div class="wrap">
-  <div class="hero-copy">
-    <p class="cs-eyebrow">Gratis kurs i digital trygghet</p>
-    <h1>Bli <span class="cs-mark">vanskelig</span> å lure på nett.</h1>
-    <p class="lead">Korte kurs fra helt nybegynner til trygg ekspert. Ett lysbilde om gangen, og en sjekkliste du kan gjøre i dag.</p>
-    <div class="hero-ctas"><a class="cs-btn cs-btn--primary cs-btn--lg" href="{{@custom.start_url}}">Start med første kurs →</a><a class="cs-btn cs-btn--secondary cs-btn--lg" href="{{@site.url}}/kurs/">Se alle kurs</a></div>
-    <ul class="hero-trust"><li>0 kr</li><li>Ingen konto</li><li>Ingen reklame eller sporing</li></ul>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="cs-eyebrow">Gratis kurs i digital trygghet</p>
+      <h1>Bli vanskelig å lure på nett</h1>
+      <p class="lead">Korte kurs fra helt nybegynner til trygg ekspert. Ett lysbilde om gangen, og en sjekkliste du kan gjøre i dag.</p>
+      <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Start med første kurs</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div>
+      <ul class="facts"><li>0 kr</li><li>Ingen konto</li><li>Ingen reklame eller sporing</li></ul>
+    </div>
+    {{!-- The task: a fake e-mail shown as a paper specimen, three warning signs flagged. --}}
+    <figure class="spot">
+      <figcaption class="spot__task"><span>Oppgave</span><b>Finn tre tegn på svindel</b></figcaption>
+      <div class="spec" role="img" aria-label="En falsk e-post som later som den er fra Posten og ber deg betale 29 kroner i toll innen 24 timer. Tre faresignaler er merket med tall: avsenderadressen, tidspresset og betalingsknappen.">
+        <div class="spec__bar" aria-hidden="true"><i><b></b><b></b><b></b></i><span>Innboks</span></div>
+        <div class="spec__from" aria-hidden="true"><span class="spec__av">P</span><div><b>Posten</b><code class="flagged">varsel@posten-frakt.example</code><span class="flag-n">1</span></div><time>I dag 09:12</time></div>
+        <div class="spec__body" aria-hidden="true">
+          <strong>Pakken din er stoppet</strong>
+          <p>Hei! Pakken din venter på tollbehandling.</p>
+          <p><span class="flagged">Betal innen 24 timer, ellers returneres den.</span><span class="flag-n">2</span></p>
+          <p><span class="spec__cta">Betal 29 kr</span><span class="flag-n">3</span></p>
+          <span class="spec__att"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>faktura.pdf.exe</span>
+        </div>
+      </div>
+      <p class="spot__foot"><span>Fant du alle tre?</span><a href="{{@custom.start_url}}">Svaret får du i første leksjon</a></p>
+      <img class="spot__pig" src="{{asset "img/piggen/piggen-detective.svg"}}" alt="Piggen pinnsvinet gransker e-posten med forstørrelsesglass" width="204" height="204">
+    </figure>
   </div>
-  <figure class="hero-scene">
-    <figcaption class="hero-scene__task"><b aria-hidden="true">3</b>Oppgave · finn tre tegn på svindel</figcaption>
-    <img src="{{asset "img/scenes/hero-spot.svg"}}" width="720" height="540" alt="En falsk e-post som later som den er fra Posten og ber deg betale 29 kroner i toll innen 24 timer. Tre faresignaler er merket med tall: avsenderadressen, tidspresset og betalingsknappen. Piggen pinnsvinet gransker adressen med forstørrelsesglass.">
-    <p class="hero-scene__hint"><span>Fant du alle tre?</span><a href="{{@custom.start_url}}">Svaret får du i første leksjon →</a></p>
-  </figure>
-  <nav class="hero-levels" aria-label="Nivåer">
-    {{#get "pages" filter="tag:hash-course+tag:hash-level-1" limit="100" fields="id"}}<a href="{{@site.url}}/kurs/"><span class="m">01</span><span><b>For alle</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small></span></a>{{else}}<a href="{{@site.url}}/kurs/"><span class="m">01</span><span><b>For alle</b><small>Kommer</small></span></a>{{/get}}
-    <span class="hero-levels__line" aria-hidden="true"></span>
-    {{#get "pages" filter="tag:hash-course+tag:hash-level-2" limit="100" fields="id"}}<a class="l2" href="{{@site.url}}/kurs/"><span class="m">02</span><span><b>Viderekommen</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small></span></a>{{else}}<a class="l2" href="{{@site.url}}/kurs/"><span class="m">02</span><span><b>Viderekommen</b><small>Kommer</small></span></a>{{/get}}
-    <span class="hero-levels__line" aria-hidden="true"></span>
-    {{#get "pages" filter="tag:hash-course+tag:hash-level-3" limit="100" fields="id"}}<a class="l3" href="{{@site.url}}/kurs/"><span class="m">03</span><span><b>Avansert</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small></span></a>{{else}}<a class="l3" href="{{@site.url}}/kurs/"><span class="m">03</span><span><b>Avansert</b><small>Kommer</small></span></a>{{/get}}
-  </nav>
-</div></section>
+  <div class="wrap"><nav class="levels" aria-label="Nivåer">
+    {{#get "pages" filter="tag:hash-course+tag:hash-level-1" limit="100" fields="id"}}<a class="lvl-1" href="{{@site.url}}/kurs/#niva-1"><span class="levels__n">Nivå 1</span><b>For alle</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small><span class="levels__here"><svg class="spike" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 2 L10.5 12.5 H1.5 Z"/></svg>Start her</span></a>{{else}}<a class="lvl-1" href="{{@site.url}}/kurs/#niva-1"><span class="levels__n">Nivå 1</span><b>For alle</b><small>Kommer</small><span class="levels__here"><svg class="spike" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 2 L10.5 12.5 H1.5 Z"/></svg>Start her</span></a>{{/get}}
+    {{#get "pages" filter="tag:hash-course+tag:hash-level-2" limit="100" fields="id"}}<a class="lvl-2" href="{{@site.url}}/kurs/#niva-2"><span class="levels__n">Nivå 2</span><b>Viderekommen</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small></a>{{else}}<a class="lvl-2" href="{{@site.url}}/kurs/#niva-2"><span class="levels__n">Nivå 2</span><b>Viderekommen</b><small>Kommer</small></a>{{/get}}
+    {{#get "pages" filter="tag:hash-course+tag:hash-level-3" limit="100" fields="id"}}<a class="lvl-3" href="{{@site.url}}/kurs/#niva-3"><span class="levels__n">Nivå 3</span><b>Avansert</b><small>{{plural pagination.total empty="Kommer" singular="% kurs" plural="% kurs"}}</small></a>{{else}}<a class="lvl-3" href="{{@site.url}}/kurs/#niva-3"><span class="levels__n">Nivå 3</span><b>Avansert</b><small>Kommer</small></a>{{/get}}
+  </nav></div>
+</section>
 
-<section class="section band" id="slik"><div class="wrap">
-  <div class="section-head"><p class="cs-eyebrow">Slik fungerer det</p><h2>Lær litt, gjør litt, bli tryggere.</h2></div>
-  <ol class="steps steps--art">
-    <li><img class="steps__art" src="{{asset "img/scenes/step-choose.svg"}}" width="420" height="240" alt="" loading="lazy"><div class="steps__body"><span class="n" aria-hidden="true">1</span><h3>Velg et kurs</h3><p>Start på nivå 1 hvis du er usikker. Hver leksjon tar noen få minutter.</p></div></li>
-    <li><img class="steps__art" src="{{asset "img/scenes/step-slides.svg"}}" width="420" height="240" alt="" loading="lazy"><div class="steps__body"><span class="n" aria-hidden="true">2</span><h3>Bla gjennom lysbildene</h3><p>Korte forklaringer, ekte eksempler og små spørsmål, på mobil eller PC.</p></div></li>
-    <li><img class="steps__art" src="{{asset "img/scenes/step-check.svg"}}" width="420" height="240" alt="" loading="lazy"><div class="steps__body"><span class="n" aria-hidden="true">3</span><h3>Kryss av sjekklisten</h3><p>Hver leksjon slutter med konkrete ting du gjør med en gang.</p></div></li>
+<section class="section" id="slik"><div class="wrap how">
+  <div><p class="cs-eyebrow">Slik fungerer det</p><h2>Lær litt, gjør litt, bli tryggere</h2></div>
+  <ol>
+    <li><span class="how__n" aria-hidden="true">1</span><b>Velg et kurs</b><span>Start på nivå 1 hvis du er usikker. Hver leksjon tar noen få minutter.</span></li>
+    <li><span class="how__n" aria-hidden="true">2</span><b>Bla gjennom lysbildene</b><span>Korte forklaringer, ekte eksempler og små spørsmål, på mobil eller PC.</span></li>
+    <li><span class="how__n" aria-hidden="true">3</span><b>Kryss av sjekklisten</b><span>Hver leksjon slutter med konkrete ting du gjør med en gang.</span></li>
   </ol>
 </div></section>
 
-<section class="section" id="kurs"><div class="wrap ladder">
-  <div class="ladder__head">
-    <div class="section-head"><p class="cs-eyebrow">Start her</p><h2>Kursene for <span class="cs-mark">alle</span></h2><p class="lead muted">Ingen forkunnskaper. Når du er ferdig, venter nivå 2 og 3.</p></div>
-    <a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs og nivåer →</a>
-  </div>
-  <div class="ladder__rungs">
-    {{> level-group level="1" marker="01" title="For alle" tagline="Ingen forkunnskaper. Start her."}}
-  </div>
+<section class="section" id="kurs"><div class="wrap">
+  <div class="section__head"><div><h2>Kursene for alle</h2><p>Ingen forkunnskaper. Når du er ferdig, venter nivå 2 og 3.</p></div><a class="more-link" href="{{@site.url}}/kurs/">Se alle kurs og nivåer</a></div>
+  {{#get "pages" filter="tag:hash-course+tag:hash-level-1" limit="100" include="tags" order="published_at asc"}}
+  <div class="cards" data-sort>{{#foreach pages}}{{> course-card}}{{/foreach}}</div>
+  {{/get}}
 </div></section>
 
 {{#if posts}}
 <section class="section" id="nytt"><div class="wrap">
-  <div class="section-head"><p class="cs-eyebrow">Nytt fra Cyberskolen</p><h2>Siste nytt</h2></div>
-  <ul class="post-list">{{#foreach posts limit="3"}}{{> post-item}}{{/foreach}}</ul>
+  <div class="section__head"><h2>Siste nytt</h2></div>
+  <ul class="news">{{#foreach posts limit="3"}}{{> post-item}}{{/foreach}}</ul>
 </div></section>
 {{/if}}
 
 <div class="wrap">{{> subscribe}}</div>
 
-<section class="section" id="om"><div class="wrap"><div class="closing">
-  <img class="closing__art" src="{{asset "img/scenes/closing.svg"}}" width="800" height="400" loading="lazy" alt="Piggen har rullet seg sammen til en ball bak et lysende skjold, og falske e-poster, meldinger og skadevare preller av.">
-  <div class="closing__copy">
-    <p class="cs-eyebrow">Gratis. For alle.</p>
-    <h2>Pinnsvinet ruller seg sammen når det trengs. Det kan du også <span class="cs-mark">lære</span>.</h2>
+<div class="wrap"><section class="closing" id="om">
+  <div>
+    <h2>Pinnsvinet ruller seg sammen når det trengs. Det kan du også lære</h2>
     <p>Cyberskolen er gratis, uten reklame og uten sporing. Vi tror alle fortjener å kunne bruke nettet uten å være redde, enten du er 14 eller 84.</p>
-    <div class="hero-ctas"><a class="cs-btn cs-btn--primary cs-btn--lg" href="{{@custom.start_url}}">Ta første leksjon nå →</a></div>
+    <a class="cs-btn cs-btn--primary" href="{{@custom.start_url}}">Ta første leksjon nå</a>
   </div>
-</div></div></section>
+  <img class="closing__art" src="{{asset "img/scenes/closing.svg"}}" width="800" height="400" loading="lazy" alt="Piggen har rullet seg sammen til en ball. En falsk e-post på en krok og en svindelmelding når ikke inn.">
+</section></div>
 </main>

@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{statusCode}} · {{@site.title}}</title>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@600&f[]=recia@400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@500&display=swap">
 <link rel="stylesheet" href="{{asset "css/screen.css"}}">
 </head>
 <body>
-<div class="cs-root"><main class="error-hero" style="min-height:100vh"><div class="wrap error-page">
+<div class="cs-root"><main class="wrap error-plain">
   <img src="{{asset "img/piggen/piggen-confused.svg"}}" alt="Piggen pinnsvinet ser forvirret ut">
   <p class="cs-eyebrow">Feil {{statusCode}}</p>
-  <h1>{{#match statusCode 404}}Denne siden finnes ikke.{{else}}Noe gikk galt.{{/match}}</h1>
+  <h1>{{#match statusCode 404}}Denne siden finnes ikke{{else}}Noe gikk galt{{/match}}</h1>
   <p class="muted">{{message}}</p>
   <a class="cs-btn cs-btn--primary" href="{{@site.url}}/">Til forsiden</a>
-</div></main></div>
+</main></div>
 </body>
 </html>

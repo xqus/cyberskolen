@@ -1,9 +1,7 @@
 {{!< default}}
 {{!-- /konto/ (see ghost/routes.yaml). --}}
-<main class="site-main backdrop"><div class="wrap auth">
-  <div class="auth-split">
-  <div class="auth-split__art"><img src="{{asset "img/scenes/account.svg"}}" width="640" height="480" alt="Piggen ved siden av et kontokort med brytere for nyhetsbrev."></div>
-  <div class="auth-card">
+<main class="site-main"><div class="wrap auth">
+  <div class="auth__copy">
     {{#if @member}}
       <p class="cs-eyebrow">Konto</p>
       <h1>Hei{{#if @member.name}}, {{@member.name}}{{/if}}!</h1>
@@ -20,5 +18,5 @@
       <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@site.url}}/logg-inn/">Logg inn</a></div>
     {{/if}}
   </div>
-  </div>
+  <img class="auth__art" src="{{asset "img/scenes/account.svg"}}" width="640" height="480" alt="Piggen ved siden av et kontokort med brytere for nyhetsbrev.">
 </div></main>

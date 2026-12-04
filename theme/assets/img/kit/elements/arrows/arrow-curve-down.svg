@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120" role="img" aria-label="Pil, bue ned">
-<defs><filter id="el-arrow-curve-down-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
-<path d="M20 20 C100 10 170 40 168 100 M152 86 L168 104 L182 84" fill="none" stroke="#FF7AC6" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" opacity=".5" filter="url(#el-arrow-curve-down-b)"/><path d="M20 20 C100 10 170 40 168 100 M152 86 L168 104 L182 84" fill="none" stroke="#FF7AC6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M20 20 C100 10 170 40 168 100 M152 86 L168 104 L182 84" fill="none" stroke="#FF7AC6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

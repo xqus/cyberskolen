@@ -1,19 +1,17 @@
-{{!-- A course page (Ghost page tagged #course) as a card. Context: the page.
-     Lesson count and time come from the internal tags #lessons-NN and #minutes-NNNN that the
-     sync sets; #coming marks a course with no lessons ready yet. site.js fills them in. --}}
-<a class="cs-card course-card{{#has tag="#level-1"}} lvl-1{{/has}}{{#has tag="#level-2"}} lvl-2{{/has}}{{#has tag="#level-3"}} lvl-3{{/has}}{{#has tag="#level-workshop"}} lvl-workshop{{/has}}{{#has tag="#coming"}} is-coming{{/has}}" href="{{url}}" data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}">
-  <span class="course-card__art scene" aria-hidden="true">
-    {{> course-art}}
-    <span class="course-card__check" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+{{!-- A course page (Ghost page tagged #course) as a card. Context: the page. It is a card inside
+     .cards and a row inside .rows (see screen.css). Lesson count and time come from the internal
+     tags #lessons-NN and #minutes-NNNN that the sync sets; #coming marks a course with no lessons
+     ready yet. site.js fills them in, with progress from this browser. --}}
+<a class="course-card{{#has tag="#level-1"}} lvl-1{{/has}}{{#has tag="#level-2"}} lvl-2{{/has}}{{#has tag="#level-3"}} lvl-3{{/has}}{{#has tag="#level-workshop"}} lvl-workshop{{#has tag="#difficulty-1"}} dif-1{{/has}}{{#has tag="#difficulty-2"}} dif-2{{/has}}{{#has tag="#difficulty-3"}} dif-3{{/has}}{{/has}}{{#has tag="#coming"}} is-coming{{/has}}" href="{{url}}" data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}">
+  <span class="course-card__art cover" aria-hidden="true">{{> course-art}}</span>
+  <span class="course-card__body">
+    <span class="course-card__tags">{{> level-tag}}<span class="course-card__status" data-card-status hidden></span>{{#has tag="#coming"}}<span class="tag-quiet">Kommer</span>{{/has}}</span>
+    <span class="course-card__title">{{title}}</span>
+    {{#if custom_excerpt}}<span class="course-card__text">{{custom_excerpt}}</span>{{/if}}
   </span>
-  <span class="cs-card__body">
-    <span class="course-card__tags">{{> level-tag}}<span class="cs-tag course-card__status" data-card-status hidden></span>{{#has tag="#coming"}}<span class="cs-tag">Kommer</span>{{/has}}</span>
-    <span class="cs-card__title">{{title}}</span>
-    {{#if custom_excerpt}}<span class="cs-card__text">{{custom_excerpt}}</span>{{/if}}
-    {{#primary_tag}}{{#get "posts" filter="tag:{{slug}}+tag:hash-lesson" limit="100" fields="slug"}}<span class="course-card__progress" data-card-lessons="{{#foreach posts}}{{slug}} {{/foreach}}" hidden><span class="cs-progress"><span class="cs-progress__bar"></span></span><span class="course-card__done"></span></span>{{/get}}{{/primary_tag}}
-    <span class="course-card__foot">
-      <span class="course-card__meta" data-card-meta></span>
-      {{#has tag="#coming"}}<span class="course-card__cta">Få beskjed →</span>{{else}}<span class="course-card__cta" data-card-cta>{{#has tag="#level-workshop"}}Start workshop{{else}}Start kurset{{/has}} →</span>{{/has}}
-    </span>
+  <span class="course-card__meta" data-card-meta></span>
+  <span class="course-card__side">
+    {{#primary_tag}}{{#get "posts" filter="tag:{{slug}}+tag:hash-lesson" limit="100" fields="slug"}}<span class="course-card__progress" data-card-lessons="{{#foreach posts}}{{slug}} {{/foreach}}" hidden><span class="course-card__done"></span><span class="cs-progress"><span class="cs-progress__bar"></span></span></span>{{/get}}{{/primary_tag}}
+    {{#has tag="#coming"}}<span class="cs-btn cs-btn--secondary cs-btn--md">Få beskjed</span>{{else}}<span class="cs-btn cs-btn--secondary cs-btn--md" data-card-cta>{{#has tag="#level-workshop"}}Start workshop{{else}}Start kurset{{/has}}</span>{{/has}}
   </span>
 </a>

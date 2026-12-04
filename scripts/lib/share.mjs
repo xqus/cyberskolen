@@ -5,17 +5,17 @@
 // Actions too). No text is added: the picture is the image (Audun, 2026-12-02).
 //
 // Layout: a wide picture (about 1.8:1 or wider) fills the whole card; a narrower one (a square
-// lesson picture, a 4:3 scene) is shown full height in the middle, on the same dark dot grid,
-// faded in at the sides, with a soft glow in the level colour behind it.
+// lesson picture, a 4:3 scene) is shown full height in the middle, on the plain dark ground of
+// the site (no dot grid or glow since the 2026-12 redesign; `color` is kept for the file name).
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 
-export const SHARE_VERSION = 1; // bump to redraw every sharing picture
+export const SHARE_VERSION = 2; // bump to redraw every sharing picture
 
-const C = { paper: '#0E1014', line: '#232832' };
+const C = { paper: '#0C0E13' };
 
 function loadPlaywright() {
   const req = createRequire(import.meta.url);
@@ -28,9 +28,7 @@ function loadPlaywright() {
 function page(src, color) {
   return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><style>
 *{margin:0;padding:0}html,body{width:1200px;height:630px;overflow:hidden;background:${C.paper}}
-.c{position:relative;width:1200px;height:630px;background:
-  radial-gradient(circle at 50% 55%, ${color}22 0, transparent 48%),
-  radial-gradient(${C.line} 1.6px, transparent 1.7px) 0 0/28px 28px, ${C.paper}}
+.c{position:relative;width:1200px;height:630px;background:${C.paper}}
 img{display:block;position:absolute;top:0;height:630px}
 img.wide{left:0;width:1200px;object-fit:cover}
 img.narrow{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);

@@ -10,7 +10,7 @@
 {{#post}}
 <div class="cs-root lesson-app" data-lesson="{{slug}}" data-course-url="{{#primary_tag}}{{@site.url}}/{{slug}}/{{/primary_tag}}" data-cheer="{{asset "img/piggen/piggen-cheer.svg"}}">
   <header class="lbar">
-    <a class="x" href="{{#primary_tag}}{{@site.url}}/{{slug}}/{{else}}{{@site.url}}/{{/primary_tag}}" aria-label="Lukk leksjonen">×</a>
+    <a class="x" href="{{#primary_tag}}{{@site.url}}/{{slug}}/{{else}}{{@site.url}}/{{/primary_tag}}" aria-label="Lukk leksjonen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
     <div class="titles"><span class="t1">{{#primary_tag}}{{name}}{{/primary_tag}} · <span data-lesson-pos>Leksjon</span></span><span class="t2">{{title}}</span></div>
     <button class="notes-toggle" id="notes-toggle" type="button" aria-pressed="false" title="Vis forklaringen på alle lysbilder"><span class="sw-ui" aria-hidden="true"></span><span class="lbl">Les mer</span></button>
     <span class="count" id="count" aria-live="polite">1 / 1</span>
@@ -23,7 +23,7 @@
     {{!-- Members-only step (visibility set in Ghost): one slide that asks the visitor to sign up or sign in. --}}
     <article class="gh-content" id="src">
       <p class="cs-eyebrow">For medlemmer</p>
-      <h2>Workshopene er for <span class="cs-mark">medlemmer</span></h2>
+      <h2>Workshopene er for medlemmer</h2>
       <p>Det er gratis å bli medlem. Du trenger bare en e-postadresse, og du får en lenke for å logge inn. Ingen passord, ingen reklame.</p>
       <figure class="piggen"><img src="{{asset "img/piggen/piggen-hello.svg"}}" alt="Piggen vinker"></figure>
       {{#if @site.members_enabled}}
@@ -37,9 +37,9 @@
     {{/if}}
   </main>
   <footer class="lnav">
-    <button class="cs-btn cs-btn--secondary" id="prev" type="button" aria-label="Forrige lysbilde">←<span class="lbl">Forrige</span></button>
-    <div style="display:grid;gap:8px;justify-items:center;min-width:0"><nav class="cs-dots" id="dots" aria-label="Lysbilder"></nav><span class="kbd-hint"><span class="cs-kbd">←</span><span class="cs-kbd">→</span> for å bla</span></div>
-    <button class="cs-btn cs-btn--primary" id="next" type="button" aria-label="Neste lysbilde"><span class="lbl">Neste</span>→</button>
+    <button class="cs-btn cs-btn--secondary" id="prev" type="button" aria-label="Forrige lysbilde"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span class="lbl">Forrige</span></button>
+    <div class="lnav__mid"><nav class="cs-dots" id="dots" aria-label="Lysbilder"></nav><span class="kbd-hint"><span class="cs-kbd">←</span><span class="cs-kbd">→</span> for å bla</span></div>
+    <button class="cs-btn cs-btn--primary" id="next" type="button" aria-label="Neste lysbilde"><span class="lbl">Neste</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
   </footer>
 </div>
 {{#primary_tag}}{{#get "posts" filter="tag:{{slug}}+tag:hash-lesson" limit="100" include="tags"}}

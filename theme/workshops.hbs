@@ -15,30 +15,28 @@
 {{/contentFor}}
 {{!-- /workshops/ (route in ghost/routes.yaml): every workshop, grouped by difficulty (#difficulty-N).
      A workshop is a course page with level "workshop": done alone, on your own devices. --}}
-<main class="site-main backdrop">
-<section class="section kurs-page workshops-page" id="workshops"><div class="wrap ladder">
-  <div class="ladder__head">
-    <div class="section-head"><p class="cs-eyebrow">Workshops</p><h1>Fra kunnskap til <span class="cs-mark">praksis</span></h1><p class="lead muted">Praktiske workshops du gjør alene, på dine egne enheter og i ditt eget tempo. Ingen instruktør, ingen gruppe. Du sitter igjen med noe som faktisk er gjort. Workshopene er gratis for medlemmer.</p></div>
-    <ul class="ladder__facts">{{#get "pages" filter="tag:hash-course+tag:hash-level-workshop" limit="100" fields="id"}}<li>{{plural pagination.total empty="Workshops kommer" singular="% workshop" plural="% workshops"}}</li>{{/get}}<li>Ingen instruktør</li><li>Gratis for medlemmer</li></ul>
-  </div>
+<main class="site-main kurs-page workshops-page" id="workshops"><div class="wrap">
+  <header class="page-head">
+    <p class="cs-eyebrow">Workshops</p>
+    <h1>Fra kunnskap til praksis</h1>
+    <p class="lead">Praktiske workshops du gjør alene, på dine egne enheter og i ditt eget tempo. Ingen instruktør, ingen gruppe. Du sitter igjen med noe som faktisk er gjort.</p>
+    <ul class="facts">{{#get "pages" filter="tag:hash-course+tag:hash-level-workshop" limit="100" fields="id"}}<li>{{plural pagination.total empty="Workshops kommer" singular="% workshop" plural="% workshops"}}</li>{{/get}}<li>Ingen instruktør</li><li>Gratis for medlemmer</li></ul>
+  </header>
   {{#if @site.members_enabled}}{{#unless @member}}
-  <div class="ws-gate">
-    <img src="{{asset "img/piggen/piggen-head-wink.svg"}}" alt="" width="56" height="56">
-    <div class="ws-gate__copy"><b>Workshopene er for medlemmer, og det er gratis.</b><span class="muted">Du trenger bare en e-postadresse. Du logger inn med en lenke på e-post, uten passord. Kursene er fortsatt åpne for alle.</span></div>
-    <div class="ws-gate__actions"><a class="cs-btn cs-btn--primary" href="{{@site.url}}/meld-deg-pa/">Bli medlem gratis</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/logg-inn/">Logg inn</a></div>
+  <div class="gate">
+    <div class="gate__copy"><b>Workshopene er for medlemmer, og det er gratis</b><span>Du trenger bare en e-postadresse. Du logger inn med en lenke på e-post, uten passord. Kursene er fortsatt åpne for alle.</span></div>
+    <div class="gate__actions"><a class="cs-btn cs-btn--primary cs-btn--md" href="{{@site.url}}/meld-deg-pa/">Bli medlem gratis</a><a class="cs-btn cs-btn--secondary cs-btn--md" href="{{@site.url}}/logg-inn/">Logg inn</a></div>
   </div>
   {{/unless}}{{/if}}
-  <ol class="ws-how" aria-label="Slik fungerer en workshop">
-    <li><span class="m">01</span><span><b>Bli medlem og velg en workshop</b><small>Gratis, med e-posten din. Hver workshop tar fra 45 minutter til et par timer.</small></span></li>
-    <li><span class="m">02</span><span><b>Gjør den steg for steg</b><small>På dine egne enheter. Ta pause når du vil, vi husker hvor du var.</small></span></li>
-    <li><span class="m">03</span><span><b>Sitt igjen med noe ferdig</b><small>En passordbehandler i bruk, en testet sikkerhetskopi, en plan.</small></span></li>
+  <ol class="cols3" aria-label="Slik fungerer en workshop">
+    <li><span class="cols3__n" aria-hidden="true">1</span><b>Bli medlem og velg en workshop</b><small>Gratis, med e-posten din. Hver workshop tar fra 45 minutter til et par timer.</small></li>
+    <li><span class="cols3__n" aria-hidden="true">2</span><b>Gjør den steg for steg</b><small>På dine egne enheter. Ta pause når du vil, vi husker hvor du var.</small></li>
+    <li><span class="cols3__n" aria-hidden="true">3</span><b>Sitt igjen med noe ferdig</b><small>En passordbehandler i bruk, en testet sikkerhetskopi, en plan.</small></li>
   </ol>
-  <div class="ladder__rungs">
-    {{> workshop-group difficulty="1" marker="01" title="For alle" tagline="Ingen forkunnskaper. Start her."}}
-    {{> workshop-group difficulty="2" marker="02" title="Viderekommen" tagline="Du kan det grunnleggende og vil gå et steg videre."}}
-    {{> workshop-group difficulty="3" marker="03" title="Avansert" tagline="Terminal, e-posthoder og ekte verktøy."}}
-  </div>
-  <p class="ws-back muted">Vil du lære det grunnleggende først? <a href="{{@site.url}}/kurs/">Se kursene →</a></p>
-</div></section>
-<div class="wrap">{{> subscribe}}</div>
-</main>
+  {{> workshop-group difficulty="1" title="For alle" tagline="Ingen forkunnskaper. Start her."}}
+  {{> workshop-group difficulty="2" title="Viderekommen" tagline="Du kan det grunnleggende og vil gå et steg videre."}}
+  {{> workshop-group difficulty="3" title="Avansert" tagline="Terminal, e-posthoder og ekte verktøy."}}
+  <p class="page-foot">Vil du lære det grunnleggende først? <a href="{{@site.url}}/kurs/">Se kursene</a></p>
+  {{> subscribe}}
+  <div class="page-end"></div>
+</div></main>

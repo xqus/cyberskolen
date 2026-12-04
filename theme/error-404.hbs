@@ -1,18 +1,20 @@
 {{!< default}}
 {{!-- 404 inside the normal layout, with a way back to the courses. --}}
-<main class="site-main backdrop"><section class="error-hero"><div class="wrap error-page">
-  <div class="stack" style="gap:var(--space-4)">
-    <p class="cs-eyebrow">Feil 404</p>
-    <h1>Denne siden <span class="cs-mark">finnes</span> ikke.</h1>
-    <p class="lead muted">Kanskje lenken er gammel, eller så er det en skrivefeil i adressen. Sjekk den bakfra, slik du lærte i kurset!</p>
-    <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@site.url}}/">Til forsiden</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div>
-  </div>
-  <img class="error-page__art" src="{{asset "img/scenes/not-found.svg"}}" width="640" height="480" alt="Piggen pinnsvinet ser forvirret på en brukket lenke under en adresselinje med skrivefeil.">
-</div></section>
-{{#get "pages" filter="tag:hash-course+tag:hash-level-1" limit="3" include="tags"}}
-<section class="section band"><div class="wrap">
-  <div class="section-head"><p class="cs-eyebrow">Kanskje du lette etter</p><h2>Et sted å begynne</h2></div>
-  <div class="grid" data-sort>{{#foreach pages}}{{> course-card}}{{/foreach}}</div>
-</div></section>
-{{/get}}
-</main>
+<main class="site-main"><div class="wrap">
+  <section class="error-page">
+    <div class="error-page__copy">
+      <p class="cs-eyebrow">Feil 404</p>
+      <h1>Denne siden finnes ikke</h1>
+      <p class="lead">Kanskje lenken er gammel, eller så er det en skrivefeil i adressen. Sjekk den bakfra, slik du lærte i kurset!</p>
+      <div class="hero-ctas"><a class="cs-btn cs-btn--primary" href="{{@site.url}}/">Til forsiden</a><a class="cs-btn cs-btn--secondary" href="{{@site.url}}/kurs/">Se alle kurs</a></div>
+    </div>
+    <img class="error-page__art" src="{{asset "img/scenes/not-found.svg"}}" width="640" height="480" alt="Piggen pinnsvinet ser forvirret på en brukket lenke under en adresselinje med skrivefeil.">
+  </section>
+  {{#get "pages" filter="tag:hash-course+tag:hash-level-1" limit="3" include="tags"}}
+  <section class="section">
+    <div class="section__head"><div><p class="cs-eyebrow">Kanskje du lette etter</p><h2>Et sted å begynne</h2></div></div>
+    <div class="cards" data-sort>{{#foreach pages}}{{> course-card}}{{/foreach}}</div>
+  </section>
+  {{/get}}
+  <div class="page-end"></div>
+</div></main>

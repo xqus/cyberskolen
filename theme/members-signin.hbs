@@ -1,9 +1,7 @@
 {{!< default}}
 {{!-- /logg-inn/ (see ghost/routes.yaml). Ghost sends a magic link; no passwords. --}}
-<main class="site-main backdrop"><div class="wrap auth">
-  <div class="auth-split">
-  <div class="auth-split__art"><img src="{{asset "img/scenes/signin.svg"}}" width="640" height="480" alt="Piggen holder en nøkkel ved siden av en e-post med en innloggingslenke som åpner en hengelås."></div>
-  <div class="auth-card">
+<main class="site-main"><div class="wrap auth">
+  <div class="auth__copy">
     <p class="cs-eyebrow">Logg inn</p>
     <h1>Velkommen tilbake</h1>
     <p class="muted">Skriv inn e-postadressen din, så sender vi en innloggingslenke. Ingen passord å huske.</p>
@@ -15,5 +13,5 @@
       <p class="auth-note">Sjekk søppelpost hvis e-posten ikke kommer. Lenken virker bare én gang.</p>
     {{/if}}
   </div>
-  </div>
+  <img class="auth__art" src="{{asset "img/scenes/signin.svg"}}" width="640" height="480" alt="Piggen holder en nøkkel ved siden av en e-post med en innloggingslenke som åpner en hengelås.">
 </div></main>

@@ -13,26 +13,25 @@
 <meta name="twitter:description" content="Gratis nettkurs i digital trygghet på tre nivåer: grunnleggende, viderekommen og avansert. Korte leksjoner på mobil eller PC, ingen forkunnskaper.">
 <meta name="twitter:image" content="{{@site.url}}{{asset "img/og/kurs.jpg"}}">
 {{/contentFor}}
-{{!-- /kurs/ (route in ghost/routes.yaml): every course, as a ladder of levels. --}}
-<main class="site-main backdrop">
-<section class="section kurs-page" id="kurs"><div class="wrap ladder">
-  <div class="ladder__head">
-    <div class="section-head"><p class="cs-eyebrow">Kursene</p><h1>Fra første passord til <span class="cs-mark">hackerteknikker</span></h1><p class="lead muted">Tre nivåer som bygger på hverandre. Start på nivå 1, eller hopp inn der du kjenner deg igjen.</p></div>
-    <ul class="ladder__facts">{{#get "pages" filter="tag:hash-course+tag:-hash-level-workshop" limit="100" fields="id"}}<li>{{plural pagination.total empty="Kurs kommer" singular="% kurs" plural="% kurs"}}</li>{{/get}}<li data-total-lessons hidden></li><li>Gratis · uten konto</li></ul>
-  </div>
-  <nav class="hero-levels" aria-label="Hopp til nivå">
-    <a href="#niva-1"><span class="m">01</span><span><b>For alle</b><small>Ingen forkunnskaper</small></span></a>
-    <span class="hero-levels__line" aria-hidden="true"></span>
-    <a class="l2" href="#niva-2"><span class="m">02</span><span><b>Viderekommen</b><small>Slik jobber svindlerne</small></span></a>
-    <span class="hero-levels__line" aria-hidden="true"></span>
-    <a class="l3" href="#niva-3"><span class="m">03</span><span><b>Avansert</b><small>Teknikken bak</small></span></a>
+{{!-- /kurs/ (route in ghost/routes.yaml): every course, grouped by level. --}}
+<main class="site-main kurs-page" id="kurs"><div class="wrap">
+  <header class="page-head">
+    <p class="cs-eyebrow">Kursene</p>
+    <h1>Fra første passord til hackerteknikker</h1>
+    <p class="lead">Tre nivåer som bygger på hverandre. Start på nivå 1, eller hopp inn der du kjenner deg igjen.</p>
+    <ul class="facts">{{#get "pages" filter="tag:hash-course+tag:-hash-level-workshop" limit="100" fields="id"}}<li>{{plural pagination.total empty="Kurs kommer" singular="% kurs" plural="% kurs"}}</li>{{/get}}<li data-total-lessons hidden></li><li>Gratis, uten konto</li></ul>
+  </header>
+  <nav class="levels" aria-label="Hopp til nivå">
+    <a class="lvl-1" href="#niva-1"><span class="levels__n">Nivå 1</span><b>For alle</b><small>Ingen forkunnskaper</small><span class="levels__here"><svg class="spike" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 2 L10.5 12.5 H1.5 Z"/></svg>Start her</span></a>
+    <a class="lvl-2" href="#niva-2"><span class="levels__n">Nivå 2</span><b>Viderekommen</b><small>Slik jobber svindlerne</small></a>
+    <a class="lvl-3" href="#niva-3"><span class="levels__n">Nivå 3</span><b>Avansert</b><small>Teknikken bak</small></a>
   </nav>
-  <div class="ladder__rungs">
-    {{> level-group level="1" marker="01" title="For alle" tagline="Ingen forkunnskaper. Start her."}}
-    {{> level-group level="2" marker="02" title="Viderekommen" tagline="Du kan det grunnleggende og vil skjønne hvordan svindlerne jobber."}}
-    {{> level-group level="3" marker="03" title="Avansert" tagline="For deg som vil forstå teknikken bak."}}
+  <div data-count-lessons>
+    {{> level-group level="1" title="For alle" tagline="Ingen forkunnskaper. Start her."}}
+    {{> level-group level="2" title="Viderekommen" tagline="Du kan det grunnleggende og vil skjønne hvordan svindlerne jobber."}}
+    {{> level-group level="3" title="Avansert" tagline="For deg som vil forstå teknikken bak."}}
   </div>
-</div></section>
-{{#if @custom.show_workshops}}{{> practice-cta}}{{/if}}
-<div class="wrap">{{> subscribe}}</div>
-</main>
+  {{#if @custom.show_workshops}}{{> practice-cta}}{{/if}}
+  {{> subscribe}}
+  <div class="page-end"></div>
+</div></main>

@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Webkamera">
-<defs><filter id="el-webcam-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
-<path d="M80 112 V132 M52 140 H108" stroke="#3A4150" stroke-width="8" stroke-linecap="round"/><circle cx="80" cy="70" r="48" fill="#1B1F27" stroke="#3A4150" stroke-width="2.5"/><circle cx="80" cy="70" r="24" fill="#242935" stroke="#3A4150" stroke-width="2.5"/><circle cx="80" cy="70" r="12" fill="#0E1014"/><circle cx="85" cy="65" r="4" fill="#FFFFFF" opacity=".7"/><circle cx="114" cy="44" r="9.0" fill="#FF7AC6" opacity=".45" filter="url(#el-webcam-b)"/><circle cx="114" cy="44" r="5" fill="#FF7AC6"/>
+<path d="M80 112 V132 M52 140 H108" stroke="#3A4150" stroke-width="8" stroke-linecap="round"/><circle cx="80" cy="70" r="48" fill="#1B1F27" stroke="#3A4150" stroke-width="2.5"/><circle cx="80" cy="70" r="24" fill="#242935" stroke="#3A4150" stroke-width="2.5"/><circle cx="80" cy="70" r="12" fill="#0C0E13"/><circle cx="85" cy="65" r="4" fill="#FFFFFF" opacity=".7"/><circle cx="114" cy="44" r="5" fill="#FF7AC6"/>
 </svg>

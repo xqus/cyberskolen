@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Lenke">
-<defs><filter id="el-link-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
-<g transform="rotate(-45 80 80)"><rect x="18" y="60" width="70" height="40" rx="20" fill="none" stroke="#3A4150" stroke-width="10"/><rect x="72" y="60" width="70" height="40" rx="20" fill="none" stroke="#A894FF" stroke-width="16" opacity=".5" filter="url(#el-link-b)"/><rect x="72" y="60" width="70" height="40" rx="20" fill="none" stroke="#A894FF" stroke-width="10"/></g>
+<g transform="rotate(-45 80 80)"><rect x="18" y="60" width="70" height="40" rx="20" fill="none" stroke="#3A4150" stroke-width="10"/><rect x="72" y="60" width="70" height="40" rx="20" fill="none" stroke="#A894FF" stroke-width="10"/></g>
 </svg>

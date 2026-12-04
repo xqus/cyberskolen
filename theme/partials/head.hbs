@@ -5,8 +5,10 @@
      placed before ghost_head so it is the first og:/twitter: tag crawlers read. --}}
 <title>{{#is "kurs"}}Alle kurs: fra første passord til hackerteknikker | {{@site.title}}{{else is "workshops"}}Workshops: gjør det i praksis | {{@site.title}}{{else}}{{meta_title}}{{/is}}</title>
 {{{block "seo"}}}
+{{!-- Headlines: Erode from Fontshare. Body: Figtree, served from the theme (assets/fonts). --}}
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@600&f[]=recia@400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@500&display=swap">
+<link rel="preload" href="{{asset "fonts/figtree-latin-wght-normal.woff2"}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{asset "css/screen.css"}}">
 {{ghost_head}}
 <link rel="icon" type="image/svg+xml" href="{{asset "img/logo/favicon.svg"}}">
